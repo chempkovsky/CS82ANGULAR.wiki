@@ -3,7 +3,7 @@
 - Click CS82ANGULAR.vsix
 - After loading double click the file and follow the instructions
 ### How To Uninstall
-- Run Visual Studio 2019
+- Run Visual Studio 2022
 - Select menu item
 - Extensions/Manage Extensions
 - In the left panel of the dialog click installed
