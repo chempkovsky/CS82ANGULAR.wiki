@@ -58,3 +58,4 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkContext/PhBkContext.csproj
 dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
 ````
 #### Run Visual Studio 2022
+![DB structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/CS82ANGULAR/img/imgwiki04s01.png)
