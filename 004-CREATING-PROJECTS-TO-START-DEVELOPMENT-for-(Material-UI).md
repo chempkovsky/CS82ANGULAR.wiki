@@ -1,6 +1,6 @@
 #### [ Organizing folders ](#Organizing-folders)
 #### [ Solution ](#Solution)
-### Any web application consists of two main parts:
+#### The web application that we are going to create will consist of two main parts:
 - [ Server side ](#Server-side)
   - [ Entity Framework project ](#Entity-Framework-project)
   - [ DbContext project ](#DbContext-project)
@@ -10,7 +10,7 @@
     - [ Remove Class1 files ](#Remove-Class1-files)
     - [ Remove WeatherForecastController ](#Remove-WeatherForecastController)
     - [ Remove WeatherForecast ](#Remove-WeatherForecast)
-#### [ Client side ](#Client-side)
+- [ Client side ](#Client-side)
 
 
 ### Organizing folders
