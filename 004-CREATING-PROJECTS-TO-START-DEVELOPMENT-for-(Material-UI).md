@@ -6,6 +6,7 @@
   - [ DbContext project ](#DbContext-project)
   - [ Views or Dto project ](#Views-or-Dto-project)
   - [ WebApi project ](#WebApi-project)
+  - [ Run Visual Studio 2022 ](#Run-Visual-Studio-2022)
 #### [ Client side ](#Client-side)
 
 
@@ -50,3 +51,10 @@ dotnet sln PhonebookSolution.sln add PhBkViews/PhBkViews.csproj --solution-folde
 `````
 
 #### WebApi project
+````
+dotnet new webapi -o PhBkWebApp
+dotnet sln PhonebookSolution.sln add PhBkWebApp/PhBkWebApp.csproj --solution-folder Server
+dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkContext/PhBkContext.csproj
+dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
+````
+#### Run Visual Studio 2022
