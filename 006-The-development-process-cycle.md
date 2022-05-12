@@ -1,8 +1,8 @@
 ## Before we start, we need to answer two questions.
 ### 1. We have entities with a master-detail relationship. And the question is "which entity to start with"
 #### The answer
-- Entity that has no foreign keys must come first
-### 2. We have five wizards. Which wizard to use first (i.e. the master entity must come first).
+- Entity that has no foreign keys must come first (i.e. the master entity must come first)
+### 2. We have five wizards. Which wizard to use first.
 #### The answer
 - The developer starts with first entity which is C# Entity Framework class.
 - Using **DBContext Wizard** generates new or modify existing Entity Framework DB-Context.
