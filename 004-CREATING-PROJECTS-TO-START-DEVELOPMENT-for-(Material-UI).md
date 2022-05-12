@@ -1,5 +1,5 @@
 #### [ Organizing folders ](#Organizing-folders)
-##### [ Solution ](#Solution)
+#### [ Solution ](#Solution)
 ### Any web application consists of two main parts:
 - [ Server side ](#Server-side)
   - [ Entity Framework project ](#Entity-Framework-project)
@@ -7,6 +7,9 @@
   - [ Views or Dto project ](#Views-or-Dto-project)
   - [ WebApi project ](#WebApi-project)
   - [ Run Visual Studio 2022 ](#Run-Visual-Studio-2022)
+    - [ Remove Class1 files ](#Remove-Class1-files)
+    - [ Remove WeatherForecastController ](#Remove-WeatherForecastController)
+    - [ Remove WeatherForecast ](#Remove-WeatherForecast)
 #### [ Client side ](#Client-side)
 
 
@@ -16,7 +19,7 @@ This presentation explains how to create projects **for the client and server si
   - **Suppose**, the root folder name for all projects will be
      `E:\Development\PhonebookSolution`
 
-#### Solution
+### Solution
 - run **Command Prompt** and make `E:\Development\PhonebookSolution` folder active
 ````
 C:\>e:
@@ -58,4 +61,18 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkContext/PhBkContext.csproj
 dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
 ````
 #### Run Visual Studio 2022
-![DB structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/CS82ANGULAR/img/imgwiki04s01.png)
+##### Remove Class1 files 
+- In the following projects remove the file Class1.cs:
+  - PhBkContext
+  - PhBkEntity
+  - PhBkViews
+##### Remove WeatherForecastController
+- In the following project remove the file WeatherForecastController.cs:
+  - PhBkWebApp
+##### Remove WeatherForecast
+- In the following project remove the file WeatherForecast.cs:
+  - PhBkWebApp
+
+![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s01.png)
+
+### Client side
