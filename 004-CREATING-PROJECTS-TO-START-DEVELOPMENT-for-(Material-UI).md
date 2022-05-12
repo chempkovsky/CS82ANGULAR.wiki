@@ -11,8 +11,11 @@
     - [ Remove WeatherForecastController ](#Remove-WeatherForecastController)
     - [ Remove WeatherForecast ](#Remove-WeatherForecast)
 - [ Client side ](#Client-side)
-
-
+  - [ ANGULAR MATERIAL and MATERIAL DESIGN ICONS ](#ANGULAR-MATERIAL-and-MATERIAL-DESIGN-ICONS)
+  - [ flex layout ](#flex-layout)
+  - [ localize package ](#localize-package)
+  - [ Creating Angular project ](#Creating-Angular-project)
+- [ Add angular project to the solution ](#Add-angular-project-to-the-solution)
 ### Organizing folders
 This presentation explains how to create projects **for the client and server sides**.
 - Let's start by organizing folders:
@@ -76,3 +79,70 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
 ![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s01.png)
 
 ### Client side
+#### ANGULAR MATERIAL and MATERIAL DESIGN ICONS
+- For more information, please visit [ANGULAR MATERIAL](https://material.angular.io/) and [MATERIAL DESIGN ICONS](https://material.io/resources/icons/?style=baseline)  sites
+#### flex layout
+- For more information, please visit [flex-layout](https://github.com/angular/flex-layout)
+#### localize package
+- For more information, please visit [localize package](https://angular.io/guide/i18n-common-add-package)
+
+#### Creating Angular project
+- run **Command Prompt** and make `E:\Development\PhonebookSolution` folder active
+````
+C:\>e:
+e:\>cd E:\Development\PhonebookSolution
+E:\Development\PhonebookSolution>
+````
+- run `ng new AngularPhonebook` command:
+````
+E:\Development\PhonebookSolution>ng new AngularPhonebook
+? Would you like to add Angular routing? Yes
+? Which stylesheet format would you like to use? CSS
+````
+
+- run the command:
+````
+E:\Development\PhonebookSolution>cd AngularPhonebook
+E:\Development\PhonebookSolution\AngularPhonebook>
+````
+- run `ng add @angular/material` command:
+````
+E:\Development\PhonebookSolution\AngularPhonebook>ng add @angular/material
+i Using package manager: npm
+√ Found compatible package version: @angular/material@13.3.7.
+√ Package information loaded.
+
+The package @angular/material@13.3.7 will be installed and executed.
+Would you like to proceed? Yes
+√ Package successfully installed.
+? Choose a prebuilt theme name, or "custom" for a custom theme: Indigo/Pink        [ Preview: https://material.angular.io?theme=indigo-pink ]
+? Set up global Angular Material typography styles? Yes
+? Set up browser animations for Angular Material? Yes
+````
+- run `npm i -s @angular/flex-layout @angular/cdk` command:
+````
+E:\Development\PhonebookSolution\AngularPhonebook>npm i -s @angular/flex-layout @angular/cdk
+````
+- run `ng add @angular/localize` command:
+````
+E:\Development\PhonebookSolution\AngularPhonebook>ng add @angular/localize
+i Using package manager: npm
+√ Found compatible package version: @angular/localize@13.2.7.
+√ Package information loaded.
+
+The package @angular/localize@13.2.7 will be installed and executed.
+Would you like to proceed? Yes
+````
+
+### Add angular project to the solution
+- Run Visual Studio 2022 and open `PhonebookSolution`
+- Add `Client` solution folder
+- right click `Client`-folder and choose `Add/Existing Web Site`-menu item
+
+![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s02.png)
+
+- In `Add existing Web site`-dialog choose `E:\Development\PhonebookSolution\AngularPhonebook\src`-folder
+  - DO NOT choose `E:\Development\PhonebookSolution\AngularPhonebook`-folder
+- the result is shown in the picture below
+
+![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s03.png)
