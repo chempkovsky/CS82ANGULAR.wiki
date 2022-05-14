@@ -2,6 +2,7 @@
 #### [ Solution ](#Solution)
 #### The web application that we are going to create will consist of two main parts:
 - [ Server side ](#Server-side)
+  - [ Switcher project ](#Switcher-project)
   - [ Entity Framework project ](#Entity-Framework-project)
   - [ DbContext project ](#DbContext-project)
   - [ Views or Dto project ](#Views-or-Dto-project)
@@ -16,6 +17,8 @@
   - [ localize package ](#localize-package)
   - [ Creating Angular project ](#Creating-Angular-project)
 - [ Add angular project to the solution ](#Add-angular-project-to-the-solution)
+#### [ Modeling Time Structures and Build Time Structures ](#Modeling-Time-Structures-and-Build-Time-Structures)
+
 ### Organizing folders
 This presentation explains how to create projects **for the client and server sides**.
 - Let's start by organizing folders:
@@ -35,6 +38,11 @@ dotnet new sln -n PhonebookSolution
 ````
 
 ### Server side
+#### Switcher project
+````
+dotnet new classlib -o PhBkSwitcher
+dotnet sln PhonebookSolution.sln add PhBkSwitcher/PhBkSwitcher.csproj --solution-folder Server
+````
 #### Entity Framework project
 ````
 dotnet new classlib -o PhBkEntity
@@ -146,3 +154,7 @@ Would you like to proceed? Yes
 - the result is shown in the picture below
 
 ![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s03.png)
+
+### Modeling Time Structures and Build Time Structures
+Entity Framework `DB Contexts` and `Entities` are used as a modeling tools. And structures during modeling may differ from structures that will be used during assembly. As a result, we need a way with which we can quickly switch all projects from simulation mode to build mode and vice versa. In case of only one project we can use `#define`-keywords for conditional compiling. But in case of many projects it's not so convenient. Read the articles
+[Customize your build](https://docs.microsoft.com/en-us/visualstudio/msbuild/customize-your-build?view=vs-2019) and [docker container does not seem to find the directory.build.props](https://github.com/dotnet/core/issues/1991) and [Solution-wide #define](https://stackoverflow.com/questions/5149351/solution-wide-define)
