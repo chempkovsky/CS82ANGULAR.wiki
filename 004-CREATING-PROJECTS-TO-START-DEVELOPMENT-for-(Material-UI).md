@@ -47,6 +47,7 @@ dotnet sln PhonebookSolution.sln add PhBkSwitcher/PhBkSwitcher.csproj --solution
 ````
 dotnet new classlib -o PhBkEntity
 dotnet sln PhonebookSolution.sln add PhBkEntity/PhBkEntity.csproj --solution-folder Server
+dotnet add PhBkEntity/PhBkEntity.csproj reference PhBkSwitcher/PhBkSwitcher.csproj
 dotnet add PhBkEntity/PhBkEntity.csproj package Microsoft.EntityFrameworkCore
 ````
 
@@ -55,6 +56,7 @@ dotnet add PhBkEntity/PhBkEntity.csproj package Microsoft.EntityFrameworkCore
 dotnet new classlib -o PhBkContext
 dotnet sln PhonebookSolution.sln add PhBkContext/PhBkContext.csproj --solution-folder Server
 dotnet add PhBkContext/PhBkContext.csproj package Microsoft.EntityFrameworkCore
+dotnet add PhBkContext/PhBkContext.csproj reference PhBkSwitcher/PhBkSwitcher.csproj
 dotnet add PhBkContext/PhBkContext.csproj reference PhBkEntity/PhBkEntity.csproj
 ````
 
@@ -74,8 +76,9 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
 #### Run Visual Studio 2022
 ##### Remove Class1 files 
 - In the following projects remove the file Class1.cs:
-  - PhBkContext
+  - PhBkSwitcher
   - PhBkEntity
+  - PhBkContext
   - PhBkViews
 ##### Remove WeatherForecastController
 - In the following project remove the file WeatherForecastController.cs:
@@ -156,5 +159,6 @@ Would you like to proceed? Yes
 ![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s03.png)
 
 ### Modeling Time Structures and Build Time Structures
-Entity Framework `DB Contexts` and `Entities` are used as a modeling tools. And structures during modeling may differ from structures that will be used during assembly. As a result, we need a way with which we can quickly switch all projects from simulation mode to build mode and vice versa. In case of only one project we can use `#define`-keywords for conditional compiling. But in case of many projects it's not so convenient. Read the articles
+- Entity Framework `DB Contexts` and `Entities` are used as a modeling tools. And structures during modeling may differ from structures that will be used during assembly. As a result, we need a way with which we can quickly switch all projects from simulation mode to build mode and vice versa. In case of only one project we can use `#define`-keywords for conditional compiling. But in case of many projects it's not so convenient. Read the articles
 [Customize your build](https://docs.microsoft.com/en-us/visualstudio/msbuild/customize-your-build?view=vs-2019) and [docker container does not seem to find the directory.build.props](https://github.com/dotnet/core/issues/1991) and [Solution-wide #define](https://stackoverflow.com/questions/5149351/solution-wide-define)
+- To avoid the issue related with `Directory.Build.props` and  `docker build` we created helper `PhBkSwitcher`-library to contain `#define`-keywords for other projects. This is not such an elegant solution, but it will give the expected result.
