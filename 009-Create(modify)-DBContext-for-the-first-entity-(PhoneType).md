@@ -7,6 +7,10 @@
 - [ Fourth page of DBContext Wizard ](#Fourth-page-of-DBContext-Wizard)
 - [ Fifth page of DBContext Wizard ](#Fifth-page-of-DBContext-Wizard)
 - [ Second page of DBContext Wizard again ](#Second-page-of-DBContext-Wizard-again)
+- [ Sixth page of DBContext Wizard ](#Sixth-page-of-DBContext-Wizard)
+- [ Primary Key page of DBContext Wizard ](#Primary-Key-page-of-DBContext-Wizard)
+- [ Unique Key page of DBContext Wizard ](#Unique-Key-page-of-DBContext-Wizard)
+- [ Second page of DBContext Wizard third time ](#Second-page-of-DBContext-Wizard-third-time)
 
 #### Using DBContext Wizard is absolutely necessary
 The DBContext Wizard is a tool that creates or modifies an existing DBContext file. There are a lot of such tools. And the question is, "why was it created."
@@ -105,3 +109,79 @@ namespace PhBkContext.PhBk
 Now on the fifth page click `Next`-button. It will return on to second page of the Wizard
 
 ##### Second page of DBContext Wizard again
+After adding the `PhbkDbContext.cs` file to the project, on the second page of the wizard, select PhBkContext.csproj and the PhBkContext class using the drop-down lists. Click `Next`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki09s07.png)
+</details>
+
+##### Sixth page of DBContext Wizard
+On the Sixth page of the Wizard choose `PhBkEntity.csproj` and `PhbkPhoneType`-class and click `Add Required property to Db-context`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki09s08.png)
+</details>
+
+It will add the following lines of code to the PhbkDbContext.cs file.
+
+````
+        public DbSet<PhbkPhoneType> PhbkPhoneTypeDbSet {
+            get => Set<PhbkPhoneType>();
+            
+        }
+````
+In addition the content of the second page of the Wizard has changed. Now it shows the message about the primary Key of the entity. Click `Modify`-button. (It will show Primary Key page of DBContext Wizard.)
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki09s09.png)
+</details>
+
+##### Primary Key page of DBContext Wizard
+- On the Primary Key page 
+  - choose `PhoneTypeId`-property to be used as a primary key, 
+  - choose `HasKey.Net.Core.cs.t4`-script to generate the code
+  - click `Create(modify)`-button
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki09s10.png)
+</details>
+
+It modifies `OnModelCreating`-method of the DbContext class as shown below:
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<PhbkPhoneType>().HasKey(p => p.PhoneTypeId);
+
+        }
+````
+</details>
+
+Click `Next`-button to navigate to Unique Key page of DBContext Wizard
+
+##### Unique Key page of DBContext Wizard
+We do not require additional unique keys for the `PhbkPhoneType`-entity, so click `Next`-button on this page. It will navigate to the second page of the wizard.
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki09s11.png)
+</details>
+
+
+##### Second page of DBContext Wizard third time
+Click `Cancel`-button to close DBContext Wizard
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki09s12.png)
+</details>
