@@ -2,12 +2,16 @@
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ First page of the Wizard ](#First-page-of-the-Wizard)
 - [ Second page of the Wizard ](#Second-page-of-the-Wizard)
+- [ Third page of the Wizard ](#Third-page-of-the-Wizard)
+- [ Fourth page of the Wizard ](#Fourth-page-of-the-Wizard)
+- [ Fifth page of the Wizard ](#Fifth-page-of-the-Wizard)
 
 #### Requirements
 - Before generating Web Api service the developer must define the set of View’s properties that 
   - will be used for filtering 
 - and the set of View’s properties that 
   - will be used for sorting.
+- choose which Webapi methods to generate (Add/Update/Delete/Select One/Select many) for the given view
 
 ##### Run ModelViews Wizard
 - To Generate Web Api service
@@ -55,7 +59,7 @@
 #### Fourth page of the Wizard
 - On the Fourth page of the Wizard we choose `DefaultWebApiService.Core.cs.t4` T4-template to generate the code. Click `Next`-button.
 
-#### Fifth  page of the Wizard
+#### Fifth page of the Wizard
 - On the Fifth  page of the Wizard click `Save`-button. Close the Wizard.
 
 <details>
