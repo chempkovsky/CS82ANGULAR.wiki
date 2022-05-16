@@ -175,6 +175,7 @@ namespace PhBkViews.PhBk {
 #### Repo file
 - After `Save`-operation in the solution folder the Wizard's repo file will be created(or updated). 
 - A separate repo file is created for each DbContext.
+- The repo file is updated **only** when you click the save button.
 
 <details>
   <summary>Click to show the picture</summary>
