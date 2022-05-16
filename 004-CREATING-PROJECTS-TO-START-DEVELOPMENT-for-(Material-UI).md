@@ -11,6 +11,7 @@
     - [ Remove Class1 files ](#Remove-Class1-files)
     - [ Remove WeatherForecastController ](#Remove-WeatherForecastController)
     - [ Remove WeatherForecast ](#Remove-WeatherForecast)
+    - [ Add PhBk and Auth folders ](#Add-PhBk-and-Auth-folders)
 - [ Client side ](#Client-side)
   - [ ANGULAR MATERIAL and MATERIAL DESIGN ICONS ](#ANGULAR-MATERIAL-and-MATERIAL-DESIGN-ICONS)
   - [ flex layout ](#flex-layout)
@@ -69,7 +70,6 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
 #### Run Visual Studio 2022
 ##### Remove Class1 files 
 - In the following projects remove the file Class1.cs:
-  - PhBkSwitcher
   - PhBkEntity
   - PhBkContext
   - PhBkViews
@@ -81,6 +81,14 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
   - PhBkWebApp
 
 ![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s01.png)
+
+##### Add PhBk and Auth folders
+- In the following projects add `PhBk` and `Auth` folders 
+  - PhBkEntity
+  - PhBkContext
+  - PhBkViews
+
+![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s04.png)
 
 ### Client side
 #### ANGULAR MATERIAL and MATERIAL DESIGN ICONS
