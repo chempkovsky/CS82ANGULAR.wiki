@@ -64,6 +64,7 @@ dotnet sln PhonebookSolution.sln add PhBkViews/PhBkViews.csproj --solution-folde
 ````
 dotnet new webapi -o PhBkWebApp
 dotnet sln PhonebookSolution.sln add PhBkWebApp/PhBkWebApp.csproj --solution-folder Server
+dotnet add PhBkWebApp/PhBkWebApp.csproj package LinqKit.Microsoft.EntityFrameworkCore
 dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkContext/PhBkContext.csproj
 dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
 ````
