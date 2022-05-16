@@ -1,0 +1,7 @@
+- The following attributes are used by the Wizards to create Typescript files
+    - Display
+    - Required
+    - StringLength
+    - DatabaseGenerated
+    - Range
+    - DataType
