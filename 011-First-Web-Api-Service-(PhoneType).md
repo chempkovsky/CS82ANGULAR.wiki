@@ -1,5 +1,6 @@
 #### [ Requirements ](#Requirements)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
+- [ Run ModelViews Wizard ](#Run-ModelViews-Wizard)
 - [ First page of the Wizard ](#First-page-of-the-Wizard)
 - [ Second page of the Wizard ](#Second-page-of-the-Wizard)
 - [ Third page of the Wizard ](#Third-page-of-the-Wizard)
@@ -7,11 +8,13 @@
 - [ Fifth page of the Wizard ](#Fifth-page-of-the-Wizard)
 
 #### Requirements
-- Before generating Web Api service the developer must define the set of View’s properties that 
+- Before generating WebApi service the developer must define the set of View’s properties that 
   - will be used for filtering 
 - and the set of View’s properties that 
   - will be used for sorting.
 - choose which Webapi methods to generate (Add/Update/Delete/Select One/Select many) for the given view
+
+#### Steps required to accomplish the task
 
 ##### Run ModelViews Wizard
 - To Generate Web Api service
