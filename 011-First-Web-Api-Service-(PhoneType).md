@@ -47,9 +47,9 @@
 
 #### Third page of the Wizard
 - On the third page of the Wizard 
-  - 1. select Entity for the View. 
+  - 1. select View  
   - 2. choose the props to be used for sorting and filtering
-  - 3. WebApi methods to generate
+  - 3. choose WebApi methods to generate
   - 4. if to `generate localized typescript code`-CheckBox using `Angular i18n`
 - Click `Next`-button
 
