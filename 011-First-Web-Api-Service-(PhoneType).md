@@ -18,8 +18,8 @@
 
 ##### Run ModelViews Wizard
 - To Generate Web Api service
-    - Run Visual Studio and Open “PhonebookSolution” solution
-    - Right Click “Controllers” of the “PhBkWebApp”-project and select “WebApiServices Wizard” menu item to open the Wizard dialog
+    - Run Visual Studio and Open `PhonebookSolution` solution
+    - Right Click `Controllers` of the `PhBkControllers`-project and select `WebApiServices Wizard` menu item to open the Wizard dialog
 
 <details>
   <summary>Click to show the picture</summary>
