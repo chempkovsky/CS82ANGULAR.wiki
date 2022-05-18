@@ -6,6 +6,7 @@
   - [ Entity Framework project ](#Entity-Framework-project)
   - [ DbContext project ](#DbContext-project)
   - [ Views or Dto project ](#Views-or-Dto-project)
+  - [ Controllers project ](#Controllers-project)
   - [ WebApi project ](#WebApi-project)
   - [ Run Visual Studio 2022 ](#Run-Visual-Studio-2022)
     - [ Remove Class1 files ](#Remove-Class1-files)
@@ -60,13 +61,35 @@ dotnet new classlib -o PhBkViews
 dotnet sln PhonebookSolution.sln add PhBkViews/PhBkViews.csproj --solution-folder Server
 `````
 
+#### Controllers project
+````
+dotnet new classlib -o PhBkControllers
+dotnet sln PhonebookSolution.sln add PhBkControllers/PhBkControllers.csproj --solution-folder Server
+dotnet add PhBkControllers/PhBkControllers.csproj package Microsoft.EntityFrameworkCore
+dotnet add PhBkControllers/PhBkControllers.csproj package LinqKit.Microsoft.EntityFrameworkCore
+dotnet add PhBkControllers/PhBkControllers.csproj reference PhBkEntity/PhBkEntity.csproj
+dotnet add PhBkControllers/PhBkControllers.csproj reference PhBkContext/PhBkContext.csproj
+dotnet add PhBkControllers/PhBkControllers.csproj reference PhBkViews/PhBkViews.csproj
+````
+
+With any text editor open `PhBkControllers.csproj` and modify `<ItemGroup>...<\ItemGroup>` as it shown below:
+````xml
+  <ItemGroup>
+    ...
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    ...
+  </ItemGroup>
+````
+
 #### WebApi project
 ````
 dotnet new webapi -o PhBkWebApp
 dotnet sln PhonebookSolution.sln add PhBkWebApp/PhBkWebApp.csproj --solution-folder Server
 dotnet add PhBkWebApp/PhBkWebApp.csproj package LinqKit.Microsoft.EntityFrameworkCore
+dotnet add PhBkWebApp/PhBkWebApp.csproj package Microsoft.AspNetCore.Authentication.JwtBearer
 dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkContext/PhBkContext.csproj
 dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
+dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkControllers/PhBkControllers.csproj
 ````
 #### Run Visual Studio 2022
 ##### Remove Class1 files 
@@ -74,6 +97,7 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkViews/PhBkViews.csproj
   - PhBkEntity
   - PhBkContext
   - PhBkViews
+  - PhBkControllers
 ##### Remove WeatherForecastController
 - In the following project remove the file WeatherForecastController.cs:
   - PhBkWebApp
