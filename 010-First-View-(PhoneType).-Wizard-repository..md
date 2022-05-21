@@ -16,6 +16,8 @@
 - **View (or ModelView)** is the structure that the WebApi service sends to and receives from the client. For each entity, the developer must create at least one view.
 - **View (or ModelView)** is a Data Transfer Objects (DTO)
 - For a given entity, the **View (or ModelView)** is a subset of the properties of the given entity and a subset of the properties of the direct and indirect main entities (in terms of the master-detail relationship).
+- In terms of Sql-constructs, for a given entity (i.e. table), **View (or ModelView)** is a sql-view.
+- From the point of view of Sql constructions, for a given entity (table) **View (or ModelView)** is an sql View.
 
 #### Steps required to accomplish the task
 ##### Run ModelViews Wizard
