@@ -2,20 +2,20 @@ According to the rules defined in the article [006 Development Process Cycle](ht
 
 We can start with any entity from the list: **PhoneType or Enterprise**
 
-Let's start with `PhoneType`
+Let's continue with `PhbkEnterprise`
 
 - Step #1:
   - Run Visual Studio and Open `PhonebookSolution`- solution
     - Right Click `PhBk` of the `PhBkEntity`-project
     - Select `Add/Class`-menu item
     - In the dialog enter the name for the class
-    - PhbkPhoneType
+    - PhbkEnterprise
     - Click `Add`-button
 - Step #2:
-  - Open `PhbkPhoneType.cs`-file and modify the body of the class as it is shown on the slide
+  - Open `PhbkEnterprise.cs`-file and modify the body of the class as it is shown on the slide
 
 <details>
-  <summary>Click to show the PhbkPhoneType.cs file</summary>
+  <summary>Click to show the PhbkEnterprise.cs file</summary>
 
 ````csharp
 using System.ComponentModel.DataAnnotations;
