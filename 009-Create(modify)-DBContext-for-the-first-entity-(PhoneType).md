@@ -128,7 +128,7 @@ On the Sixth page of the Wizard choose `PhBkEntity.csproj` and `PhbkPhoneType`-c
 
 It will add the following lines of code to the PhbkDbContext.cs file.
 
-````
+````csharp
         public DbSet<PhbkPhoneType> PhbkPhoneTypeDbSet {
             get => Set<PhbkPhoneType>();
             
