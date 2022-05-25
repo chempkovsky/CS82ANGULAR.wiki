@@ -118,4 +118,29 @@ namespace PhBkViews.PhBk {
 - For the **given view** lookup resource can include 
   - **scalar properties**
   - **foreign key properties**
-  - **additional properties**
+  - **additional properties** which are properties that are not mapped to any property of the **given view**.
+    - **additional properties** can be used for indirect foreign keys
+
+- For each **scalar property** of the lookup resource
+  - two columns table must be created
+    - the first column is a primary key of the table and play the role of the **row Id**
+    - the second column 
+      - must have the same name as the **scalar property**
+      - must be of the same data type as the **scalar property**
+      - unique key must be defined for the second column
+   - we call such a two-column table a **lookup dictionary**
+
+- In addition to the **lookup dictionary**, lookup resource must include so called **lookup refs** table
+  - **lookup refs** table must satisfy the following requirements
+    - primary key of the **lookup refs** table must include all the columns of the table
+    - the order of the columns in the table's primary key is important for **lookup refs**
+      - if **additional properties** are included into lookup resource they must follow first in list of the primary key of **lookup refs**-table
+      - if **foreign key properties** are included into lookup resource they must follow next in list of the primary key of **lookup refs**-table
+        - the names of **foreign key properties** must match the names of the properties of the **given View**
+        - the datatypes of **foreign key properties** must match  the datatypes of the properties of the **given View**
+        - for a composite foreign key, the order of the columns of **foreign key properties** must be the same as the order of the columns of the foreign key of **given view**
+    - the very **last group of properties** of the **lookup refs**-table is a primary key of the **given View**
+        - the names of **last group of properties** must match the names of the primary key properties of the **given View**
+        - the datatypes of **last group of properties** must match  the datatypes of the primary key properties of the **given View**
+        - for a composite primary key, the order of the columns of **last group of properties** must be the same as the order of the columns of the primary key of **given view**
+
