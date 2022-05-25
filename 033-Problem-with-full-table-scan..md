@@ -110,4 +110,4 @@ namespace PhBkViews.PhBk {
   - We say that `B`-table is a **direct master** for the `A`-table
   - We say that `C`-table is a **indirect master** for the `A`-table
   - We say that `A`-table is a **direct detail** for the `B`-table
-  - We say that `A`-table is a **indirect detail** for the `B`-table
+  - We say that `A`-table is a **indirect detail** for the `C`-table
