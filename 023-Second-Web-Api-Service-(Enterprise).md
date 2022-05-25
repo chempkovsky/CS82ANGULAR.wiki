@@ -43,7 +43,7 @@ repeat the steps described in the [article](https://github.com/chempkovsky/CS82A
 - On the Fourth page of the Wizard we choose `DefaultWebApiService.Core.cs.t4` T4-template to generate the code. Click `Next`-button.
 
 #### Fifth page of the Wizard
-repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/011-First-Web-Api-Service-(PhoneType)#fifth-page-of-the-wizard)
+- repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/011-First-Web-Api-Service-(PhoneType)#fifth-page-of-the-wizard)
 
 The `PhbkEnterpriseViewWebApiController.cs` will be created in the `Controllers`-folder of the `PhBkWebApp.csproj`-project
 
