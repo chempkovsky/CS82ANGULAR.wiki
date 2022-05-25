@@ -101,10 +101,10 @@ namespace PhBkViews.PhBk {
 - `EEntrprsName` is mapped to to the scalar property of the `PhbkEnterprise`-entity which is a master entity for the `PhbkDivision`-entity
 
 - For the **given View** created for the **given Entity**
-  - We say that the give property(properties) is(are) **primary key property**(properties) if it(they) mapped to the primary key property of the **given Entity**
-  - We say that the give property(properties) is(are) **foreign key property**(properties) if it(they) mapped to the foreign key property(properties) of the **given Entity**
-  - We say that the give property(properties) is(are) **scalar property**(properties) if it(they) mapped to the scalar property(properties) of the **given Entity**
-  - We say that the give property(properties) is(are) **master scalar property**(properties) if it(they) mapped to the scalar property(properties) of the master Entity for the **given Entity**
+  - We say that the give View's property(properties) is(are) **primary key property**(properties) if it(they) mapped to the primary key property of the **given Entity**
+  - We say that the give View's property(properties) is(are) **foreign key property**(properties) if it(they) mapped to the foreign key property(properties) of the **given Entity**
+  - We say that the give View's property(properties) is(are) **scalar property**(properties) if it(they) mapped to the scalar property(properties) of the **given Entity**
+  - We say that the give View's property(properties) is(are) **master scalar property**(properties) if it(they) mapped to the scalar property(properties) of the master Entity for the **given Entity**
 
 - Suppose `A`-table has a foreign key that refers to `B`-table. Suppose `B`-table has a foreign key that refers to `C`-table. 
   - We say that `B`-table is a **direct master** for the `A`-table
