@@ -4,6 +4,7 @@
 #### [ Current implementation ](#Current-implementation)
 #### [ Separate lookup resource as a solution ](#Separate-lookup-resource-as-a-solution)
 #### [ Terminology ](#Terminology)
+#### [ Clarification of the requirements for the lookup resource ](#Clarification-of-the-requirements-for-the-lookup-resource)
 
 ## When the current implementation is useful
 - Sql-query, which requires full table scan is not a problem for a short tables (for tables with few rows). 
@@ -111,3 +112,10 @@ namespace PhBkViews.PhBk {
   - We say that `C`-table is a **indirect master** for the `A`-table
   - We say that `A`-table is a **direct detail** for the `B`-table
   - We say that `A`-table is a **indirect detail** for the `C`-table
+
+## Clarification of the requirements for the lookup resource
+- After defining [the terms](#Terminology), we continue the formulation of requirements
+- For the **given view** lookup resource can include 
+  - **scalar properties**
+  - **foreign key properties**
+  - **additional properties**
