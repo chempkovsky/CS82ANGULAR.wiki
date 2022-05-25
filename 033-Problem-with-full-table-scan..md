@@ -3,6 +3,7 @@
 #### [ Suitable approach ](#Suitable-approach)
 #### [ Current implementation ](#Current-implementation)
 #### [ Separate lookup resource as a solution ](#Separate-lookup-resource-as-a-solution)
+#### [ Terminology ](#Terminology)
 
 ## When the current implementation is useful
 - Sql-query, which requires full table scan is not a problem for a short tables (for tables with few rows). 
@@ -40,3 +41,73 @@
   - It should implement preliminary queries (Typeahead or Autocomplete)
   - The final query to the lookup resource should return the list of the primary keys of the **given** table for which lookup resource is created
   - It should be updated automatically in async mode
+
+## Terminology
+- The requirements formulated in the [ Separate lookup resource as a solution ](#Separate-lookup-resource-as-a-solution)-paragraph are too common. But before we dive deeper, we need to define some of the terms we are going to use below. 
+- Take a look at the `PhbkDivisionView`-View we created for `PhbkDivision`-entity
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Text.Json.Serialization;
+
+
+namespace PhBkViews.PhBk {
+    public class PhbkDivisionView {
+        // [JsonProperty(PropertyName = "divisionId")]
+        [JsonPropertyName("divisionId")]
+        [Required]
+        [Display(Description="Row id",Name="Id of the Division",Prompt="Enter Division Id",ShortName="Division Id")]
+        public System.Int32  DivisionId { get; set; }
+
+        // [JsonProperty(PropertyName = "divisionName")]
+        [JsonPropertyName("divisionName")]
+        [Required]
+        [Display(Description="Name of the Enterprise Division",Name="Name of the Division",Prompt="Enter Division Name",ShortName="Division Name")]
+        [StringLength(20,MinimumLength=3,ErrorMessage="Invalid")]
+        public System.String  DivisionName { get; set; } = null!;
+
+        // [JsonProperty(PropertyName = "divisionDesc")]
+        [JsonPropertyName("divisionDesc")]
+        [Display(Description="Description of the Enterprise Division",Name="Description of the Division",Prompt="Enter Enterprise Division Description",ShortName="Division Description")]
+        [StringLength(250,ErrorMessage="Invalid")]
+        public System.String ?  DivisionDesc { get; set; }
+
+        // [JsonProperty(PropertyName = "entrprsIdRef")]
+        [JsonPropertyName("entrprsIdRef")]
+        [Required]
+        [Display(Description="Row id",Name="Id of the Enterprise",Prompt="Enter Enterprise  Id",ShortName="Enterprise Id")]
+        public System.Int32  EntrprsIdRef { get; set; }
+
+        // [JsonProperty(PropertyName = "eEntrprsName")]
+        [JsonPropertyName("eEntrprsName")]
+        [Required]
+        [Display(Description="Name of the Enterprise",Name="Name of the Enterprise",Prompt="Enter Enterprise Name",ShortName="Enterprise Name")]
+        [StringLength(20,MinimumLength=3,ErrorMessage="Invalid")]
+        public System.String  EEntrprsName { get; set; } = null!;
+
+    }
+}
+````
+</details>
+
+- `DivisionId` is mapped to the primary key of the `PhbkDivision`-entity. 
+- `EntrprsIdRef` is used by the foreign key the `PhbkDivision`-entity
+- `DivisionName`, `DivisionDesc` are mapped to the scalar properties the `PhbkDivision`-entity. These properties are not used by the primary key and are not used by the foreign key.
+- `EEntrprsName` is mapped to to the scalar property of the `PhbkEnterprise`-entity whichh is a master entity for the `PhbkDivision`-entity
+
+- For the **given View** created for the **given Entity**
+  - We say that the give property(properties) is(are) **primary key property**(properties) if it(they) mapped to the primary key property of the **given Entity**
+  - We say that the give property(properties) is(are) **foreign key property**(properties) if it(they) mapped to the foreign key property(properties) of the **given Entity**
+  - We say that the give property(properties) is(are) **scalar property**(properties) if it(they) mapped to the scalar property(properties) of the **given Entity**
+  - We say that the give property(properties) is(are) **master scalar property**(properties) if it(they) mapped to the scalar property(properties) of the master Entity for the **given Entity**
+
+- Suppose `A`-table has a foreign key that refers to `B`-table. Suppose `B`-table has a foreign key that refers to `C`-table. 
+  - We say that `B`-table is a **direct master** for the `A`-table
+  - We say that `C`-table is a **indirect master** for the `A`-table
+  - We say that `A`-table is a **direct detail** for the `B`-table
+  - We say that `A`-table is a **indirect detail** for the `B`-table
