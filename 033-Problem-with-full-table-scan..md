@@ -2,6 +2,7 @@
 #### [ When the current implementation is useless ](#When-the-current-implementation-is-useless)
 #### [ Suitable approach ](#Suitable-approach)
 #### [ Current implementation ](#Current-implementation)
+#### [ Separate lookup resource as a solution ](#Separate-lookup-resource-as-a-solution)
 
 ## When the current implementation is useful
 - Sql-query, which requires full table scan is not a problem for a short tables (for tables with few rows). 
@@ -31,4 +32,11 @@
   - Of course, it can not be a solution.
 
 
-
+## Separate lookup resource as a solution
+- To solve the problem mentioned above, we need a separate lookup resource for tables that have foreign keys or low selectivity columns, but these columns are required to be used for filtering or even for any table you like.
+- Let us formulate the requirements for such a lookup resource for the **given** table
+  - It must be implemented as a set of separate tables (even on the separate SQL-server)
+  - It accepts only queries by unique or primary key
+  - It should implement preliminary queries (Typeahead or Autocomplete)
+  - The final query to the lookup resource should return the list of the primary keys of the **given** table for which lookup resource is created
+  - It should be updated automatically in async mode
