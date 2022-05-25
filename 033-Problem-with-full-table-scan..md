@@ -148,6 +148,6 @@ namespace PhBkViews.PhBk {
   - we need to prompt the Wizards to recognize the **lookup resource**
   - to make **lookup resource** recognizable for the Wizards 
     - for a table **lookup refs** we have to declare a foreign key that refers to **given view**
-      - but such a foreign key must be a pseudo foreign key. It should only be available at design time, not at compile and run time.
+      - but such a foreign key must be a pseudo foreign key. It should only be available at design time, not at compile and run time. (Under the requirements **lookup resource** must be in the separate database)
       - this is why we introduce [Modeling Time Structures and Build Time Structures](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#modeling-time-structures-and-build-time-structures)
 
