@@ -144,3 +144,10 @@ namespace PhBkViews.PhBk {
         - the datatypes of **last group of properties** must match  the datatypes of the primary key properties of the **given View**
         - for a composite primary key, the order of the columns of **last group of properties** must be the same as the order of the columns of the primary key of **given view**
 
+- The last but very important requirements:
+  - we need to prompt the Wizards to recognize the **lookup resource**
+  - to make **lookup resource** recognizable for the Wizards 
+    - for a table **lookup refs** we have to declare a foreign key that refers to **given view**
+      - but such a foreign key must be a pseudo foreign key. It should only be available at design time, not at compile and run time.
+      - this is why we introduce [Modeling Time Structures and Build Time Structures](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#modeling-time-structures-and-build-time-structures)
+
