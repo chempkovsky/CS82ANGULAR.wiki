@@ -98,7 +98,7 @@ namespace PhBkViews.PhBk {
 - `DivisionId` is mapped to the primary key of the `PhbkDivision`-entity. 
 - `EntrprsIdRef` is used by the foreign key the `PhbkDivision`-entity
 - `DivisionName`, `DivisionDesc` are mapped to the scalar properties the `PhbkDivision`-entity. These properties are not used by the primary key and are not used by the foreign key.
-- `EEntrprsName` is mapped to to the scalar property of the `PhbkEnterprise`-entity whichh is a master entity for the `PhbkDivision`-entity
+- `EEntrprsName` is mapped to to the scalar property of the `PhbkEnterprise`-entity which is a master entity for the `PhbkDivision`-entity
 
 - For the **given View** created for the **given Entity**
   - We say that the give property(properties) is(are) **primary key property**(properties) if it(they) mapped to the primary key property of the **given Entity**
