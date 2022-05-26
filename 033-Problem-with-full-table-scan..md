@@ -134,8 +134,8 @@ namespace PhBkViews.PhBk {
   - **lookup refs** table must satisfy the following requirements
     - primary key of the **lookup refs** table must include all the columns of the table
     - the order of the columns in the table's primary key is important for **lookup refs**
-      - if **additional properties** are included into lookup resource they must follow first in list of the primary key of **lookup refs**-table
-      - if **foreign key properties** are included into lookup resource they must follow next in list of the primary key of **lookup refs**-table
+      - if **additional properties** are included into lookup resource they must follow first in the list of the primary key of **lookup refs**-table
+      - if **foreign key properties** are included into lookup resource they must follow next in the list of the primary key of **lookup refs**-table
         - the names of **foreign key properties** must match the names of the properties of the **given View**
         - the datatypes of **foreign key properties** must match  the datatypes of the properties of the **given View**
         - for a composite foreign key, the order of the columns of **foreign key properties** must be the same as the order of the columns of the foreign key of **given view**
