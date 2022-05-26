@@ -36,6 +36,7 @@
   - [ Seventh page of the Wizard for LprDivision02 ](#Seventh-page-of-the-Wizard-for-LprDivision02)
   - [ Eighth page of the Wizard for LprDivision02 ](#Eighth-page-of-the-Wizard-for-LprDivision02)
   - [ Ninth page of the Wizard for LprDivision02 ](#Ninth-page-of-the-Wizard-for-LprDivision02)
+#### [ Reset Directory Build props file again ](#Reset-Directory-Build-props-file-again)
 
 #### Definition
 read [the following article as reminder](https://github.com/chempkovsky/CS82ANGULAR/wiki/010-First-View-(PhoneType).-Wizard-repository.#Definition)
@@ -405,3 +406,15 @@ repeat the steps described in the [article](https://github.com/chempkovsky/CS82A
 repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/010-First-View-(PhoneType).-Wizard-repository.#ninth-page-of-the-wizard)
 
 The `LprDivision02View.cs` and `LprDivision02ViewPage.cs` will be created in the `PhBk`-folder of the `LpPhBkViews.csproj`-project
+
+### Reset Directory Build props file again
+At the end, open `Directory.Build.props`-file and modify it as follows:
+````xml
+<Project>
+    <PropertyGroup>
+        <DefineConstants>NOTMODELING</DefineConstants>
+    </PropertyGroup>
+</Project>
+````
+- save the `Directory.Build.props`-file
+- rebuild `PhBkContext`-project
