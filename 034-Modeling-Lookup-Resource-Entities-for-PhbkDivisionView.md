@@ -2,6 +2,7 @@
 #### [ lookup dictionary ](#lookup-dictionary)
 #### [ lookup refs ](#lookup-refs)
 - [ lookup refs for along mode ](#lookup-refs-for-along-mode)
+- [ lookup refs for one to many mode ](#lookup-refs-for-one-to-many-mode)
 
 ## Notes
 - According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) we need to create one of more **lookup dictionary**-table and one **lookup refs**-table per **Lookup Resource**.
@@ -56,3 +57,93 @@ namespace PhBkEntity.PhBk
 
 ### lookup refs for along mode
  - `along`-mode is a mode in which the component is not used as detail node in master-detail navigation chain and in which the component is not used as detail panel on the `one-to-many`-page.
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan)
+  - **lookup refs**-table must have the foreign key which references **lookup dictionary**
+  - **lookup refs**-table must have the foreign key which references `PhbkDivision`. It is a table for which we are going to create lookup resource
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) the class declaration must be inside of `#if (!NOTMODELING) ... #endif`-operator.
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+
+#if (!NOTMODELING)
+
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class LprDivision01
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Display(Description = "Row id", Name = "Id of the Division", Prompt = "Enter Division Id", ShortName = "Division Id")]
+        [Required]
+        public int DivisionId { get; set; }
+
+        public PhbkDivision Division { get; set; } = null!;
+
+
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Display(Description = "Row id", Name = "Id of the Division", Prompt = "Enter Division Id", ShortName = "Division Id")]
+        [Required]
+        public int DivisionNameIdRef { get; set; }
+
+        public LpdDivision DivisionNameDict { get; set; } = null!;
+    }
+}
+
+#endif
+````
+</details>
+
+### lookup refs for one to many mode
+ - `one-to-many`-mode is a mode in which the component is used as detail node in master-detail navigation chain or in which the component is used as detail panel on the `one-to-many`-page.
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan)
+  - **lookup refs**-table must have the foreign key which references **lookup dictionary**
+  - **lookup refs**-table must have the foreign key which references `PhbkDivision`. It is a table for which we are going to create lookup resource
+  - **lookup refs**-table must have the foreign key which references `PhbkEnterprise`-table. This is because `PhbkDivision` references  `PhbkEnterprise`-table as well.
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) the class declaration must be inside of `#if (!NOTMODELING) ... #endif`-operator.
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+
+#if (!NOTMODELING)
+
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class LprDivision02
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Display(Description = "Row id", Name = "Id of the Division", Prompt = "Enter Division Id", ShortName = "Division Id")]
+        [Required]
+        public int DivisionId { get; set; }
+
+        public PhbkDivision Division { get; set; } = null!;
+
+        [Display(Description = "Row id", Name = "Id of the Enterprise", Prompt = "Enter Enterprise  Id", ShortName = "Enterprise Id")]
+        [Required]
+        public int EntrprsIdRef { get; set; }
+
+        public PhbkEnterprise Enterprise { get; set; } = null!;
+
+
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Display(Description = "Row id", Name = "Id of the DivisionName Row", Prompt = "Enter DivisionName Row Id", ShortName = "DivisionName Row Id")]
+        [Required]
+        public int DivisionNameIdRef { get; set; }
+
+        public LpdDivision DivisionNameDict { get; set; } = null!;
+
+    }
+}
+
+#endif
+````
+</details>
+
