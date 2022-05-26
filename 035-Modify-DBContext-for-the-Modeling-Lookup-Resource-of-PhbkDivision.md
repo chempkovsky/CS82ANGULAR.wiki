@@ -2,7 +2,7 @@
 #### [ The list of the Modeling Tables ](#The-list-of-the-Modeling-Tables)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Modification related to LpdDivision ](#Modification-related-to-LpdDivision)
-  - [ Run DBContext Wizard ](#Run-DBContext-Wizard)
+  - [ Run DBContext Wizard for LpdDivision ](#Run-DBContext-Wizard-for-LpdDivision)
   - [ First page of DBContext Wizard for LpdDivision ](#First-page-of-DBContext-Wizard-for-LpdDivision)
   - [ Second page of DBContext Wizard for LpdDivision ](#Second-page-of-DBContext-Wizard-for-LpdDivision)
   - [ Sixth page of DBContext Wizard for LpdDivision ](#Sixth-page-of-DBContext-Wizard-for-LpdDivision)
@@ -11,8 +11,18 @@
     - [ Note 2 for LpdDivision ](#Note-2-for-LpdDivision)
   - [ Unique Key page of DBContext Wizard for LpdDivision ](#Unique-Key-page-of-DBContext-Wizard-for-LpdDivision)
     - [ Note 3 for LpdDivision ](#Note-3-for-LpdDivision)
+  - [ Second page of DBContext Wizard for LpdDivision second time ](#Second-page-of-DBContext-Wizard-for-LpdDivision-second-time)
 
 - [ Modification related to LprDivision01 ](#Modification-related-to-LprDivision01)
+  - [ Run DBContext Wizard for LprDivision01 ](#Run-DBContext-Wizard-for-LprDivision01)
+  - [ First page of DBContext Wizard for LprDivision01 ](#First-page-of-DBContext-Wizard-for-LprDivision01)
+  - [ Second page of DBContext Wizard for LprDivision01 ](#Second-page-of-DBContext-Wizard-for-LprDivision01)
+  - [ Sixth page of DBContext Wizard for LprDivision01 ](#Sixth-page-of-DBContext-Wizard-for-LprDivision01)
+    - [ Note 1 for LprDivision01 ](#Note-1-for-LprDivision01)
+  - [ Primary Key page of DBContext Wizard for LprDivision01 ](#Primary-Key-page-of-DBContext-Wizard-for-LprDivision01)
+    - [ Note 2 for LprDivision01 ](#Note-2-for-LprDivision01)
+  - [ Unique Key page of DBContext Wizard for LprDivision01 ](#Unique-Key-page-of-DBContext-Wizard-for-LprDivision01)
+  - [ Second page of DBContext Wizard for LprDivision01 second time ](#Second-page-of-DBContext-Wizard-for-LprDivision01-second-time)
 
 ### Using DBContext Wizard is absolutely necessary
 - read [the following article as reminder](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#using-dbcontext-wizard-is-absolutely-necessary)
@@ -25,16 +35,16 @@
 - Since, these tables for modeling only all the modifications must be inside `#if (!NOTMODELING) ... #endif`-operator.
 ### Steps required to accomplish the task
 #### Modification related to
-##### Run DBContext Wizard
+##### Run DBContext Wizard for LpdDivision
 - repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#run-dbcontext-wizard)
 
-##### First page of DBContext Wizard
+##### First page of DBContext Wizard for LpdDivision
 - repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#First-page-of-DBContext-Wizard)
 
-##### Second page of DBContext Wizard
+##### Second page of DBContext Wizard for LpdDivision
 - repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#Second-page-of-DBContext-Wizard-again)
 
-##### Sixth page of DBContext Wizard
+##### Sixth page of DBContext Wizard for LpdDivision
 On the Sixth page of the Wizard choose `PhBkEntity.csproj` and `LpdDivision`-class and click `Add Required property to Db-context`-button
 
 <details>
@@ -93,8 +103,6 @@ It modifies `OnModelCreating`-method of the DbContext class as shown below:
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
              ...
-#if (!NOTMODELING)
-
              modelBuilder.Entity<LpdDivision>().HasKey(p => p.DivisionNameId);
              ...
         }
@@ -123,7 +131,7 @@ Click `Next`-button to navigate to Unique Key page of DBContext Wizard
 </details>
 
 ##### Unique Key page of DBContext Wizard for LpdDivision
-- On the Primary Key page 
+- On the Unique Key page 
   - enter `LpdDivisionNameUk` as a unique key name. The Unique key **name** is a **required** property. It is used by the generator scripts.
   - choose `DivisionName`-property to be used as a Unique key, 
   - choose `HasAlternateKey.Net.Core.cs.t4`-script to generate the code
@@ -170,7 +178,7 @@ It modifies `OnModelCreating`-method of the DbContext class as shown below:
 
 Click `Next`-button to navigate to Second Key page of DBContext Wizard
 
-##### Second page of DBContext Wizard second time
+##### Second page of DBContext Wizard for LpdDivision second time
 Click `Cancel`-button to close DBContext Wizard
 
 <details>
@@ -180,3 +188,101 @@ Click `Cancel`-button to close DBContext Wizard
 </details>
 
 #### Modification related to LprDivision01
+##### Run DBContext Wizard
+- repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#run-dbcontext-wizard)
+
+##### First page of DBContext Wizard for LprDivision01
+- repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#First-page-of-DBContext-Wizard)
+
+##### Second page of DBContext Wizard for LprDivision01
+- repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#Second-page-of-DBContext-Wizard-again)
+
+##### Sixth page of DBContext Wizard for LprDivision01
+On the Sixth page of the Wizard choose `PhBkEntity.csproj` and `LprDivision01`-class and click `Add Required property to Db-context`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s06.png)
+</details>
+
+It will add the following lines of code to the PhbkDbContext.cs file.
+
+````csharp
+        public DbSet<LprDivision01> LprDivision01DbSet {
+            get => Set<LprDivision01>();
+        }
+````
+- In addition the content of the second page of the Wizard has changed. Now it shows the message about the primary Key of the entity. Click Modify-button. (It will show Primary Key page of DBContext Wizard.)
+
+###### Note 1 for LprDivision01
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan)
+  - after closing the Wizard you should put generated code inside `#if (!NOTMODELING) ... #endif`-operator. So the code will be as follows:
+
+````csharp
+#if (!NOTMODELING)
+        public DbSet<LprDivision01> LprDivision01DbSet {
+            get => Set<LprDivision01>();
+        }
+#endif
+````
+
+##### Primary Key page of DBContext Wizard for LprDivision01
+
+- On the Primary Key page 
+  - choose `DivisionNameIdRef` and `DivisionId`-properties to be used as a primary key, 
+    - the order is important: `DivisionNameIdRef` must be the first
+  - choose `HasKey.Net.Core.cs.t4`-script to generate the code
+  - click `Create(modify)`-button
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s03.png)
+</details>
+
+It modifies `OnModelCreating`-method of the DbContext class as shown below:
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+             ...
+             modelBuilder.Entity<LprDivision01>().HasKey(p => new { p.DivisionNameIdRef, p.DivisionId });
+             ...
+        }
+````
+</details>
+
+Click `Next`-button to navigate to Unique Key page of DBContext Wizard
+
+###### Note 2 for LprDivision01
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan)
+  - after closing the Wizard you should put generated code inside `#if (!NOTMODELING) ... #endif`-operator. So the code will be as follows:
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+             ...
+#if (!NOTMODELING)
+             modelBuilder.Entity<LprDivision01>().HasKey(p => new { p.DivisionNameIdRef, p.DivisionId });
+#endif
+             ...
+        }
+````
+</details>
+
+##### Unique Key page of DBContext Wizard for LprDivision01
+LprDivision01 will not have Unique Keys. So, click `Next`-button to navigate to Second page of DBContext Wizard
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s08.png)
+</details>
+
+
+##### Second page of DBContext Wizard for LprDivision01 second time
