@@ -1,5 +1,6 @@
 #### [ Notes ](#Notes)
 #### [ lookup dictionary ](#lookup-dictionary)
+#### [ lookup refs ](#lookup-refs)
 
 ## Notes
 - According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) we need to create one of more **lookup dictionary**-table and one **lookup refs**-table per **Lookup Resource**.
@@ -47,3 +48,6 @@ namespace PhBkEntity.PhBk
 #endif
 ````
 </details>
+
+## lookup refs
+- As it was mentioned above we create two **lookup refs**-tables
