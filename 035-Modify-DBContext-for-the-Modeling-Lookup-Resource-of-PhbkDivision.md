@@ -31,6 +31,12 @@
     - [ Note 4 for LprDivision01 ](#Note-4-for-LprDivision01)
   - [ Foreign Keys page of DBContext Wizard for LprDivision01 third time ](#Foreign-Keys-page-of-DBContext-Wizard-for-LprDivision01-third-time)
 
+- [ Modification related to LprDivision02 ](#Modification-related-to-LprDivision02)
+  - [ DbSet property for LprDivision02 ](#DbSet-property-for-LprDivision02)
+  - [ Primary key for LprDivision02 ](#Primary-key-for-LprDivision02)
+  - [ Unique Key for LprDivision02 ](#Unique-Key-for-LprDivision02)
+  - [ Foreign Keys for LprDivision02 ](#Foreign-Keys-for-LprDivision02)
+
 ### Using DBContext Wizard is absolutely necessary
 - read [the following article as reminder](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#using-dbcontext-wizard-is-absolutely-necessary)
 
@@ -439,9 +445,9 @@ It modifies `OnModelCreating`-method of the DbContext class as shown below:
                 .HasPrincipalKey(p => p.DivisionNameId)
                 .IsRequired(true)
                 .OnDelete(DeleteBehavior.NoAction);
+#endif
             ... 
         }
-#endif
 ````
 </details>
 
@@ -453,3 +459,72 @@ It modifies `OnModelCreating`-method of the DbContext class as shown below:
 </details>
 
 - close the Wizard
+
+#### Modification related to LprDivision02
+##### DbSet property for LprDivision02
+- With actions similar to those described above we created `LprDivision02DbSet`-property
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+#if (!NOTMODELING)
+        public DbSet<LprDivision02> LprDivision02DbSet {
+            get => Set<LprDivision02>();
+            
+        }
+#endif
+````
+</details>
+
+##### Primary key for LprDivision02
+- With actions similar to those described above we modified  `OnModelCreating`-method by adding primary key definition
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+             ...
+#if (!NOTMODELING)
+             modelBuilder.Entity<LprDivision02>().HasKey(p => new { p.EntrprsIdRef, p.DivisionNameIdRef, p.DivisionId });
+#endif
+             ...
+        }
+````
+</details>
+
+##### Unique Key for LprDivision02
+LprDivision02 will not have Unique Keys. 
+
+##### Foreign Keys for LprDivision02
+- With actions similar to those described above we modified  `OnModelCreating`-method by adding foreign keys definition
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+             ...
+#if (!NOTMODELING)
+            modelBuilder.Entity<LprDivision02>().HasOne(d => d.Division)
+                .WithMany(m => m.DivisionRefs02)
+                .HasForeignKey(d => d.DivisionId)
+                .HasPrincipalKey(p => p.DivisionId)
+                .IsRequired(true)
+                .OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<LprDivision02>().HasOne(d => d.Enterprise)
+                .WithMany(m => m.DivisionRefs02)
+                .HasForeignKey(d => d.EntrprsIdRef)
+                .HasPrincipalKey(p => p.EntrprsId)
+                .IsRequired(true)
+                .OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<LprDivision02>().HasOne(d => d.DivisionNameDict)
+                .WithMany(m => m.DivisionRef02)
+                .HasForeignKey(d => d.DivisionNameIdRef)
+                .HasPrincipalKey(p => p.DivisionNameId)
+                .IsRequired(true)
+                .OnDelete(DeleteBehavior.NoAction);
+#endif
+             ...
+        }
+
+````
