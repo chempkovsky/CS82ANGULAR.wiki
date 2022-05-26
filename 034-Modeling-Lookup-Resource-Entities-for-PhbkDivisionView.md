@@ -1,4 +1,5 @@
 #### [ Notes ](#Notes)
+#### [ lookup dictionary ](#lookup-dictionary)
 
 ## Notes
 - According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) we need to create one of more **lookup dictionary**-table and one **lookup refs**-table per **Lookup Resource**.
@@ -8,3 +9,41 @@
 - Naming prefix for the **lookup dictionary**-tables will be `Lpd` (which means lookup dictionary)
 - Naming prefix for the **lookup refs**-tables will be `Lpr` (which means lookup refs)
 
+## lookup dictionary
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) the table should have two columns
+  - Column for the primary key. It plays the role of the unique row id.
+  - Column for the Lookup data. The unique index must be created for this column.
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) the class declaration must be inside of `#if (!NOTMODELING) ... #endif`-operator.
+- `DivisionRef01` and `DivisionRef02` properties are the helper properties that are used by the foreign key declaration
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+#if (!NOTMODELING)
+
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class LpdDivision
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Display(Description = "Row id", Name = "Id of the Row", Prompt = "Enter Row Id", ShortName = "Row Id")]
+        [Required]
+        public int DivisionNameId { get; set; }
+
+        [Display(Description = "Name of the Enterprise Division", Name = "Name of the Division", Prompt = "Enter Division Name", ShortName = "Division Name")]
+        [StringLength(20, MinimumLength = 3, ErrorMessage = "Invalid")]
+        [Required]
+        public string DivisionName { get; set; } = null!;
+
+        public List<LprDivision01> DivisionRef01 { get; set; } = null!;
+        public List<LprDivision02> DivisionRef02 { get; set; } = null!;
+    }
+}
+
+#endif
+````
+</details>
