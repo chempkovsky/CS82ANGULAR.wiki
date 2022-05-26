@@ -1,6 +1,7 @@
 #### [ Notes ](#Notes)
 #### [ lookup dictionary ](#lookup-dictionary)
 #### [ lookup refs ](#lookup-refs)
+- [ lookup refs for along mode ](#lookup-refs-for-along-mode)
 
 ## Notes
 - According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) we need to create one of more **lookup dictionary**-table and one **lookup refs**-table per **Lookup Resource**.
@@ -51,3 +52,7 @@ namespace PhBkEntity.PhBk
 
 ## lookup refs
 - As it was mentioned above we create two **lookup refs**-tables
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) the class declaration must be inside of `#if (!NOTMODELING) ... #endif`-operator.
+
+### lookup refs for along mode
+ - `along`-mode is a mode in which the component is not used as detail node in master-detail navigation chain and in which the component is not used as detail panel on the `one-to-many`-page.
