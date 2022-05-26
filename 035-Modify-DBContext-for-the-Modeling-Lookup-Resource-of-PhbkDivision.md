@@ -564,3 +564,8 @@ At the end, open `Directory.Build.props`-file and modify it as follows:
 - with Visual Studion open the `PhbkDbContext.cs`-file
   - here is the result: the ignored code is grayed out
 
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s15.png)
+</details>
