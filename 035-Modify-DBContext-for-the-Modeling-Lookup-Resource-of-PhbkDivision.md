@@ -500,6 +500,9 @@ LprDivision02 will not have Unique Keys.
 
 ##### Foreign Keys for LprDivision02
 - With actions similar to those described above we modified  `OnModelCreating`-method by adding foreign keys definition
+<details>
+  <summary>Click to show the code</summary>
+
 ````csharp
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -528,3 +531,4 @@ LprDivision02 will not have Unique Keys.
         }
 
 ````
+</details>
