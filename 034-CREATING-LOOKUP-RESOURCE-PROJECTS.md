@@ -11,6 +11,7 @@
 - [ Remove WeatherForecast ](#Remove-WeatherForecast)
 - [ Add PhBk folder ](#Add-PhBk-folder)
 - [ Add Controllers folder ](#Add-Controllers-folder)
+- [ Reminder ](#Reminder)
 
 ## Notes
 - read the [article 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) to clarify for which purposes the **lookup resource** is being created
@@ -103,3 +104,15 @@ dotnet add LpPhBkWebApp/LpPhBkWebApp.csproj reference LpPhBkControllers/LpPhBkCo
 - In the following projects add `Controllers` folder 
 
 ![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki34s01.png)
+
+#### Reminder
+- We created the `Directory.Build.props`-file with the following content. [Read the artricle 004](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#Organizing-folders)
+````xml
+<Project>
+    <PropertyGroup>
+        <DefineConstants>NOTMODELING</DefineConstants>
+    </PropertyGroup>
+</Project>
+````
+
+- We saved `Directory.Build.props`-file in the `E:\Development\PhonebookSolution`-folder.
