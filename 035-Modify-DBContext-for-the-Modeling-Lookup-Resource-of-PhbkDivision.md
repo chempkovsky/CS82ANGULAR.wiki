@@ -571,5 +571,5 @@ At the end, open `Directory.Build.props`-file and modify it as follows:
 </details>
 
 - **Note:** 
-  - Using `#if (MODELING) ... #endif`-operator (without negation sign) does not work in our test environment.
+  - Using `#if (MODELING) ... #endif`-operator (without negation sign) does not work in our test environment. The Wizards could not correct parse the code without negation sign.
   - Using `#if (!NOTMODELING) ... #endif`-operator does work in our test environment.
