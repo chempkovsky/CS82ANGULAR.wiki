@@ -12,6 +12,8 @@
 - [ Unique Key page of DBContext Wizard for LpdDivision ](#Unique-Key-page-of-DBContext-Wizard-for-LpdDivision)
     - [ Note 3 for LpdDivision ](#Note-3-for-LpdDivision)
 
+- [ Modification related to LprDivision01 ](#Modification-related-to-LprDivision01)
+
 ### Using DBContext Wizard is absolutely necessary
 - read [the following article as reminder](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#using-dbcontext-wizard-is-absolutely-necessary)
 
@@ -22,7 +24,7 @@
   - LprDivision02
 - Since, these tables for modeling only all the modifications must be inside `#if (!NOTMODELING) ... #endif`-operator.
 ### Steps required to accomplish the task
-
+#### Modification related to
 ##### Run DBContext Wizard
 - repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#run-dbcontext-wizard)
 
@@ -176,3 +178,5 @@ Click `Cancel`-button to close DBContext Wizard
 
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s05.png)
 </details>
+
+#### Modification related to LprDivision01
