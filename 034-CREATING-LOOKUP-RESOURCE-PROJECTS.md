@@ -54,7 +54,7 @@ dotnet add LpPhBkControllers/LpPhBkControllers.csproj reference LpPhBkContext/Lp
 dotnet add LpPhBkControllers/LpPhBkControllers.csproj reference LpPhBkViews/LpPhBkViews.csproj
 ````
 
-With any text editor open `PhBkControllers.csproj` and modify `<ItemGroup>...<\ItemGroup>` as it shown below:
+With any text editor open `LpPhBkControllers.csproj` and modify `<ItemGroup>...<\ItemGroup>` as it shown below:
 ````xml
   <ItemGroup>
     ...
