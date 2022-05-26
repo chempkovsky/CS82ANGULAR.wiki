@@ -570,6 +570,6 @@ At the end, open `Directory.Build.props`-file and modify it as follows:
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s15.png)
 </details>
 
-- **Note:** Using `NOTMODELING` and `MODELING` works for us. 
-  - Using `#if (MODELING) ... #endif`-operator does not work in our test environment.
+- **Note:** 
+  - Using `#if (MODELING) ... #endif`-operator (without negation sign) does not work in our test environment.
   - Using `#if (!NOTMODELING) ... #endif`-operator does work in our test environment.
