@@ -23,6 +23,13 @@
     - [ Note 2 for LprDivision01 ](#Note-2-for-LprDivision01)
   - [ Unique Key page of DBContext Wizard for LprDivision01 ](#Unique-Key-page-of-DBContext-Wizard-for-LprDivision01)
   - [ Second page of DBContext Wizard for LprDivision01 second time ](#Second-page-of-DBContext-Wizard-for-LprDivision01-second-time)
+  - [ Foreign Keys page of DBContext Wizard for LprDivision01 ](#Foreign-Keys-page-of-DBContext-Wizard-for-LprDivision01)
+  - [ Create or Modify Foreign Keys page of DBContext Wizard for LprDivision01 first time ](#Create-or-Modify-Foreign-Keys-page-of-DBContext-Wizard-for-LprDivision01-first-time)
+    - [ Note 3 for LprDivision01 ](#Note-3-for-LprDivision01)
+  - [ Foreign Keys page of DBContext Wizard for LprDivision01 second time ](#Foreign-Keys-page-of-DBContext-Wizard-for-LprDivision01-second-time)
+  - [ Create or Modify Foreign Keys page of DBContext Wizard for LprDivision01 second time ](#Create-or-Modify-Foreign-Keys-page-of-DBContext-Wizard-for-LprDivision01-second-time)
+    - [ Note 4 for LprDivision01 ](#Note-4-for-LprDivision01)
+  - [ Foreign Keys page of DBContext Wizard for LprDivision01 third time ](#Foreign-Keys-page-of-DBContext-Wizard-for-LprDivision01-third-time)
 
 ### Using DBContext Wizard is absolutely necessary
 - read [the following article as reminder](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#using-dbcontext-wizard-is-absolutely-necessary)
@@ -286,3 +293,163 @@ LprDivision01 will not have Unique Keys. So, click `Next`-button to navigate to 
 
 
 ##### Second page of DBContext Wizard for LprDivision01 second time
+After defining the primary key you are on the second page of the Wizard. Click `Next`-button. The Wizard shows the page with a list of foreign keys.
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s09.png)
+</details>
+
+##### Foreign Keys page of DBContext Wizard for LprDivision01
+- The Wizard shown only two foreign keys which are not completely defined
+  - click first row in the panel
+  - click `Next` button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s10.png)
+</details>
+
+##### Create or Modify Foreign Keys page of DBContext Wizard for LprDivision01 first time
+- On this page of the Wizard
+  - select `EntrprsIdRef`-property of the `PhbkDivision`-entity
+  - select `One-to-Many`-type of the foreign key
+  - select `OneToCollection.Net.Core.cs.t4`-script
+  - click `Create(Modify)`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s11.png)
+</details>
+It modifies `OnModelCreating`-method of the DbContext class as shown below:
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            ...  
+            modelBuilder.Entity<LprDivision01>().HasOne(d => d.Division)
+                .WithMany(m => m.DivisionRefs01)
+                .HasForeignKey(d => d.DivisionId)
+                .HasPrincipalKey(p => p.DivisionId)
+                .IsRequired(true)
+                .OnDelete(DeleteBehavior.NoAction);
+            ... 
+        }
+````
+</details>
+
+- click `Next`-button
+  - you will be back on the third page
+    - click `Next`-button
+      - it shows `Foreign Keys`-page of the Wizard
+
+###### Note 3 for LprDivision01
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan)
+  - after closing the Wizard you should put generated code inside `#if (!NOTMODELING) ... #endif`-operator. So the code will be as follows:
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+             ...
+#if (!NOTMODELING)
+            modelBuilder.Entity<LprDivision01>().HasOne(d => d.Division)
+                .WithMany(m => m.DivisionRefs01)
+                .HasForeignKey(d => d.DivisionId)
+                .HasPrincipalKey(p => p.DivisionId)
+                .IsRequired(true)
+                .OnDelete(DeleteBehavior.NoAction);
+#endif
+             ...
+        }
+````
+</details>
+
+##### Foreign Keys page of DBContext Wizard for LprDivision01 second time
+- The Wizard shown only two foreign keys with one which is not completely defined
+  - click second row in the panel
+  - click `Next` button
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s12.png)
+</details>
+
+##### Create or Modify Foreign Keys page of DBContext Wizard for LprDivision01 second time
+
+- On this page of the Wizard
+  - select `DivisionNameIdRef`-property of the `PhbkDivision`-entity
+  - select `One-to-Many`-type of the foreign key
+  - select `OneToCollection.Net.Core.cs.t4`-script
+  - click `Create(Modify)`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s11.png)
+</details>
+It modifies `OnModelCreating`-method of the DbContext class as shown below:
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            ...  
+            modelBuilder.Entity<LprDivision01>().HasOne(d => d.DivisionNameDict)
+                .WithMany(m => m.DivisionRef01)
+                .HasForeignKey(d => d.DivisionNameIdRef)
+                .HasPrincipalKey(p => p.DivisionNameId)
+                .IsRequired(true)
+                .OnDelete(DeleteBehavior.NoAction);
+            ... 
+        }
+````
+</details>
+
+- click `Next`-button
+  - you will be back on the third page
+    - click `Next`-button
+      - it shows `Foreign Keys`-page of the Wizard
+
+###### Note 4 for LprDivision01
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan)
+  - after closing the Wizard you should put generated code inside `#if (!NOTMODELING) ... #endif`-operator. So the code will be as follows:
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            ...  
+#if (!NOTMODELING)
+            modelBuilder.Entity<LprDivision01>().HasOne(d => d.DivisionNameDict)
+                .WithMany(m => m.DivisionRef01)
+                .HasForeignKey(d => d.DivisionNameIdRef)
+                .HasPrincipalKey(p => p.DivisionNameId)
+                .IsRequired(true)
+                .OnDelete(DeleteBehavior.NoAction);
+            ... 
+        }
+#endif
+````
+</details>
+
+##### Foreign Keys page of DBContext Wizard for LprDivision01 third time
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s14.png)
+</details>
+
+- close the Wizard
