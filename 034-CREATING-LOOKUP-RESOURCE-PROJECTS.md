@@ -6,6 +6,11 @@
 - [ Views or Dto project ](#Views-or-Dto-project)
 - [ Controllers project ](#Controllers-project)
 - [ WebApi project ](#WebApi-project)
+- [ Remove Class1 files ](#Remove-Class1-files)
+- [ Remove WeatherForecastController ](#Remove-WeatherForecastController)
+- [ Remove WeatherForecast ](#Remove-WeatherForecast)
+- [ Add PhBk folder ](#Add-PhBk-folder)
+- [ Add Controllers folder ](#Add-Controllers-folder)
 
 ## Notes
 - read the [article 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) to clarify for which purposes the **lookup resource** is being created
@@ -13,7 +18,7 @@
 - the prefix for the names of the newly created projects will be `LpPhBk` which means `LookUp for the Phonebook`.
 
 ## Creating projects
-### Command Prompt
+#### Command Prompt
 - run **Command Prompt** and make `E:\Development\PhonebookSolution` folder active
 ````
 C:\>e:
@@ -21,7 +26,7 @@ e:\>cd E:\Development\PhonebookSolution
 E:\Development\PhonebookSolution>
 ````
 
-### Entity Framework project
+#### Entity Framework project
 ````
 dotnet new classlib -o LpPhBkEntity
 dotnet sln PhonebookSolution.sln add LpPhBkEntity/LpPhBkEntity.csproj --solution-folder Server
@@ -74,3 +79,27 @@ dotnet add LpPhBkWebApp/LpPhBkWebApp.csproj reference LpPhBkViews/LpPhBkViews.cs
 dotnet add LpPhBkWebApp/LpPhBkWebApp.csproj reference LpPhBkControllers/LpPhBkControllers.csproj
 ````
 
+#### Remove Class1 files 
+- In the following projects remove the file Class1.cs:
+  - LpPhBkEntity
+  - LpPhBkContext
+  - LpPhBkViews
+  - LpPhBkControllers
+
+#### Remove WeatherForecastController
+- In the following project remove the file WeatherForecastController.cs:
+  - LpPhBkWebApp
+#### Remove WeatherForecast
+- In the following project remove the file WeatherForecast.cs:
+  - LpPhBkWebApp
+
+#### Add PhBk folder
+- In the following projects add `PhBk` folder 
+  - LpPhBkEntity
+  - LpPhBkContext
+  - LpPhBkViews
+
+#### Add Controllers folder
+- In the following projects add `Controllers` folder 
+
+![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki34s01.png)
