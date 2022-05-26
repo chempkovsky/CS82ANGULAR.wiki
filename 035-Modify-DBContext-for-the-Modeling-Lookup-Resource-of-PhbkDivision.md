@@ -1,0 +1,178 @@
+#### [ Using DBContext Wizard is absolutely necessary ](#Using-DBContext-Wizard-is-absolutely-necessary)
+#### [ The list of the Modeling Tables ](#The-list-of-the-Modeling-Tables)
+#### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
+- [ Modification related to LpdDivision ](#Modification-related-to-LpdDivision)
+  - [ Run DBContext Wizard ](#Run-DBContext-Wizard)
+  - [ First page of DBContext Wizard for LpdDivision ](#First-page-of-DBContext-Wizard-for-LpdDivision)
+  - [ Second page of DBContext Wizard for LpdDivision ](#Second-page-of-DBContext-Wizard-for-LpdDivision)
+  - [ Sixth page of DBContext Wizard for LpdDivision ](#Sixth-page-of-DBContext-Wizard-for-LpdDivision)
+    - [ Note 1 for LpdDivision ](#Note-1-for-LpdDivision)
+  - [ Primary Key page of DBContext Wizard for LpdDivision ](#Primary-Key-page-of-DBContext-Wizard-for-LpdDivision)
+    - [ Note 2 for LpdDivision ](#Note-2-for-LpdDivision)
+- [ Unique Key page of DBContext Wizard for LpdDivision ](#Unique-Key-page-of-DBContext-Wizard-for-LpdDivision)
+    - [ Note 3 for LpdDivision ](#Note-3-for-LpdDivision)
+
+### Using DBContext Wizard is absolutely necessary
+- read [the following article as reminder](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#using-dbcontext-wizard-is-absolutely-necessary)
+
+### The list of the Modeling Tables
+- We need to modify DBContext for the following list of the modeling tables
+  - LpdDivision
+  - LprDivision01
+  - LprDivision02
+- Since, these tables for modeling only all the modifications must be inside `#if (!NOTMODELING) ... #endif`-operator.
+### Steps required to accomplish the task
+
+##### Run DBContext Wizard
+- repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#run-dbcontext-wizard)
+
+##### First page of DBContext Wizard
+- repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#First-page-of-DBContext-Wizard)
+
+##### Second page of DBContext Wizard
+- repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#Second-page-of-DBContext-Wizard-again)
+
+##### Sixth page of DBContext Wizard
+On the Sixth page of the Wizard choose `PhBkEntity.csproj` and `LpdDivision`-class and click `Add Required property to Db-context`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s01.png)
+</details>
+
+It will add the following lines of code to the PhbkDbContext.cs file.
+
+````csharp
+        public DbSet<LpdDivision> LpdDivisionDbSet {
+            get => Set<LpdDivision>();
+            
+        }
+````
+
+- In addition the content of the second page of the Wizard has changed. Now it shows the message about the primary Key of the entity. Click Modify-button. (It will show Primary Key page of DBContext Wizard.)
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s02.png)
+</details>
+
+###### Note 1 for LpdDivision
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan)
+  - after closing the Wizard you should put generated code inside `#if (!NOTMODELING) ... #endif`-operator. So the code will be as follows:
+
+````csharp
+#if (!NOTMODELING)
+        public DbSet<LpdDivision> LpdDivisionDbSet {
+            get => Set<LpdDivision>();
+            
+        }
+#endif
+````
+
+##### Primary Key page of DBContext Wizard for LpdDivision
+
+- On the Primary Key page 
+  - choose `DivisionNameId`-property to be used as a primary key, 
+  - choose `HasKey.Net.Core.cs.t4`-script to generate the code
+  - click `Create(modify)`-button
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s03.png)
+</details>
+
+It modifies `OnModelCreating`-method of the DbContext class as shown below:
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+             ...
+#if (!NOTMODELING)
+
+             modelBuilder.Entity<LpdDivision>().HasKey(p => p.DivisionNameId);
+             ...
+        }
+````
+</details>
+
+Click `Next`-button to navigate to Unique Key page of DBContext Wizard
+            
+###### Note 2 for LpdDivision
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan)
+  - after closing the Wizard you should put generated code inside `#if (!NOTMODELING) ... #endif`-operator. So the code will be as follows:
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+             ...
+#if (!NOTMODELING)
+             modelBuilder.Entity<LpdDivision>().HasKey(p => p.DivisionNameId);
+#endif
+             ...
+        }
+````
+</details>
+
+##### Unique Key page of DBContext Wizard for LpdDivision
+- On the Primary Key page 
+  - enter `LpdDivisionNameUk` as a unique key name. The Unique key **name** is a **required** property. It is used by the generator scripts.
+  - choose `DivisionName`-property to be used as a Unique key, 
+  - choose `HasAlternateKey.Net.Core.cs.t4`-script to generate the code
+  - click `Create(modify)`-button
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki21s04.png)
+</details>
+
+It modifies `OnModelCreating`-method of the DbContext class as shown below:
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+             ...
+             modelBuilder.Entity<LpdDivision>().HasAlternateKey(p => p.DivisionName).HasName("LpdDivisionNameUk");
+             ...
+        }
+````
+</details>
+
+            
+###### Note 3 for LpdDivision
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan)
+  - after closing the Wizard you should put generated code inside `#if (!NOTMODELING) ... #endif`-operator. So the code will be as follows:
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+             ...
+#if (!NOTMODELING)
+             modelBuilder.Entity<LpdDivision>().HasAlternateKey(p => p.DivisionName).HasName("LpdDivisionNameUk");
+#endif
+             ...
+        }
+````
+</details>
+
+Click `Next`-button to navigate to Second Key page of DBContext Wizard
+
+##### Second page of DBContext Wizard second time
+Click `Cancel`-button to close DBContext Wizard
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s05.png)
+</details>
