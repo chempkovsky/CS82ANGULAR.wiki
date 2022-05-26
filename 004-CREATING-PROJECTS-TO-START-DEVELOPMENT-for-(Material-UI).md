@@ -2,7 +2,6 @@
 #### [ Solution ](#Solution)
 #### The web application that we are going to create will consist of two main parts:
 - [ Server side ](#Server-side)
-  - [ Switcher project ](#Switcher-project)
   - [ Entity Framework project ](#Entity-Framework-project)
   - [ DbContext project ](#DbContext-project)
   - [ Views or Dto project ](#Views-or-Dto-project)
