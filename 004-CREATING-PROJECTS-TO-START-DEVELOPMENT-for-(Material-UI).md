@@ -193,7 +193,7 @@ Would you like to proceed? Yes
 ````xml
 <Project>
     <PropertyGroup>
-        <DefineConstants>MODELING</DefineConstants>
+        <DefineConstants>NOTMODELING</DefineConstants>
     </PropertyGroup>
 </Project>
 ````
@@ -201,7 +201,7 @@ Would you like to proceed? Yes
 - As a result, we can write code like below
 
 ````csharp
-#if MODELING
-// any valid code here
+#if (!NOTMODELING)
+// any valid code here that will be ignored at compile and run time 
 #endif
 ````
