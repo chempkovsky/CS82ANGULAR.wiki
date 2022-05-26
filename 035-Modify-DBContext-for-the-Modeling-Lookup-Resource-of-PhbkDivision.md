@@ -571,5 +571,5 @@ At the end, open `Directory.Build.props`-file and modify it as follows:
 </details>
 
 - **Note:** 
-  - Using `#if (MODELING) ... #endif`-operator (without negation sign) does not work in our test environment. The Wizards could not correct parse the code without negation sign. We do use [Roslyn](https://github.com/dotnet/roslyn)-parser for code analysis of the only the fragment of file. The only `OnModelCreating`-method is parsered. EnvDTE functions are used to detect the boundary (the position of the first and the last symbol) of the `OnModelCreating`-method. (We tried to explain why).
+  - Using `#if (MODELING) ... #endif`-operator (without negation sign) does not work in our test environment. The Wizards could not correct parse the code without negation sign. We do use [Roslyn](https://github.com/dotnet/roslyn)-parser for code analysis of the only the file fragment. The only `OnModelCreating`-method is parsered. EnvDTE functions are used to detect the boundary (the position of the first and the last symbol) of the `OnModelCreating`-method. (We tried to explain why).
   - Using `#if (!NOTMODELING) ... #endif`-operator does work in our test environment.
