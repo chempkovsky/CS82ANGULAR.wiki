@@ -1,6 +1,7 @@
 #### [ Using DBContext Wizard is absolutely necessary ](#Using-DBContext-Wizard-is-absolutely-necessary)
 #### [ The list of the Modeling Tables ](#The-list-of-the-Modeling-Tables)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
+- [ Reset Directory Build props file ](#Reset-Directory-Build-props-file)
 - [ Modification related to LpdDivision ](#Modification-related-to-LpdDivision)
   - [ Run DBContext Wizard for LpdDivision ](#Run-DBContext-Wizard-for-LpdDivision)
   - [ First page of DBContext Wizard for LpdDivision ](#First-page-of-DBContext-Wizard-for-LpdDivision)
@@ -37,6 +38,8 @@
   - [ Unique Key for LprDivision02 ](#Unique-Key-for-LprDivision02)
   - [ Foreign Keys for LprDivision02 ](#Foreign-Keys-for-LprDivision02)
 
+### [ Reset Directory Build props file again ](#Reset-Directory-Build-props-file-again)
+
 ### Using DBContext Wizard is absolutely necessary
 - read [the following article as reminder](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#using-dbcontext-wizard-is-absolutely-necessary)
 
@@ -46,6 +49,20 @@
   - LprDivision01
   - LprDivision02
 - Since, these tables for modeling only all the modifications must be inside `#if (!NOTMODELING) ... #endif`-operator.
+
+### Reset Directory Build props file
+Before we start, open `Directory.Build.props`-file and modify it as follows:
+````xml
+<Project>
+    <PropertyGroup>
+        <DefineConstants>MODELING</DefineConstants>
+    </PropertyGroup>
+</Project>
+````
+- save the `Directory.Build.props`-file
+- rebuild `PhBkContext`-project
+
+
 ### Steps required to accomplish the task
 #### Modification related to
 ##### Run DBContext Wizard for LpdDivision
@@ -532,3 +549,18 @@ LprDivision02 will not have Unique Keys.
 
 ````
 </details>
+
+### Reset Directory Build props file again
+At the end, open `Directory.Build.props`-file and modify it as follows:
+````xml
+<Project>
+    <PropertyGroup>
+        <DefineConstants>NOTMODELING</DefineConstants>
+    </PropertyGroup>
+</Project>
+````
+- save the `Directory.Build.props`-file
+- rebuild `PhBkContext`-project
+- with Visual Studion open the `PhbkDbContext.cs`-file
+  - here is the result: the ignored code is grayed out
+
