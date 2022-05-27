@@ -3,6 +3,7 @@
 - [ Fourth page of the Wizard ](#Fourth-page-of-the-Wizard)
 - [ Fifth page of the Wizard ](#Fifth-page-of-the-Wizard)
 - [ Open PhbkDivisionViewWebApiController file ](#Open-PhbkDivisionViewWebApiController-file)
+#### [ RabbitMq notes ](#RabbitMq-notes)
 
 ## Notes
 - Everything is ready to create a new version of the Web Api service for PhbkDivisionView. 
@@ -91,3 +92,6 @@ builder.Services.AddOptions<MassTransitHostOptions>()
 ...
 ````
 </details>
+
+### RabbitMq notes
+- By default MassTransit automatically creates [Exchange, Queue and Binding](https://masstransit-project.com/advanced/topology/rabbitmq.html#exchanges). So the only thing you have to worry about is different C# interface names for different queues. In our case distinct Queues for distinct **Lookup recourses**. You should be aware that sometimes it is better to use the same queue for different **Lookup recourses**. Please read the [article](https://spring.io/blog/2011/04/01/routing-topologies-for-performance-and-scalability-with-rabbitmq/), to clarify the issue.
