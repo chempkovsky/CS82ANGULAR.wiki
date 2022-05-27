@@ -17,6 +17,7 @@
     - [ Third page of the Wizard for modeling LprDivision02View ](#Third-page-of-the-Wizard-for-modeling-LprDivision02View)
     - [ Fourth page of the Wizard for modeling LprDivision02View ](#Fourth-page-of-the-Wizard-for-modeling-LprDivision02View)
     - [ Fifth page of the Wizard for modeling LprDivision02View ](#Fifth-page-of-the-Wizard-for-modeling-LprDivision02View)
+  - [ Reset Directory Build props file again ](#Reset-Directory-Build-props-file-again)
 
 ## Notes
 - We need to generate each Web Api service twice. The first time is for modeling. (The `Wizard's repo` for `PhbkDbContext` will be updated). The second time is for production. (The `Wizard's repo` for `LpPhbkDbContext` will be updated). We can not copy/paste from one repo to another. Entities declared for `PhbkDbContext`-repo differ from those which are defined for `LpPhbkDbContext`-repo. Some foreign keys for entities of `LpPhbkDbContext`-repo were removed. 
@@ -24,7 +25,7 @@
 ## Steps required to accomplish the task
 ### Web Api Services for Modeling repo
 #### Reset Directory Build props file
-Before we start, open `Directory.Build.props`-file and modify it as follows:
+- Before we start, open `Directory.Build.props`-file and modify it as follows:
 ````xml
 <Project>
     <PropertyGroup>
@@ -120,3 +121,15 @@ The `LprDivision01ViewWebApiController.cs` will be created in the Controllers-fo
 #### Fifth page of the Wizard for modeling LprDivision02View
 - repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/011-First-Web-Api-Service-(PhoneType)#fifth-page-of-the-wizard)
 The `LprDivision02ViewWebApiController.cs` will be created in the Controllers-folder of the `LpPhBkControllers.csproj`-project
+
+#### Reset Directory Build props file again
+- Open `Directory.Build.props`-file and modify it as follows:
+````xml
+<Project>
+    <PropertyGroup>
+        <DefineConstants>NOTMODELING</DefineConstants>
+    </PropertyGroup>
+</Project>
+````
+- save the `Directory.Build.props`-file
+- rebuild `PhBkContext`-project
