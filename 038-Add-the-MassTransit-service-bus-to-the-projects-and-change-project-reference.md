@@ -6,6 +6,7 @@
 - [ Add MassTransit RabbitMQ package to PhBkWebApp project ](#Add-MassTransit-RabbitMQ-package-to-PhBkWebApp-project)
 - [ Add MassTransit RabbitMQ package to LpPhBkWebApp project ](#Add-MassTransit-RabbitMQ-package-to-LpPhBkWebApp-project)
 - [ Add LpPhBkViews reference to LpPhBkWebApp project ](#Add-LpPhBkViews-reference-to-PhBkControllers-project)
+- [ Add PhBkViews reference to LpPhBkViews project ](#Add-PhBkViews-reference-to-LpPhBkViews-project)
 
 ## Notes
 - RabbitMq will be used for asynchronous interservice communication.
@@ -47,4 +48,9 @@ dotnet add LpPhBkWebApp/LpPhBkWebApp.csproj package MassTransit.RabbitMQ
 #### Add LpPhBkViews reference to LpPhBkWebApp project
 ````
 dotnet add PhBkControllers/PhBkControllers.csproj reference LpPhBkViews/LpPhBkViews.csproj
+````
+
+#### Add PhBkViews reference to LpPhBkViews project
+````
+dotnet add LpPhBkViews/LpPhBkViews.csproj reference PhBkViews/PhBkViews.csproj
 ````
