@@ -1,6 +1,6 @@
 #### [ Requirements ](#Requirements)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
-- [ Run ModelViews Wizard ](#Run-ModelViews-Wizard)
+- [ Run Webapi Wizard ](#Run-Webapi-Wizard)
 - [ First page of the Wizard ](#First-page-of-the-Wizard)
 - [ Second page of the Wizard ](#Second-page-of-the-Wizard)
 - [ Third page of the Wizard ](#Third-page-of-the-Wizard)
@@ -16,8 +16,8 @@
 - choose which Webapi methods to generate (Add/Update/Delete/Select One/Select many) for the given view
 
 #### Steps required to accomplish the task
-##### Run ModelViews Wizard
-repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/011-First-Web-Api-Service-(PhoneType)#Run-ModelViews-Wizard)
+##### Run Webapi Wizard
+repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/011-First-Web-Api-Service-(PhoneType)#run-webapi-wizard)
 
 #### First page of the Wizard
 repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/011-First-Web-Api-Service-(PhoneType)#first-page-of-the-wizard)
