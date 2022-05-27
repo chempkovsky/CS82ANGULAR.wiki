@@ -143,22 +143,22 @@ The `LprDivision02ViewWebApiController.cs` will be created in the Controllers-fo
 - rebuild `PhBkContext`-project
 
 ### Web Api Services for production
-#### Run WebApi Wizard for LpdDivision
+#### Web Api Services for LpdDivision
+##### Run WebApi Wizard for LpdDivision
 - repeat the steps described in the [ Run WebApi Wizard for modeling LpdDivision ](#Run-WebApi-Wizard-for-modeling-LpdDivision)
-#### First page of the Wizard for LpdDivision
+##### First page of the Wizard for LpdDivision
 - repeat the steps described in the [ First page of the Wizard for modeling LpdDivision ](#First-page-of-the-Wizard-for-modeling-LpdDivision)
-
-#### Second page of the Wizard for LpdDivision
+##### Second page of the Wizard for LpdDivision
 On the second page of the Wizard we select DbContext that will be used to choose the entity for the View. Select `LpPhBkContext.csproj` and the LpPhbkDbContext class using the drop-down lists. Click `Next`-button.
 
-#### Other pages for LpdDivision
+##### Other pages for LpdDivision
 - The View defined for the `PhbkDbContext` and the View defined for the `LpPhBkContext` are identical
   - As a result, other pages of the Wizard will be the same as for modeling LpdDivision.
 
-### Web Api Services for LprDivision01View
+#### Web Api Services for LprDivision01View
 - repeat the steps described in the [ Web Api Services for LpdDivision ](#Web-Api-Services-for-LpdDivision) until third page.
-- starting from third page repeat other steps described in the [ Web Api Services for modeling LprDivision01View ](#Web-Api-Services-for-modeling-LprDivision01View).
+- starting the from third page repeat other steps described in the [ Web Api Services for modeling LprDivision01View ](#Web-Api-Services-for-modeling-LprDivision01View).
 
-### Web Api Services for LprDivision02View
+#### Web Api Services for LprDivision02View
 - repeat the steps described in the [ Web Api Services for LpdDivision ](#Web-Api-Services-for-LpdDivision) until third page.
-- starting from third page repeat other steps described in the [ Web Api Services for modeling LprDivision02View ](#Web-Api-Services-for-modeling-LprDivision02View).
+- starting from the third page repeat other steps described in the [ Web Api Services for modeling LprDivision02View ](#Web-Api-Services-for-modeling-LprDivision02View).
