@@ -1,6 +1,6 @@
 #### [ Requirements ](#Requirements)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
-- [ Run ModelViews Wizard ](#Run-ModelViews-Wizard)
+- [ Run WebApi Wizard ](#Run-WebApi-Wizard)
 - [ First page of the Wizard ](#First-page-of-the-Wizard)
 - [ Second page of the Wizard ](#Second-page-of-the-Wizard)
 - [ Third page of the Wizard ](#Third-page-of-the-Wizard)
@@ -16,7 +16,7 @@
 
 #### Steps required to accomplish the task
 
-##### Run ModelViews Wizard
+##### Run WebApi Wizard
 - To Generate Web Api service
     - Run Visual Studio and Open `PhonebookSolution` solution
     - Right Click `Controllers` of the `PhBkControllers`-project and select `WebApiServices Wizard` menu item to open the Wizard dialog
