@@ -13,7 +13,7 @@
   - [ Eighth page of the Wizard for LpdDivision ](#Eighth-page-of-the-Wizard-for-LpdDivision)
   - [ Ninth page of the Wizard for LpdDivision ](#Ninth-page-of-the-Wizard-for-LpdDivision)
 
-- [ Views for LprDivision01 ](#Views-for-LpdDivision)
+- [ Views for LprDivision01 ](#Views-for-LprDivision01)
   - [ Run ModelViews Wizard for LprDivision01 ](#Run-ModelViews-Wizard-for-LprDivision01)
   - [ First page of the Wizard for LprDivision01 ](#First-page-of-the-Wizard-for-LprDivision01)
   - [ Second page of the Wizard for LprDivision01 ](#Second-page-of-the-Wizard-for-LprDivision01)
@@ -25,7 +25,7 @@
   - [ Eighth page of the Wizard for LprDivision01 ](#Eighth-page-of-the-Wizard-for-LprDivision01)
   - [ Ninth page of the Wizard for LprDivision01 ](#Ninth-page-of-the-Wizard-for-LprDivision01)
 
-- [ Views for LprDivision02 ](#Views-for-LpdDivision)
+- [ Views for LprDivision02 ](#Views-for-LprDivision02)
   - [ Run ModelViews Wizard for LprDivision02 ](#Run-ModelViews-Wizard-for-LprDivision02)
   - [ First page of the Wizard for LprDivision02 ](#First-page-of-the-Wizard-for-LprDivision02)
   - [ Second page of the Wizard for LprDivision02 ](#Second-page-of-the-Wizard-for-LprDivision02)
