@@ -64,7 +64,7 @@ Before we start, open `Directory.Build.props`-file and modify it as follows:
 
 
 ### Steps required to accomplish the task
-#### Modification related to
+#### Modification related to LpdDivision
 ##### Run DBContext Wizard for LpdDivision
 - repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#run-dbcontext-wizard)
 
