@@ -25,6 +25,9 @@ The `PhbkDivisionViewWebApiController.cs` will be recreated in the `Controllers`
     - including clusters
     - including Quorum Queues
 
+<details>
+  <summary>Click to show the code</summary>
+
 ````csharp
 /*
 ...
@@ -87,3 +90,4 @@ builder.Services.AddOptions<MassTransitHostOptions>()
 */
 ...
 ````
+</details>
