@@ -2,6 +2,7 @@
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Fourth page of the Wizard ](#Fourth-page-of-the-Wizard)
 - [ Fifth page of the Wizard ](#Fifth-page-of-the-Wizard)
+- [ Open PhbkDivisionViewWebApiController file ](#Open-PhbkDivisionViewWebApiController-file)
 
 ## Notes
 - Everything is ready to create a new version of the Web Api service for PhbkDivisionView. 
@@ -17,3 +18,72 @@
 - repeat the steps described in the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/011-First-Web-Api-Service-(PhoneType)#fifth-page-of-the-wizard)
 
 The `PhbkDivisionViewWebApiController.cs` will be recreated in the `Controllers`-folder of the `PhBkWebApp.csproj`-project
+
+#### Open PhbkDivisionViewWebApiController file
+- Open `PhbkDivisionViewWebApiController.cs`-file. 
+  - At the beginning of the file you will find instructions for setting up communication with the bus.
+    - including clusters
+    - including Quorum Queues
+
+````csharp
+/*
+...
+according to https://masstransit-project.com/usage/configuration.html#configuration
+make sure Program.cs file contains the following code:
+
+#region MassTransit config
+using MassTransit;
+#endregion
+...
+var builder = WebApplication.CreateBuilder(args);
+...
+
+
+#region MassTransit config
+builder.Services.AddMassTransit(x => {
+    x.UsingRabbitMq((context, configurator) => {
+        configurator.Host("192.168.100.4", "RabbitMq_virtual_host_name", h =>
+        {
+            h.Username("RabbitMq_admin_name");
+            h.Password("RabbitMq_admin_password");
+            // 
+            // Cluster settings
+            //
+            // h.UseCluster((configureCluster) =>
+            // {
+            //   configureCluster.Node("192.168.100.5");
+            //   configureCluster.Node("192.168.100.6");
+            //   ...
+            //   configureCluster.Node("192.168.100.10");
+            // });
+            // h.PublisherConfirmation = true;
+            //h.ConfigureBatchPublish(configure =>
+            //{
+            //});
+        });
+        // 
+        // Quorum Queue settings
+        //
+        // configurator.SetQuorumQueue(3);
+        //
+    });
+});
+builder.Services.AddOptions<MassTransitHostOptions>()
+                .Configure(options =>
+                {
+                    // if specified, waits until the bus is started before
+                    // returning from IHostedService.StartAsync
+                    // default is false
+                    options.WaitUntilStarted = true;
+
+                    // if specified, limits the wait time when starting the bus
+                    options.StartTimeout = TimeSpan.FromSeconds(10);
+
+                    // if specified, limits the wait time when stopping the bus
+                    options.StopTimeout = TimeSpan.FromSeconds(30);
+
+                });
+#endregion
+*/
+...
+````
