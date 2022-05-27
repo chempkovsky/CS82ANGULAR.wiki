@@ -1,6 +1,6 @@
 #### [ Notes ](#Notes)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
--[ Web Api Services for Modeling repo ](#Web-Api-Services-for-Modeling-repo)
+- [ Web Api Services for Modeling repo ](#Web-Api-Services-for-Modeling-repo)
   - [ Reset Directory Build props file ](#Reset-Directory-Build-props-file)
   - [ Web Api Services for modeling LpdDivision ](#Web-Api-Services-for-modeling-LpdDivision)
     - [ Run WebApi Wizard for modeling LpdDivision ](#Run-WebApi-Wizard-for-modeling-LpdDivision)
@@ -18,6 +18,14 @@
     - [ Fourth page of the Wizard for modeling LprDivision02View ](#Fourth-page-of-the-Wizard-for-modeling-LprDivision02View)
     - [ Fifth page of the Wizard for modeling LprDivision02View ](#Fifth-page-of-the-Wizard-for-modeling-LprDivision02View)
   - [ Reset Directory Build props file again ](#Reset-Directory-Build-props-file-again)
+- [ Web Api Services for production ](#Web-Api-Services-for-production)
+  - [ Web Api Services for LpdDivision ](#Web-Api-Services-for-LpdDivision)
+    - [ Run WebApi Wizard for LpdDivision ](#Run-WebApi-Wizard-for-LpdDivision)
+    - [ First page of the Wizard for LpdDivision ](#First-page-of-the-Wizard-for-LpdDivision)
+    - [ Second page of the Wizard for LpdDivision ](#Second-page-of-the-Wizard-for-LpdDivision)
+    - [ Other pages for LpdDivision ](#Other-pages-for-LpdDivision)
+  - [ Web Api Services for LprDivision01View ](#Web-Api-Services-for-LprDivision01View)
+  - [ Web Api Services for LprDivision02View ](#Web-Api-Services-for-LprDivision02View)
 
 ## Notes
 - We need to generate each Web Api service twice. The first time is for modeling. (The `Wizard's repo` for `PhbkDbContext` will be updated). The second time is for production. (The `Wizard's repo` for `LpPhbkDbContext` will be updated). We can not copy/paste from one repo to another. Entities declared for `PhbkDbContext`-repo differ from those which are defined for `LpPhbkDbContext`-repo. Some foreign keys for entities of `LpPhbkDbContext`-repo were removed. 
@@ -133,3 +141,24 @@ The `LprDivision02ViewWebApiController.cs` will be created in the Controllers-fo
 ````
 - save the `Directory.Build.props`-file
 - rebuild `PhBkContext`-project
+
+### Web Api Services for production
+#### Run WebApi Wizard for LpdDivision
+- repeat the steps described in the [ Run WebApi Wizard for modeling LpdDivision ](#Run-WebApi-Wizard-for-modeling-LpdDivision)
+#### First page of the Wizard for LpdDivision
+- repeat the steps described in the [ First page of the Wizard for modeling LpdDivision ](#First-page-of-the-Wizard-for-modeling-LpdDivision)
+
+#### Second page of the Wizard for LpdDivision
+On the second page of the Wizard we select DbContext that will be used to choose the entity for the View. Select `LpPhBkContext.csproj` and the LpPhbkDbContext class using the drop-down lists. Click `Next`-button.
+
+#### Other pages for LpdDivision
+- The View defined for the `PhbkDbContext` and the View defined for the `LpPhBkContext` are identical
+  - As a result, other pages of the Wizard will be the same as for modeling LpdDivision.
+
+### Web Api Services for LprDivision01View
+- repeat the steps described in the [ Web Api Services for LpdDivision ](#Web-Api-Services-for-LpdDivision) until third page.
+- starting from third page repeat other steps described in the [ Web Api Services for modeling LprDivision01View ](#Web-Api-Services-for-modeling-LprDivision01View).
+
+### Web Api Services for LprDivision02View
+- repeat the steps described in the [ Web Api Services for LpdDivision ](#Web-Api-Services-for-LpdDivision) until third page.
+- starting from third page repeat other steps described in the [ Web Api Services for modeling LprDivision02View ](#Web-Api-Services-for-modeling-LprDivision02View).
