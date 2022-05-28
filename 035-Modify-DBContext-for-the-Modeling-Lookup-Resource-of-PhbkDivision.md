@@ -417,7 +417,7 @@ It modifies `OnModelCreating`-method of the DbContext class as shown below:
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s11.png)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki35s13.png)
 </details>
 It modifies `OnModelCreating`-method of the DbContext class as shown below:
 
