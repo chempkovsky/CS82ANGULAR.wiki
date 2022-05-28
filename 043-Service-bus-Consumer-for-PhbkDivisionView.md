@@ -45,7 +45,7 @@
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki42s02.png)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki43s02.png)
 </details>
 
 - We need to make modifications of the `phbk-division-view.masstransit.consumer.cs`-file
