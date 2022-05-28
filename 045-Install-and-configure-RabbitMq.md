@@ -7,7 +7,9 @@
 - [ Available commands ](#Available-commands)
 - [ Guest user ](#Guest-user)
 - [ Virtual host ](#Virtual-host)
-
+- [ Management plugin ](#Management-plugin)
+- [ Setup RabbitMq ](#Setup-RabbitMq)
+  - [ enable Management plugin ](#enable-Management-plugin)
 ## Notes
 - As it was mentioned in the [article 038](https://github.com/chempkovsky/CS82ANGULAR/wiki/038-Add-the-MassTransit-service-bus-to-the-projects-and-change-projects-references), we are going to use RabbitMq as a transport for our MassTransit Service bus.
 - Thus, RabbitMq must be installed and configured in our local or virtual network environment.
@@ -78,3 +80,34 @@ We need to set `RABBITMQ_BASE`-variable first
 ### Virtual host
 - Default RabbitMq Virtual host has a `/`-name. 
  - We will create additional Virtual host for our app.
+
+### Management plugin
+- Turning On Management plugin makes Web UI interface enabled. In many cases it simplifies RabbitMq Admin's life.
+
+### Setup RabbitMq
+#### enable Management plugin
+- run [RabbitMq command prompt](#Available-commands)
+- enable Management plugin with `rabbitmq-plugins enable rabbitmq_management`-command
+
+````
+C:\Program Files\RabbitMQ Server\rabbitmq_server-3.9.16\sbin>rabbitmq-plugins enable rabbitmq_management
+Enabling plugins on node rabbit@SVR2016SQL2017:
+rabbitmq_management
+The following plugins have been configured:
+  rabbitmq_management
+  rabbitmq_management_agent
+  rabbitmq_web_dispatch
+Applying plugin configuration to rabbit@SVR2016SQL2017...
+Plugin configuration unchanged.
+
+C:\Program Files\RabbitMQ Server\rabbitmq_server-3.9.16\sbin>
+````
+- stop the [service](#Available-commands)
+- start the [service](#Available-commands)
+
+- here is a result
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki44s06.png)
+</details>
