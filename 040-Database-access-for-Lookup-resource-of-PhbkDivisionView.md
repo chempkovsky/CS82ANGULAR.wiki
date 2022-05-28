@@ -171,7 +171,7 @@ namespace LpPhBkContext.PhBk
             modelBuilder.Entity<LpdDivision>().HasKey(p => p.DivisionNameId);
             modelBuilder.Entity<LprDivision01>().HasOne(d => d.DivisionNameDict)
                 .WithMany(m => m.DivisionRef01)
-                .HasForeignKey(d => d.DivisionId)
+                .HasForeignKey(d => d.DivisionNameIdRef)
                 .HasPrincipalKey(p => p.DivisionNameId)
                 .IsRequired(true)
                 .OnDelete(DeleteBehavior.NoAction);
