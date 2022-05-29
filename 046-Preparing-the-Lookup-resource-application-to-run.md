@@ -1,6 +1,9 @@
 #### [ Notes ](#Notes)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Set up LpPhBkWebApp ](#Set-up-LpPhBkWebApp)
+  - [ appsettings ](#appsettings)
+  - [ Program for LpPhBkWebApp ](#Program-for-LpPhBkWebApp)
+  - [ LpPhbkDbContext ](#LpPhbkDbContext)
 - [ Set up PhBkWebApp ](#Set-up-PhBkWebApp)
 
 
@@ -107,7 +110,202 @@ namespace LpPhBkViews.PhBk {
 ````
 </details>
 
-- Here is the last thing we have to mention. What to do if an application needs more than one **lookup resource** and under the requirements distinct **lookup resource** must use distinct RabbitMq-servers. What if the application requires more than one **lookup resource** and the requirements claim: different **lookup resources** must use different RabbitMq servers. It means, app requires more than one Service Bus to connect to. To answer this question read the article [MultiBus](https://masstransit-project.com/usage/containers/multibus.html). 
+- Here is the last thing we have to mention. What if the application requires more than one **lookup resource** and the requirements claim: different **lookup resources** must use different RabbitMq servers. It means, app requires more than one Service Bus to connect to. To answer this question read the article [MultiBus](https://masstransit-project.com/usage/containers/multibus.html). 
 
 ### Set up LpPhBkWebApp
+#### appsettings
+- RabbitMq
+  - the IP address RabbitMq host is equal to `192.168.100.3`.
+  - RabbitMq Virtual Host name is `phbkhost`
+  - there is no RabbitMq cluster
+  - `admin/admin` is RabbitMq user 
+- Expected database connection name is `LpPhBkConnection`
+- `appsettings.json`-file will be as folows:
 
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "LpPhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=LpPhBkDbDef;Persist Security Info=True;User ID=sa;Password=password_here",
+    "AuthConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbAuth;Persist Security Info=True;User ID=sa;Password=password_here",
+    "AspNetConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkAspNet;Persist Security Info=True;User ID=sa;Password=password_here"
+  },
+  "PhbkDivisionViewExtForLkUpConf": {
+    "HostName": "192.168.100.3",
+    "Username": "admin",
+    "Password": "admin",
+    "VirtualHostName": "phbkhost",
+    "ClusterIpAddresses": []
+  }
+}
+````
+</details>
+
+#### Program for LpPhBkWebApp
+- `Program.cs` must include 
+  - database configuration
+  - RabbitMq configuration
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+using LpPhBkContext.PhBk;
+using LpPhBkViews.PhBk;
+using MassTransit;
+using Microsoft.EntityFrameworkCore;
+...
+
+var builder = WebApplication.CreateBuilder(args);
+
+ConfigurationManager configuration = builder.Configuration;
+builder.Services.AddDbContext<LpPhbkDbContext>(options =>
+    options.UseSqlServer(configuration.GetConnectionString("LpPhBkConnection")));
+
+#region MassTransit config
+var phbkDivisionViewExtForLkUpConf = new PhbkDivisionViewExtForLkUpConf();
+configuration.GetSection(PhbkDivisionViewExtForLkUpConf.ConfName).Bind(phbkDivisionViewExtForLkUpConf);
+builder.Services.AddMassTransit(x => {
+
+    x.AddConsumer<PhbkDivisionViewExtForLkUpMsgConsumer>(typeof(PhbkDivisionViewExtForLkUpMsgConsumerDefinition)).Endpoint(e => { });
+    x.UsingRabbitMq((context, configurator) => {
+        configurator.Host(phbkDivisionViewExtForLkUpConf.HostName, phbkDivisionViewExtForLkUpConf.VirtualHostName, h => {
+            h.Username(phbkDivisionViewExtForLkUpConf.Username);
+            h.Password(phbkDivisionViewExtForLkUpConf.Password);
+            if(phbkDivisionViewExtForLkUpConf.ClusterIpAddresses != null)
+            {
+                if(phbkDivisionViewExtForLkUpConf.ClusterIpAddresses.Length > 0)
+                {
+
+                     h.UseCluster((configureCluster) =>
+                     {
+                         for(int i = 0; i < phbkDivisionViewExtForLkUpConf.ClusterIpAddresses.Length; i++)
+                         {
+                             configureCluster.Node(phbkDivisionViewExtForLkUpConf.ClusterIpAddresses[i]);
+                         }
+                     });
+                }
+            }
+            // h.PublisherConfirmation = true;
+            // h.ConfigureBatchPublish(configure => { });
+        });
+        // 
+        // Quorum Queue settings
+        //
+        // configurator.SetQuorumQueue(3);
+        //
+    });
+});
+#endregion
+
+````
+</details>
+
+#### LpPhbkDbContext
+- open `LpPhbkDbContext.cs`-file 
+  - add the constructor
+  - modify `OnModelCreating`-method to populate with lookup data
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+    public class LpPhbkDbContext : DbContext
+    {
+        public LpPhbkDbContext(DbContextOptions<LpPhbkDbContext> options)
+          : base(options)
+        {
+            Database.EnsureCreated();
+        }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<LprDivision02>().HasKey(p => new { p.EntrprsIdRef, p.DivisionNameIdRef, p.DivisionId });
+            modelBuilder.Entity<LprDivision01>().HasKey(p => new { p.DivisionNameIdRef, p.DivisionId });
+            modelBuilder.Entity<LpdDivision>().HasAlternateKey(p => p.DivisionName).HasName("LpdDivisionNameUk");
+            modelBuilder.Entity<LpdDivision>().HasKey(p => p.DivisionNameId);
+            modelBuilder.Entity<LprDivision01>().HasOne(d => d.DivisionNameDict)
+                .WithMany(m => m.DivisionRef01)
+                .HasForeignKey(d => d.DivisionNameIdRef)
+                .HasPrincipalKey(p => p.DivisionNameId)
+                .IsRequired(true)
+                .OnDelete(DeleteBehavior.NoAction);
+            modelBuilder.Entity<LprDivision02>().HasOne(d => d.DivisionNameDict)
+                .WithMany(m => m.DivisionRef02)
+                .HasForeignKey(d => d.DivisionNameIdRef)
+                .HasPrincipalKey(p => p.DivisionNameId)
+                .IsRequired(true)
+                .OnDelete(DeleteBehavior.NoAction);
+
+
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 1,  DivisionName = "Division 11"  });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 2,  DivisionName = "Division 12" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 3,  DivisionName = "Division 13" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 4,  DivisionName = "Division 14" });
+
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 5,  DivisionName = "Division 21" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 6,  DivisionName = "Division 22" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 7,  DivisionName = "Division 23" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 8,  DivisionName = "Division 24" });
+
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 9,  DivisionName = "Division 31" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 10, DivisionName = "Division 32" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 11, DivisionName = "Division 33" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 12, DivisionName = "Division 34" });
+
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 13, DivisionName = "Division 41" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 14, DivisionName = "Division 42" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 15, DivisionName = "Division 43" });
+            modelBuilder.Entity<LpdDivision>().HasData(new { DivisionNameId = 16, DivisionName = "Division 44" });
+
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 11, DivisionNameIdRef = 1 });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 12, DivisionNameIdRef = 2 });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 13, DivisionNameIdRef = 3 });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 14, DivisionNameIdRef = 4 });
+
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 21, DivisionNameIdRef = 5 });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 22, DivisionNameIdRef = 6 });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 23, DivisionNameIdRef = 7 });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 24, DivisionNameIdRef = 8 });
+
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 31, DivisionNameIdRef = 9   });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 32, DivisionNameIdRef = 10  });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 33, DivisionNameIdRef = 11  });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 34, DivisionNameIdRef = 12  });
+
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 41, DivisionNameIdRef = 13 });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 42, DivisionNameIdRef = 14 });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 43, DivisionNameIdRef = 15 });
+            modelBuilder.Entity<LprDivision01>().HasData(new { DivisionId = 44, DivisionNameIdRef = 16 });
+
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 11, DivisionNameIdRef = 1,  EntrprsIdRef = 1 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 12, DivisionNameIdRef = 2,  EntrprsIdRef = 1 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 13, DivisionNameIdRef = 3,  EntrprsIdRef = 1 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 14, DivisionNameIdRef = 4,  EntrprsIdRef = 1 });
+
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 21, DivisionNameIdRef = 5,  EntrprsIdRef = 2 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 22, DivisionNameIdRef = 6,  EntrprsIdRef = 2 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 23, DivisionNameIdRef = 7,  EntrprsIdRef = 2 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 24, DivisionNameIdRef = 8,  EntrprsIdRef = 2 });
+
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 31, DivisionNameIdRef = 9,  EntrprsIdRef = 3 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 32, DivisionNameIdRef = 10, EntrprsIdRef = 3 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 33, DivisionNameIdRef = 11, EntrprsIdRef = 3 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 34, DivisionNameIdRef = 12, EntrprsIdRef = 3 });
+
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 41, DivisionNameIdRef = 13, EntrprsIdRef = 4 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 42, DivisionNameIdRef = 14, EntrprsIdRef = 4 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 43, DivisionNameIdRef = 15, EntrprsIdRef = 4 });
+            modelBuilder.Entity<LprDivision02>().HasData(new { DivisionId = 44, DivisionNameIdRef = 16, EntrprsIdRef = 4 });
+        }
+    }
+````
+</details>
