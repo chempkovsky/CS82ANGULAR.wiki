@@ -107,6 +107,7 @@ namespace LpPhBkViews.PhBk {
 ````
 </details>
 
+- Here is the last thing we have to mention. What to do if an application needs more than one **lookup resource** and under the requirements distinct **lookup resource** must use distinct RabbitMq-servers. What if the application requires more than one **lookup resource** and the requirements claim: different **lookup resources** must use different RabbitMq servers. It means, app requires more than one Service Bus to connect to. To answer this question read the article [MultiBus](https://masstransit-project.com/usage/containers/multibus.html). 
 
 ### Set up LpPhBkWebApp
 
