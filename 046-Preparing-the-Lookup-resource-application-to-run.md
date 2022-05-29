@@ -1,11 +1,14 @@
 #### [ Notes ](#Notes)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Set up LpPhBkWebApp ](#Set-up-LpPhBkWebApp)
-  - [ appsettings ](#appsettings)
+  - [ appsettings for LpPhBkWebApp ](#appsettings-for-LpPhBkWebApp)
   - [ Program for LpPhBkWebApp ](#Program-for-LpPhBkWebApp)
   - [ LpPhbkDbContext ](#LpPhbkDbContext)
   - [ run LpPhBkWebApp ](#run-LpPhBkWebApp)
 - [ Set up PhBkWebApp ](#Set-up-PhBkWebApp)
+  - [ appsettings for PhBkWebApp ](#appsettings-for-PhBkWebApp)
+  - [ Program for PhBkWebApp ](#Program-for-PhBkWebApp)
+  - [ run PhBkWebApp ](#run-PhBkWebApp)
 
 
 ## Notes
@@ -114,7 +117,7 @@ namespace LpPhBkViews.PhBk {
 - Here is the last thing we have to mention. What if the application requires more than one **lookup resource** and the requirements claim: different **lookup resources** must use different RabbitMq servers. It means, app requires more than one Service Bus to connect to. To answer this question read the article [MultiBus](https://masstransit-project.com/usage/containers/multibus.html). 
 
 ### Set up LpPhBkWebApp
-#### appsettings
+#### appsettings for LpPhBkWebApp
 - RabbitMq
   - the IP address RabbitMq host is equal to `192.168.100.3`.
   - RabbitMq Virtual Host name is `phbkhost`
@@ -155,7 +158,7 @@ namespace LpPhBkViews.PhBk {
 - `Program.cs` must include 
   - database configuration
   - RabbitMq configuration
-
+    - `x.AddConsumer<PhbkDivisionViewExtForLkUpMsgConsumer>(typeof(PhbkDivisionViewExtForLkUpMsgConsumerDefinition)).Endpoint(e => { });` line of code declares the consumer.
 <details>
   <summary>Click to show the code</summary>
 
@@ -320,3 +323,95 @@ builder.Services.AddMassTransit(x => {
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s01.png)
 </details>
 
+### Set up PhBkWebApp
+#### appsettings for PhBkWebApp
+- we add the same `PhbkDivisionViewExtForLkUpConf`-section as for [ appsettings for LpPhBkWebApp ](#appsettings-for-LpPhBkWebApp)
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "PhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbDef;Persist Security Info=True;User ID=sa;Password=your_passwork_here",
+    "AuthConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbAuth;Persist Security Info=True;User ID=sa;Password=your_passwork_here",
+    "AspNetConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkAspNet;Persist Security Info=True;User ID=sa;Password=your_passwork_here"
+  },
+  "JWT": {
+    "ValidAudience": "PhBkAudience",
+    "ValidIssuer": "PhBkIssuer",
+    "Secret": "JWTAuthenticationHIGHsecuredPasswordVVVp1OH7Xzyr"
+  },
+  "PhbkDivisionViewExtForLkUpConf": {
+    "HostName": "192.168.100.3",
+    "Username": "admin",
+    "Password": "admin",
+    "VirtualHostName": "phbkhost",
+    "ClusterIpAddresses": []
+  }
+
+}
+````
+</details>
+
+#### Program for PhBkWebApp
+- add the following code to `Program.cs`-file of `PhBkWebApp`
+  - `x.AddRequestClient<IPhbkDivisionViewExtForLkUpMsg>();`-line of code declares the message sender
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+...
+#region MassTransit config
+var phbkDivisionViewExtForLkUpConf = new PhbkDivisionViewExtForLkUpConf();
+configuration.GetSection(PhbkDivisionViewExtForLkUpConf.ConfName).Bind(phbkDivisionViewExtForLkUpConf);
+builder.Services.AddMassTransit(x => {
+
+    x.AddRequestClient<IPhbkDivisionViewExtForLkUpMsg>();
+
+    x.UsingRabbitMq((context, configurator) => {
+        configurator.Host(phbkDivisionViewExtForLkUpConf.HostName, phbkDivisionViewExtForLkUpConf.VirtualHostName, h => {
+            h.Username(phbkDivisionViewExtForLkUpConf.Username);
+            h.Password(phbkDivisionViewExtForLkUpConf.Password);
+            if (phbkDivisionViewExtForLkUpConf.ClusterIpAddresses != null)
+            {
+                if (phbkDivisionViewExtForLkUpConf.ClusterIpAddresses.Length > 0)
+                {
+
+                    h.UseCluster((configureCluster) => {
+                        for (int i = 0; i < phbkDivisionViewExtForLkUpConf.ClusterIpAddresses.Length; i++)
+                        {
+                            configureCluster.Node(phbkDivisionViewExtForLkUpConf.ClusterIpAddresses[i]);
+                        }
+                    });
+                }
+            }
+            // h.PublisherConfirmation = true;
+            // h.ConfigureBatchPublish(configure => { });
+        });
+        // 
+        // Quorum Queue settings
+        //
+        // configurator.SetQuorumQueue(3);
+        //
+    });
+});
+#endregion
+...
+````
+</details>
+
+#### run PhBkWebApp
+- run LpPhBkWebApp
+- Open managamennt console of RabbitMq server:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s02.png)
+</details>
