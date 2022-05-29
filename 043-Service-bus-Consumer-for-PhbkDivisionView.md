@@ -80,9 +80,9 @@ var builder = WebApplication.CreateBuilder(args);
 #region MassTransit config
 builder.Services.AddMassTransit(x => {
 
-    x.AddConsumer<PhbkDivisionViewExtForLkUpMsgConsumer>(typeof(PhbkDivisionViewExtForLkUpMsgConsumerDefinition))
-        .Endpoint(e =>
-        {
+    x.AddConsumer<PhbkDivisionViewExtForLkUpMsgConsumer>(typeof(PhbkDivisionViewExtForLkUpMsgConsumerDefinition));
+        //.Endpoint(e =>
+        //{
             // override the default endpoint name
             // e.Name =   phbk-division-view;
 
@@ -100,7 +100,7 @@ builder.Services.AddMassTransit(x => {
             // set if each service instance should have its own endpoint for the consumer
             // so that messages fan out to each instance.
             e.InstanceId = "something-unique";
-        });
+        //});
 
     x.UsingRabbitMq((context, configurator) => {
         configurator.Host("192.168.100.4", "RabbitMq_virtual_host_name", h =>
@@ -127,6 +127,8 @@ builder.Services.AddMassTransit(x => {
         //
         // configurator.SetQuorumQueue(3);
         //
+
+        configurator.ConfigureEndpoints(context);
 
     });
 });
