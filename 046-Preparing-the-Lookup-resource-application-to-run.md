@@ -326,6 +326,28 @@ builder.Services.AddMassTransit(x => {
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s01.png)
 </details>
 
+- MassTransit creates two Exchanges for the consumer
+  - Expected only one
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s03.png)
+</details>
+
+- MassTransit creates one Queue for the consumer
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s03.png)
+</details>
+
+
+- MassTransit creates two bindings for the consumer.
+
+- Close App
+- remove Queue and Exchanges by hand.
+
 ### Set up PhBkWebApp
 #### appsettings for PhBkWebApp
 - we add the same `PhbkDivisionViewExtForLkUpConf`-section as for [ appsettings for LpPhBkWebApp ](#appsettings-for-LpPhBkWebApp)
@@ -419,3 +441,8 @@ builder.Services.AddMassTransit(x => {
 
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s02.png)
 </details>
+
+- Exchange is created only after any `PhbkDivisionView` changed (Only after `await pe.Publish<IPhbkDivisionViewExtForLkUpMsg>(...)`-first method call).
+  - No Queue, nor Bindings is created for the message producer!!! **Consumer app must be started first.**
+ 
+
