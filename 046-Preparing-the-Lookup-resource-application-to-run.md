@@ -23,7 +23,7 @@
   - open `PhBk/phbk-division-view.extforlkup.interface.cs`-file of the `LpPhBkViews`-project. In addition to interfaces, the `PhbkDivisionViewExtForLkUpConf` class has been declared along with instructions on how to use it. These instructions include
     - Section name of the `appsettings.json`-file
     - The sample code which must be added to `Program.cs`-file
-  - read the [article 034](https://github.com/chempkovsky/CS82ANGULAR/wiki/034-CREATING-LOOKUP-RESOURCE-PROJECTS) The `LpPhBkViews`-project is shared by `LpPhBkWebApp` and `LpPhBkWebApp`. Thus, `PhbkDivisionViewExtForLkUpConf`-class you can use in both apps. `LpPhBkWebApp` sends messages. `LpPhBkWebApp` consumes messages. If both apps use the same RabbitMq-server(or cluster) then both apps must used the same RabbitMq-settings.
+  - read the [article 034](https://github.com/chempkovsky/CS82ANGULAR/wiki/034-CREATING-LOOKUP-RESOURCE-PROJECTS) The `LpPhBkViews`-project is shared by `LpPhBkWebApp` and `LpPhBkWebApp`. Thus, `PhbkDivisionViewExtForLkUpConf`-class you can use in both apps. `LpPhBkWebApp` sends messages. `LpPhBkWebApp` consumes messages. If both apps use the same RabbitMq-server(or cluster) then both apps must use the same RabbitMq-settings.
 
 <details>
   <summary>Click to show the code</summary>
