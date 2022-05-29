@@ -408,7 +408,7 @@ builder.Services.AddMassTransit(x => {
 </details>
 
 #### run PhBkWebApp
-- run LpPhBkWebApp
+- run PhBkWebApp
 - Open managamennt console of RabbitMq server:
 <details>
   <summary>Click to show the picture</summary>
