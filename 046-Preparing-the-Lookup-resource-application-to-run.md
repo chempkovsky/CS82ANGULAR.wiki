@@ -339,7 +339,7 @@ builder.Services.AddMassTransit(x => {
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s03.png)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s04.png)
 </details>
 
 
