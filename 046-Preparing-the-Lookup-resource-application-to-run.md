@@ -158,7 +158,8 @@ namespace LpPhBkViews.PhBk {
 - `Program.cs` must include 
   - database configuration
   - RabbitMq configuration
-    - `x.AddConsumer<PhbkDivisionViewExtForLkUpMsgConsumer>(typeof(PhbkDivisionViewExtForLkUpMsgConsumerDefinition)).Endpoint(e => { });` line of code declares the consumer.
+    - `x.AddConsumer<PhbkDivisionViewExtForLkUpMsgConsumer>(typeof(PhbkDivisionViewExtForLkUpMsgConsumerDefinition)); //.Endpoint(e => { });` line of code declares the consumer.
+    - `configurator.ConfigureEndpoints(context);`-method call required for the consumer. 
 <details>
   <summary>Click to show the code</summary>
 
@@ -180,7 +181,7 @@ var phbkDivisionViewExtForLkUpConf = new PhbkDivisionViewExtForLkUpConf();
 configuration.GetSection(PhbkDivisionViewExtForLkUpConf.ConfName).Bind(phbkDivisionViewExtForLkUpConf);
 builder.Services.AddMassTransit(x => {
 
-    x.AddConsumer<PhbkDivisionViewExtForLkUpMsgConsumer>(typeof(PhbkDivisionViewExtForLkUpMsgConsumerDefinition)).Endpoint(e => { });
+    x.AddConsumer<PhbkDivisionViewExtForLkUpMsgConsumer>(typeof(PhbkDivisionViewExtForLkUpMsgConsumerDefinition)); //.Endpoint(e => { });
     x.UsingRabbitMq((context, configurator) => {
         configurator.Host(phbkDivisionViewExtForLkUpConf.HostName, phbkDivisionViewExtForLkUpConf.VirtualHostName, h => {
             h.Username(phbkDivisionViewExtForLkUpConf.Username);
@@ -207,6 +208,8 @@ builder.Services.AddMassTransit(x => {
         //
         // configurator.SetQuorumQueue(3);
         //
+
+        configurator.ConfigureEndpoints(context);
     });
 });
 #endregion
@@ -362,7 +365,8 @@ builder.Services.AddMassTransit(x => {
 
 #### Program for PhBkWebApp
 - add the following code to `Program.cs`-file of `PhBkWebApp`
-  - `x.AddRequestClient<IPhbkDivisionViewExtForLkUpMsg>();`-line of code declares the message sender
+  - `x.AddRequestClient<IPhbkDivisionViewExtForLkUpMsg>();`-line of code declares the message producer
+  - `configurator.ConfigureEndpoints(context);` method call **is NOT used**.
 <details>
   <summary>Click to show the code</summary>
 
