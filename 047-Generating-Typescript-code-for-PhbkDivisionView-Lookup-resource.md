@@ -11,6 +11,7 @@
   - [ create folders for LprDivision02View ](#create-folders-for-LprDivision02View)
   - [ 01100 Interfaces batch for LprDivision02View ](#01100-Interfaces-batch-for-LprDivision02View)
   - [ 01400-WebApiService batch for LprDivision02View ](#01400-WebApiService-batch-for-LprDivision02View)
+- [ PhbkDivisionView ](#PhbkDivisionView)
 
 ## Notes
 - We need to generate Interfaces, Services and Datasources for
@@ -87,3 +88,8 @@
   - dbcontext: `PhbkDbContext` (**NOT** `LpPhbkDbContext`!!!)
   - View: `LprDivision02View`
   - batch: `01400-WebApiService.json`
+
+### PhbkDivisionView
+- repeat the steps of the article [01 Generating interfaces](https://github.com/chempkovsky/CS82ANGULAR/wiki/031.1-Typescript-Classes-for-the-Third-View-(Material-UI)#01-Generating-interfaces)
+- repeat the steps of the article [02 Generating service and datasource](https://github.com/chempkovsky/CS82ANGULAR/wiki/031.1-Typescript-Classes-for-the-Third-View-(Material-UI)#02-Generating-service-and-datasource)
+- repeat the steps of the article [03 Generating Sform](https://github.com/chempkovsky/CS82ANGULAR/wiki/031.1-Typescript-Classes-for-the-Third-View-(Material-UI)#03-Generating-Sform)
