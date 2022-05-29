@@ -4,6 +4,7 @@
   - [ appsettings ](#appsettings)
   - [ Program for LpPhBkWebApp ](#Program-for-LpPhBkWebApp)
   - [ LpPhbkDbContext ](#LpPhbkDbContext)
+  - [ run LpPhBkWebApp ](#run-LpPhBkWebApp)
 - [ Set up PhBkWebApp ](#Set-up-PhBkWebApp)
 
 
@@ -309,3 +310,13 @@ builder.Services.AddMassTransit(x => {
     }
 ````
 </details>
+
+#### run LpPhBkWebApp
+- run LpPhBkWebApp
+- Open managamennt console of RabbitMq server:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s01.png)
+</details>
+
