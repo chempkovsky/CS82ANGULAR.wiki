@@ -133,7 +133,9 @@ export class AppConfigService {
 
 - run Webapi apps
 - run angular app
-- click `list of Divisions` and make sure that filtering by Lookup resource is available only for **re01** table
+
+- along mode
+  - click `list of Divisions` and make sure that filtering by Lookup resource is available only for **re01** table
 <details>
   <summary>Click to show the picture</summary>
 
@@ -141,12 +143,24 @@ export class AppConfigService {
 
 </details>
 
-- click `list of Enterprises`
-  - select `Divisions` as detail
-- and make sure that filtering by Lookup resource is available only for **re02** table
+- one-to-many mode
+  - click `list of Enterprises`
+    - select `Divisions` as detail ()
+  - and make sure that filtering by Lookup resource is available only for **re02** table
 <details>
   <summary>Click to show the picture</summary>
 
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s06.png)
 
 </details>
+
+- Make sure that for both modes (along and one-to-many) lookup is functional and filtering is functional.
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s08.png)
+
+</details>
+
+- **Note:** for both modes all database queries are performed on a unique or primary key!!!
