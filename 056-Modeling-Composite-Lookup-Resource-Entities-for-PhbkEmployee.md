@@ -55,6 +55,8 @@ namespace PhBkEntity.PhBk
         [Required]
         public string EmpLastName { get; set; } = null!;
 
+        public List<LprEmployee01> EmployeeRef01 { get; set; } = null!;
+        public List<LprEmployee02> EmployeeRef02 { get; set; } = null!;
     }
 }
 #endif
@@ -86,6 +88,9 @@ namespace PhBkEntity.PhBk
         [StringLength(25, MinimumLength = 3, ErrorMessage = "Invalid")]
         [Required]
         public string EmpFirstName { get; set; } = null!;
+
+        public List<LprEmployee01> EmployeeRef01 { get; set; } = null!;
+        public List<LprEmployee02> EmployeeRef02 { get; set; } = null!;
     }
 }
 #endif
@@ -116,6 +121,9 @@ namespace PhBkEntity.PhBk
         [Display(Description = "Row id", Name = "Employee Second Name", Prompt = "Enter Employee Second Name", ShortName = "Second Name")]
         [StringLength(25, ErrorMessage = "Invalid")]
         public string EmpSecondName { get; set; } = string.Empty;
+
+        public List<LprEmployee01> EmployeeRef01 { get; set; } = null!;
+        public List<LprEmployee02> EmployeeRef02 { get; set; } = null!;
     }
 }
 #endif
