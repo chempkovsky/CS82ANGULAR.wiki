@@ -9,8 +9,8 @@
   - `EmpFirstName`
   - `EmpSecondName`
 - the end user can define a partial filter 
- - for one prop: `EmpLastName`
- - for two prop: `EmpLastName` and `EmpFirstName`
+  - for one prop: `EmpLastName`
+  - for two prop: `EmpLastName` and `EmpFirstName`
 - According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) we need to create three **lookup dictionary**-table and two **lookup refs**-table. (The number of the **lookup refs**-tables depends on the number of the foreign keys)
 - each dictionary table table 
   - should have two columns:
