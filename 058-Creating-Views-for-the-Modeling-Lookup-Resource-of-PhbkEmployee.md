@@ -13,7 +13,7 @@
 
 ## Steps required to accomplish the task
 - We do not describe step by step instructions
-  - please repeat the steps similar to those described in the [article 028](https://github.com/chempkovsky/CS82ANGULAR/wiki/028-Modify-DBContext-for-the-entity-with-foreign-key-(Division)).
+  - please repeat the steps similar to those described in the [article 036](https://github.com/chempkovsky/CS82ANGULAR/wiki/036-Creating-Views-for-the-Modeling-Lookup-Resource-of-PhbkDivision).
 
 ### Project for the Views
 - Views must be generated in the shared `LpPhBkViews.csproj` and in the same `PhBk`-folder
