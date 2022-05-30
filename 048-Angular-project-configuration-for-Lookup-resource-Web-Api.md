@@ -6,6 +6,7 @@
   - [ assets AppConfig ](#assets-AppConfig)
   - [ AppConfig service ](#AppConfig-service)
   - [ AppGlblSettings service ](#AppGlblSettings-service)
+- [Test](#Test)
 
 ## Notes
 - read the article [034 CREATING LOOKUP RESOURCE PROJECTS](https://github.com/chempkovsky/CS82ANGULAR/wiki/034-CREATING-LOOKUP-RESOURCE-PROJECTS)
@@ -117,4 +118,35 @@ export class AppConfigService {
         return reslt;
     } 
 ````
+</details>
+
+### Test
+- To start both Web Api apps right click solution node and select `Properties`-menu item
+  - in the `Properties`-dialog click `Common Properties/Startup Project`
+    - click `Multiple Startup Projects` and select both `PhBkWebApp` and `LpPhBkWebApp`
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s07.png)
+
+</details>
+
+- run Webapi apps
+- run angular app
+- click `list of Divisions` and make sure that filtering by Lookup resource is available only for **re01** table
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s05.png)
+
+</details>
+
+- click `list of Enterprises`
+  - select `Divisions` as detail
+- and make sure that filtering by Lookup resource is available only for **re02** table
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s06.png)
+
 </details>
