@@ -1,6 +1,8 @@
 #### [ Notes ](#Notes)
 #### [ Lookup dictionaries ](#Lookup-dictionaries)
 - [ Lookup dictionary for EmpLastName ](#Lookup-dictionary-for-EmpLastName)
+- [ Lookup dictionary for EmpFirstName ](#Lookup-dictionary-for-EmpFirstName)
+- [ Lookup dictionary for EmpSecondName ](#Lookup-dictionary-for-EmpSecondName)
 
 ## Notes
 - We say that a **Lookup Resource** is **Composite** if it has more than one search property.
@@ -28,5 +30,78 @@
   <summary>Click to show the code</summary>
 
 ````csharp
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class LpdEmpLastName
+    {
+
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Display(Description = "Row id", Name = "Id of the Row", Prompt = "Enter Row Id", ShortName = "Row Id")]
+        [Required]
+        public int EmpLastNameId { get; set; }
+
+        [Display(Description = "Last Name of the Employee", Name = "Employee Last Name", Prompt = "Enter Employee Last Name", ShortName = "Last Name")]
+        [StringLength(40, MinimumLength = 3, ErrorMessage = "Invalid")]
+        [Required]
+        public string EmpLastName { get; set; } = null!;
+
+    }
+}
+````
+</details>
+
+### Lookup dictionary for EmpFirstName
+- `LpdEmpFirstName` will be the name of the dictionary table
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class LpdEmpFirstName
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Display(Description = "Row id", Name = "Id of the Row", Prompt = "Enter Row Id", ShortName = "Row Id")]
+        [Required]
+        public int EmpFirstNameId { get; set; }
+
+        [Display(Description = "First Name of the Employee", Name = "Employee First Name", Prompt = "Enter Employee First Name", ShortName = "First Name")]
+        [StringLength(25, MinimumLength = 3, ErrorMessage = "Invalid")]
+        [Required]
+        public string EmpFirstName { get; set; } = null!;
+    }
+}
+````
+</details>
+
+### Lookup dictionary for EmpSecondName
+- `LpdEmpSecondName` will be the name of the dictionary table
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class LpdEmpSecondName
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Display(Description = "Row id", Name = "Id of the Row", Prompt = "Enter Row Id", ShortName = "Row Id")]
+        [Required]
+        public int EmpSecondNameId { get; set; }
+
+        [Display(Description = "Row id", Name = "Employee Second Name", Prompt = "Enter Employee Second Name", ShortName = "Second Name")]
+        [StringLength(25, ErrorMessage = "Invalid")]
+        public string EmpSecondName { get; set; } = string.Empty;
+    }
+}
 ````
 </details>
