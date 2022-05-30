@@ -163,4 +163,6 @@ export class AppConfigService {
 
 </details>
 
+- check if insert, update, delete operations on Division Item modify **Lookup resource**. You must be aware, sometimes updated item goes into another place of the query result. Query of the **Lookup resource** returns items without sorting. 
+
 - **Note:** for both modes all database queries are performed on a unique or primary key!!!
