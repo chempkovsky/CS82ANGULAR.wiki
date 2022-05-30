@@ -5,7 +5,7 @@
 - read [the following article as reminder](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#using-dbcontext-wizard-is-absolutely-necessary)
 
 ## Steps required to accomplish the task
-- We do not describe step by step instruction
+- We do not describe step by step instructions
   - please repeat the steps similar to those described in the [article 028](https://github.com/chempkovsky/CS82ANGULAR/wiki/028-Modify-DBContext-for-the-entity-with-foreign-key-(Division)).
 - Before you begin, please modify `Directory.Build.props`-file as it described in the [Reset Directory Build props file](https://github.com/chempkovsky/CS82ANGULAR/wiki/035-Modify-DBContext-for-the-Modeling-Lookup-Resource-of-PhbkDivision#Reset-Directory-Build-props-file)
  
