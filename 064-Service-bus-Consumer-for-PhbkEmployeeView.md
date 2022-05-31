@@ -2,6 +2,7 @@
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Open generated file ](#Open-generated-file)
   - [ Find and replace ](#Find-and-replace)
+- [ Configuring MassTransit for an Application ](#Configuring-MassTransit-for-an-Application)
 
 
 ## Notes
@@ -41,3 +42,7 @@
 
 - **Note:** The **Lookup resource** Helper and Consumer Classes are the only two classes that need to be modified after generation. We can not use `LpPhbkDbContext` to generate `phbk-employee-view.masstransit.consumer.cs`-file. Without additional foreign keys, the Wizard will not be able to recognize the  group of tables as a **lookup resource**. To be recognizable as a **lookup resource**, `LprEmployee01` and `LprEmployee02` tables must have a foreign key, which references `PhbkEmployeeView`-table. In addition `LprEmployee02` must have a foreign key, which references `PhbkDivision`-table... In short, **find and replace**-approach is optimal.
 
+### Configuring MassTransit for an Application
+- open `phbk-employee-view.masstransit.consumer.cs`-file
+  - at the beginning of the file you will find instruction of how to setup the app to connect to Service bus
+- read the article [Configuring MassTransit for an Application](https://github.com/chempkovsky/CS82ANGULAR/wiki/043-Service-bus-Consumer-for-PhbkDivisionView#Configuring-MassTransit-for-an-Application) to view the setup instruction code.
