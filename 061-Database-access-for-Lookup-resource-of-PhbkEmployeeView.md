@@ -156,13 +156,13 @@ namespace LpPhBkContext.PhBk
   - `PhBk` is the destination folder for the Views
 
 #### Regenerate LpdEmpLastNameView and LpdEmpLastNameViewPage
-- the settings are the same as those described in the article [article 058 for LpdEmpLastNameView] (https://github.com/chempkovsky/CS82ANGULAR/wiki/058-Creating-Views-for-the-Modeling-Lookup-Resource-of-PhbkEmployee#views-for-lpdemplastname)
+- the settings are the same as those described in the article [article 058 for LpdEmpLastNameView](https://github.com/chempkovsky/CS82ANGULAR/wiki/058-Creating-Views-for-the-Modeling-Lookup-Resource-of-PhbkEmployee#views-for-lpdemplastname)
 
 #### Regenerate LpdEmpFirstNameView and LpdEmpFirstNameViewPage
-- the settings are the same as those described in the article [article 058 for LpdEmpFirstNameViewPage] (https://github.com/chempkovsky/CS82ANGULAR/wiki/058-Creating-Views-for-the-Modeling-Lookup-Resource-of-PhbkEmployee#views-for-lpdempfirstname)
+- the settings are the same as those described in the article [article 058 for LpdEmpFirstNameViewPage](https://github.com/chempkovsky/CS82ANGULAR/wiki/058-Creating-Views-for-the-Modeling-Lookup-Resource-of-PhbkEmployee#views-for-lpdempfirstname)
 
 #### Regenerate LpdEmpSecondNameView and LpdEmpSecondNameViewPage
-- the settings are the same as those described in the article [article 058 for LpdEmpLastNameView] (https://github.com/chempkovsky/CS82ANGULAR/wiki/058-Creating-Views-for-the-Modeling-Lookup-Resource-of-PhbkEmployee#views-for-lpdempsecondname)
+- the settings are the same as those described in the article [article 058 for LpdEmpLastNameView](https://github.com/chempkovsky/CS82ANGULAR/wiki/058-Creating-Views-for-the-Modeling-Lookup-Resource-of-PhbkEmployee#views-for-lpdempsecondname)
 
 #### Regenerate LprEmployee01View and LprEmployee01ViewPage
 - the settings are as follows:
