@@ -7,4 +7,4 @@
   - `PhBk` is the destination folder for the Entities
 - `LpPhBkContext` is the destination project for the Dbcontext
   - `PhBk` is the destination folder for the Dbcontext
-    - `LpPhBkEmpContext` will be **new** Dbcontext for the `PhbkEmployeeView` Lookup resource
+    - `LpEmpPhBkContext` will be **new** Dbcontext for the `PhbkEmployeeView` Lookup resource
