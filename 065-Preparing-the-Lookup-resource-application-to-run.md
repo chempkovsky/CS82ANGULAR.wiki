@@ -3,8 +3,11 @@
 - [ Set up LpPhBkWebApp ](#Set-up-LpPhBkWebApp)
   - [ appsettings json for LpPhBkWebApp ](#appsettings-json-for-LpPhBkWebApp)
   - [ Program file for LpPhBkWebApp ](#Program-file-for-LpPhBkWebApp)
-
 - [ Set up PhBkWebApp ](#Set-up-PhBkWebApp)
+  - [ appsettings json for PhBkWebApp ](#appsettings-json-for-PhBkWebApp)
+  - [ Program file for PhBkWebApp ](#Program-file-for-PhBkWebApp)
+
+
 ## Notes
 - Since, it's a demo project, we did not create separate WebApi app for the `PhbkEmployeeView` Lookup resource services, though it is highly recommended. 
   - instead, we created a separate Dbcontext for the `PhbkEmployeeView` Lookup resource
@@ -200,5 +203,100 @@ builder.Services.AddMassTransit<IBusLpPhbkEmployee>(x => {
 });
 
 #endregion
+````
+</details>
+
+### Set up PhBkWebApp
+#### appsettings json for PhBkWebApp
+ - we add the same PhbkDivisionViewExtForLkUpConf-section as for [ appsettings json for LpPhBkWebApp ](#appsettings-json-for-LpPhBkWebApp)
+
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+
+  "PhbkDivisionViewExtForLkUpConf": {
+    "HostName": "192.168.100.3",
+    "Username": "admin",
+    "Password": "admin",
+    "VirtualHostName": "phbkhost",
+    "ClusterIpAddresses": []
+  },
+  "PhbkEmployeeViewExtForLkUpConf": {
+    "HostName": "192.168.100.3",
+    "Username": "admin",
+    "Password": "admin",
+    "VirtualHostName": "phbkhost",
+    "ClusterIpAddresses": []
+  }
+````
+</details>
+
+
+#### Program file for PhBkWebApp
+- read the [article])(https://masstransit-project.com/usage/containers/multibus.html) first. (It gives an example configuration)
+  - Add the `IBusLpPhbkEmployee.cs`-file  in the `MassTansitBuses`-folder of the `PhBkControllers.csproj`-project with a code
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+using MassTransit;
+namespace PhBkControllers.MassTansitBuses
+{
+    public interface IBusLpPhbkEmployee: IBus
+    {
+    }
+}
+````
+</details>
+
+- Back to the `Program.cs` file
+  - we get the `PhbkEmployeeViewExtForLkUpConf`-section from `appsettings.json`-file
+  - using `PhbkEmployeeViewExtForLkUpConf`-section we configure second instance of the MassTransit Service Bus
+    - `builder.Services.AddMassTransit<IBusLpPhbkEmployee>`-code declares the second copy of the Service Bus.
+    - `x.AddRequestClient<IPhbkEmployeeViewExtForLkUpMsg>();`-code registers second producer for the second copy of the Service Bus.
+<details>
+  <summary>Click to show the code</summary>
+
+
+````csharp
+#region MassTransit config
+...
+var phbkEmployeeViewExtForLkUpConf = new PhbkEmployeeViewExtForLkUpConf();
+configuration.GetSection(PhbkEmployeeViewExtForLkUpConf.ConfName).Bind(phbkEmployeeViewExtForLkUpConf);
+builder.Services.AddMassTransit<IBusLpPhbkEmployee>(x => {
+
+    x.AddRequestClient<IPhbkEmployeeViewExtForLkUpMsg>();
+
+    x.UsingRabbitMq((context, configurator) => {
+        configurator.Host(phbkEmployeeViewExtForLkUpConf.HostName, phbkEmployeeViewExtForLkUpConf.VirtualHostName, h => {
+            h.Username(phbkEmployeeViewExtForLkUpConf.Username);
+            h.Password(phbkEmployeeViewExtForLkUpConf.Password);
+            if (phbkEmployeeViewExtForLkUpConf.ClusterIpAddresses != null)
+            {
+                if (phbkEmployeeViewExtForLkUpConf.ClusterIpAddresses.Length > 0)
+                {
+
+                    h.UseCluster((configureCluster) => {
+                        for (int i = 0; i < phbkEmployeeViewExtForLkUpConf.ClusterIpAddresses.Length; i++)
+                        {
+                            configureCluster.Node(phbkEmployeeViewExtForLkUpConf.ClusterIpAddresses[i]);
+                        }
+                    });
+                }
+            }
+            // h.PublisherConfirmation = true;
+            // h.ConfigureBatchPublish(configure => { });
+        });
+        // 
+        // Quorum Queue settings
+        //
+        // configurator.SetQuorumQueue(3);
+        //
+    });
+});
+
+#endregion
+
 ````
 </details>
