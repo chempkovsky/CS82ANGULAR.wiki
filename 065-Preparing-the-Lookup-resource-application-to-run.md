@@ -255,6 +255,8 @@ namespace PhBkControllers.MassTansitBuses
   - using `PhbkEmployeeViewExtForLkUpConf`-section we configure second instance of the MassTransit Service Bus
     - `builder.Services.AddMassTransit<IBusLpPhbkEmployee>`-code declares the second copy of the Service Bus.
     - `x.AddRequestClient<IPhbkEmployeeViewExtForLkUpMsg>();`-code registers second producer for the second copy of the Service Bus.
+    - `configurator.ConfigureEndpoints(context);`- method call is **NOT** used.
+
 <details>
   <summary>Click to show the code</summary>
 
