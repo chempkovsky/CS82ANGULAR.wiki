@@ -138,7 +138,7 @@ builder.Services.AddDbContext<LpPhbkDbContext>(options =>
 </details>
 
 - to configure the second instance of the MassTransit Service Bus
-  - read the [article])(https://masstransit-project.com/usage/containers/multibus.html) first. (It gives an example configuration)
+  - read the [article](https://masstransit-project.com/usage/containers/multibus.html) first. (It gives an example configuration)
 - Add the `IBusLpPhbkEmployee.cs`-file  in the `Consumers`-folder of the `LpPhBkControllers.csproj`-project with a code
 <details>
   <summary>Click to show the code</summary>
@@ -234,7 +234,7 @@ builder.Services.AddMassTransit<IBusLpPhbkEmployee>(x => {
 
 
 #### Program file for PhBkWebApp
-- read the [article])(https://masstransit-project.com/usage/containers/multibus.html) first. (It gives an example configuration)
+- read the [article](https://masstransit-project.com/usage/containers/multibus.html) first. (It gives an example configuration)
   - Add the `IBusLpPhbkEmployee.cs`-file  in the `MassTansitBuses`-folder of the `PhBkControllers.csproj`-project with a code
 <details>
   <summary>Click to show the code</summary>
