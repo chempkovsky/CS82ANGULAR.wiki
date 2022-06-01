@@ -161,6 +161,7 @@ namespace LpPhBkControllers.Consumers
 ````csharp
 
 #region MassTransit config
+...
 var phbkEmployeeViewExtForLkUpConf = new PhbkEmployeeViewExtForLkUpConf();
 configuration.GetSection(PhbkEmployeeViewExtForLkUpConf.ConfName).Bind(phbkEmployeeViewExtForLkUpConf);
 builder.Services.AddMassTransit<IBusLpPhbkEmployee>(x => {
