@@ -131,9 +131,8 @@ var builder = WebApplication.CreateBuilder(args);
 ...
 ConfigurationManager configuration = builder.Configuration;
 ...
-builder.Services.AddDbContext<LpPhbkDbContext>(options =>
+builder.Services.AddDbContext<LpEmpPhBkContext>(options =>
     options.UseSqlServer(configuration.GetConnectionString("LpEmpPhBkConnection")));
-
 ````
 </details>
 
