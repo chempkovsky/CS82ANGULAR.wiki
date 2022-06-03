@@ -95,6 +95,6 @@ export class AppConfigService {
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki46s05.png)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki67s01.png)
 
 </details>
