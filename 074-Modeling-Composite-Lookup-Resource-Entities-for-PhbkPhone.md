@@ -192,7 +192,7 @@ namespace PhBkEntity.PhBk
 ````csharp
 modelBuilder.Entity<LprPhone03>().HasKey(p => new { p.PhoneTypeIdRef, p.LpdPhoneIdRef, p.PhoneId });
 ````
-- The following query will be executed during the transition from the selected row of the `PhoneType`-table to the detailed rows of the `Phone`-table.
+  - The following query will be executed during the transition from the selected row of the `PhoneType`-table to the detailed rows of the `Phone`-table.
 ````sql
 select * from LprPhone03 where PhoneTypeIdRef = ?
 ````
