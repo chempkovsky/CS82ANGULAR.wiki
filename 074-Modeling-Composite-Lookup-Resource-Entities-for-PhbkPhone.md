@@ -199,7 +199,7 @@ select * from LprPhone03 where PhoneTypeIdRef = ?
 - The Sql-optimizer will ignore primary key of  the `LprPhone03`-table.  A full table scan will be applied and we'll get into a performance problem. 
 - **The simplest solution** is to deny navigation form `PhoneType`-table to `Phone`-table. If the business requirements for the application are still met even after the abandonment of such navigation, then that's it. We should remove `LprPhone03`-table from the project and remove any navigations from the `PhoneType`-table to the `Phone`-table in the app.
 - Suppose, for business reasons, such navigation is mandatory for the application.
-  - Horizontal partition of the table may be a solution
+  - Horizontal partition of the table may be a solution. But again, if the master table contains only a few rows.
     - [for MySql](https://dev.mysql.com/doc/refman/8.0/en/partitioning-overview.html)
     - [for MSSql](https://docs.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes?view=sql-server-ver16)
     - [for PostgreSql](https://www.postgresql.org/docs/9.1/ddl-partitioning.html)
