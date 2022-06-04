@@ -6,6 +6,11 @@
 - [ lookup refs for one to many mode for PhbkEmployeeView ](#lookup-refs-for-one-to-many-mode-for-PhbkEmployeeView)
 - [ lookup refs for one to many mode for PhoneTypeView ](#lookup-refs-for-one-to-many-mode-for-PhoneTypeView)
   - [ Wrong solution for PhoneTypeView ](#Wrong-solution-for-PhoneTypeView)
+- [ lookup refs for one to many mode for PhbkEmployeeView and PhoneTypeView ](#lookup-refs-for-one-to-many-mode-for-PhbkEmployeeView-and-PhoneTypeView)
+#### [ modification of PhbkPhone table ](#modification-of-PhbkPhone-table)
+#### [ modification of PhbkEmployee table ](#modification-of-PhbkEmployee-table)
+#### [ modification of PhbkPhoneType table ](#modification-of-PhbkPhoneType-table)
+
 
 ## Notes
 - We are going to create **Lookup Resource** for `Phone`-scalar property of `PhbkPhoneView`.
@@ -47,6 +52,12 @@ namespace PhBkEntity.PhBk
         [Display(Description = "Name of the Phone Type", Name = "Phone", Prompt = "Enter Phone", ShortName = "Phone")]
         [Required]
         public string Phone { get; set; } = null!;
+
+        public List<LprPhone01> PhoneRef01 { get; set; } = null!;
+        public List<LprPhone02> PhoneRef02 { get; set; } = null!;
+        public List<LprPhone03> PhoneRef03 { get; set; } = null!;
+        public List<LprPhone04> PhoneRef04 { get; set; } = null!;
+
     }
 }
 #endif
@@ -203,3 +214,201 @@ select * from LprPhone03 where PhoneTypeIdRef = ?
     - [for MySql](https://dev.mysql.com/doc/refman/8.0/en/partitioning-overview.html)
     - [for MSSql](https://docs.microsoft.com/en-us/sql/relational-databases/partitions/partitioned-tables-and-indexes?view=sql-server-ver16)
     - [for PostgreSql](https://www.postgresql.org/docs/9.1/ddl-partitioning.html)
+
+- Any way, current article is devoted the case when there is more than one foreign key, thus the structure of the table is as shown above.
+
+
+### lookup refs for one to many mode for PhbkEmployeeView and PhoneTypeView
+- last case when two foreign keys are included. `LprPhone04` is a name of the table:
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+#if (!NOTMODELING)
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class LprPhone04
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Display(Description = "Row id", Name = "Phone Id", Prompt = "Enter Phone Id", ShortName = "Phone Id")]
+        [Required]
+        public int PhoneId { get; set; }
+        public PhbkPhone Phone { get; set; } = null!;
+
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Display(Description = "Row id", Name = "Id of the Row", Prompt = "Enter Row Id", ShortName = "Row Id")]
+        [Required]
+        public int LpdPhoneIdRef { get; set; }
+
+        public LpdPhone PhoneDict { get; set; } = null!;
+
+
+        [Display(Description = "Row id", Name = "Id of the Employee", Prompt = "Enter Employee  Id", ShortName = "Employee Id")]
+        [Required]
+        public int EmployeeIdRef { get; set; }
+
+        public PhbkEmployee Employee { get; set; } = null!;
+
+        [Display(Description = "Row id", Name = "Phone Type Id", Prompt = "Enter Phone Type Id", ShortName = "Phone Type Id")]
+        [Required]
+        public int PhoneTypeIdRef { get; set; }
+
+        public PhbkPhoneType PhoneType { get; set; } = null!;
+    }
+}
+#endif
+````
+</details>
+
+## modification of PhbkPhone table
+- `LprEmployee01` and `LprEmployee02` and `LprEmployee03` and `LprEmployee04`  reference `PhbkPhone`-table. To accomplish the foreign key declaration we need to add inverse reference in the `PhbkPhone`-table. 
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) the inverse reference code must be inside of `#if (!NOTMODELING) ... #endif`-operator. 
+- Here is a new version `PhbkPhone`-table.
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class PhbkPhone
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Display(Description = "Row id", Name = "Phone Id", Prompt = "Enter Phone Id", ShortName = "Phone Id")]
+        [Required]
+        public int PhoneId { get; set; }
+
+        [StringLength(20, MinimumLength = 3, ErrorMessage = "Invalid")]
+        [Display(Description = "Name of the Phone Type", Name = "Phone", Prompt = "Enter Phone", ShortName = "Phone")]
+        [Required]
+        public string Phone { get; set; } = null!;
+
+        [Display(Description = "Row id", Name = "Phone Type Id", Prompt = "Enter Phone Type Id", ShortName = "Phone Type Id")]
+        [Required]
+        public int PhoneTypeIdRef { get; set; }
+
+        public PhbkPhoneType PhoneType { get; set; } = null!;
+
+
+        [Display(Description = "Row id", Name = "Id of the Employee", Prompt = "Enter Employee  Id", ShortName = "Employee Id")]
+        [Required]
+        public int EmployeeIdRef { get; set; }
+
+        public PhbkEmployee Employee { get; set; } = null!;
+
+#if (!NOTMODELING)
+        public List<LprPhone01> PhoneRefs01 { get; set; } = null!;
+        public List<LprPhone02> PhoneRefs02 { get; set; } = null!;
+        public List<LprPhone03> PhoneRefs03 { get; set; } = null!;
+        public List<LprPhone04> PhoneRefs04 { get; set; } = null!;
+#endif
+
+    }
+}
+````
+</details>
+
+## modification of PhbkEmployee table
+- `LprEmployee02` and `LprEmployee04`  reference `PhbkEmployee`-table. To accomplish the foreign key declaration we need to add inverse reference in the `PhbkEmployee`-table. 
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) the inverse reference code must be inside of `#if (!NOTMODELING) ... #endif`-operator. 
+- Here is a new version `PhbkEmployee`-table.
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class PhbkEmployee
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        [Display(Description = "Row id", Name = "Id of the Employee", Prompt = "Enter Employee  Id", ShortName = "Employee Id")]
+        [Required]
+        public int EmployeeId { get; set; }
+
+        [Display(Description = "First Name of the Employee", Name = "Employee First Name", Prompt = "Enter Employee First Name", ShortName = "First Name")]
+        [StringLength(25, MinimumLength = 3, ErrorMessage = "Invalid")]
+        [Required]
+        public string EmpFirstName { get; set; } = null!;
+
+        [Display(Description = "Last Name of the Employee", Name = "Employee Last Name", Prompt = "Enter Employee Last Name", ShortName = "Last Name")]
+        [StringLength(40, MinimumLength = 3, ErrorMessage = "Invalid")]
+        [Required]
+        public string EmpLastName { get; set; } = null!;
+
+        [Display(Description = "Row id", Name = "Employee Second Name", Prompt = "Enter Employee Second Name", ShortName = "Second Name")]
+        [StringLength(25, ErrorMessage = "Invalid")]
+        public string? EmpSecondName { get; set; }
+
+        [Display(Description = "Row id", Name = "Id of the Division", Prompt = "Enter Division Id", ShortName = "Division Id")]
+        [Required]
+        public int DivisionIdRef { get; set; }
+
+        public PhbkDivision Division { get; set; } = null!;
+
+        public List<PhbkPhone> Phones { get; set; } = null!;
+
+
+#if (!NOTMODELING)
+        public List<LprEmployee01> EmployeeRefs01 { get; set; } = null!;
+        public List<LprEmployee02> EmployeeRefs02 { get; set; } = null!;
+        public List<LprPhone02> PhoneRefs02 { get; set; } = null!;
+        public List<LprPhone04> PhoneRefs04 { get; set; } = null!;
+#endif
+
+    }
+}
+````
+</details>
+
+## modification of PhbkPhoneType table
+- `LprEmployee03` and `LprEmployee04`  reference `PhbkPhoneType`-table. To accomplish the foreign key declaration we need to add inverse reference in the `PhbkPhoneType`-table. 
+- According to the [requirements 033](https://github.com/chempkovsky/CS82ANGULAR/wiki/033-Problem-with-full-table-scan) the inverse reference code must be inside of `#if (!NOTMODELING) ... #endif`-operator. 
+- Here is a new version `PhbkPhoneType`-table.
+
+<details>
+  <summary>Click to show the code</summary>
+
+````csharp
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace PhBkEntity.PhBk
+{
+    public class PhbkPhoneType
+    {
+        [DatabaseGenerated(DatabaseGeneratedOption.None)]
+        [Display(Description = "Row id", Name = "Phone Type Id", Prompt = "Enter Phone Type Id", ShortName = "Phone Type Id")]
+        [Required]
+        public int PhoneTypeId { get; set; }
+
+        [StringLength(20, MinimumLength = 3, ErrorMessage = "Invalid")]
+        [Display(Description = "Name of the Phone Type", Name = "Phone Type Name", Prompt = "Enter Phone Type Name", ShortName = "Phone Type Name")]
+        [Required]
+        public string PhoneTypeName { get; set; } = null!;
+
+        [Display(Description = "Description of the Phone Type", Name = "Phone Type Description", Prompt = "Enter Phone Type Description", ShortName = "Phone Type Description")]
+        [StringLength(250, ErrorMessage = "Invalid")]
+        public string? PhoneTypeDesc { get; set; }
+
+        public List<PhbkPhone> Phones { get; set; } = null!;
+
+#if (!NOTMODELING)
+        public List<LprPhone03> PhoneRefs03 { get; set; } = null!;
+        public List<LprPhone04> PhoneRefs04 { get; set; } = null!;
+#endif
+
+
+    }
+}
+````
+</details>
