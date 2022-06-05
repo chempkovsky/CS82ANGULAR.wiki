@@ -1,11 +1,11 @@
 #### [ Notes ](#Notes)
 
 ## Notes
-- Even if we haven't added a separate web application for the **search resource** `PhbkEmployeeView`, we still need to make some changes to the Angular project. Our modification will be the same as if we added a separate web application.
+- Even if we haven't added a separate web application for the **search resource** `PhbkPhoneView`, we still need to make some changes to the Angular project. Our modification will be the same as if we added a separate web application.
   - we should repeat all the steps of the article [048 Angular project configuration for Lookup resource Web Api](https://github.com/chempkovsky/CS82ANGULAR/wiki/048-Angular-project-configuration-for-Lookup-resource-Web-Api)
 
 #### modify `src\app\shared\interfaces\app-config.interface.ts`
-- Add a line "employeeLpWebApi": string,
+- Add a line "phoneLpWebApi": string,
 
 <details>
   <summary>Click to show the code</summary>
