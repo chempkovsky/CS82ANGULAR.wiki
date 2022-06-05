@@ -91,3 +91,17 @@ export class AppConfigService {
     } 
 ````
 </details>
+
+
+### Test
+- run Webapi apps
+- run angular app
+
+- along mode
+  - click `list of Phones` and make sure that filtering by Lookup resource is available only for **re01** table
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki85s01.png)
+
+</details>
