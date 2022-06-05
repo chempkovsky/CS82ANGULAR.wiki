@@ -46,3 +46,65 @@
 
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki80s02.png)
 </details>
+
+#### Web Api Service for LprPhone02View
+- We do not describe step by step instructions
+  - please repeat the steps similar to those described in the [article 041 for LprDivision01View](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#web-api-services-for-modeling-lprdivision01view)
+- the settings are as follows:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki80s03.png)
+</details>
+
+#### Web Api Service for LprPhone03View
+- We do not describe step by step instructions
+  - please repeat the steps similar to those described in the [article 041 for LprDivision01View](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#web-api-services-for-modeling-lprdivision01view)
+- the settings are as follows:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki80s04.png)
+</details>
+
+#### Web Api Service for LprPhone04View
+- We do not describe step by step instructions
+  - please repeat the steps similar to those described in the [article 041 for LprDivision01View](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#web-api-services-for-modeling-lprdivision01view)
+- the settings are as follows:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki80s05.png)
+</details>
+
+
+### Web Api Services for production
+- `LpPhBkControllers` is a destination project
+  - `Controllers` is a destination folder
+- `LpPhnPhBkContext`- is a repo Dbcontext to generate the classes
+- `DefaultWebApiService.Core.cs.t4` is a t4 script
+
+#### Web Api Service for production LpdPhoneView
+- We do not describe step by step instructions
+  - please repeat the steps similar to those described in the [article 041 for LpdDivision](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#Web-Api-Services-for-LpdDivision)
+- the settings are as for [ Web Api Service for LpdPhoneView ](#Web-Api-Service-for-LpdPhoneView)
+
+#### Web Api Service for production LprPhone01View
+- We do not describe step by step instructions
+  - please repeat the steps similar to those described in the [article 041 for LprDivision01View](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#web-api-services-for-lprdivision01view)
+- the settings are as for [ Web Api Service for LprPhone01View ](#Web-Api-Service-for-LprPhone01View)
+
+#### Web Api Service for production LprPhone02View
+- We do not describe step by step instructions
+  - please repeat the steps similar to those described in the [article 041 for LprDivision01View](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#web-api-services-for-lprdivision01view)
+- the settings are as for [ Web Api Service for LprPhone02View ](#Web-Api-Service-for-LprPhone02View)
+
+#### Web Api Service for production LprPhone03View
+- We do not describe step by step instructions
+  - please repeat the steps similar to those described in the [article 041 for LprDivision01View](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#web-api-services-for-lprdivision01view)
+- the settings are as for [ Web Api Service for LprPhone03View ](#Web-Api-Service-for-LprPhone03View)
+
+#### Web Api Service for production LprPhone04View
+- We do not describe step by step instructions
+  - please repeat the steps similar to those described in the [article 041 for LprDivision01View](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#web-api-services-for-lprdivision01view)
+- the settings are as for [ Web Api Service for LprPhone04View ](#Web-Api-Service-for-LprPhone04View)
