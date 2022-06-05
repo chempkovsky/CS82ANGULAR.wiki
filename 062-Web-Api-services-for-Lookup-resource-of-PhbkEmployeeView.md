@@ -86,24 +86,24 @@
 #### Web Api Service for production LpdEmpLastNameView
 - We do not describe step by step instructions
   - please repeat the steps similar to those described in the [article 041 for LpdDivision](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#Web-Api-Services-for-LpdDivision)
-- the settings are as for [ Web Api Service of LpdEmpLastNameView ](Web-Api-Service-for-LpdEmpLastNameView)
+- the settings are as for [ Web Api Service of LpdEmpLastNameView ](#Web-Api-Service-for-LpdEmpLastNameView)
 
 #### Web Api Service for production LpdEmpFirstNameView
 - We do not describe step by step instructions
   - please repeat the steps similar to those described in the [article 041 for LpdDivision](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#Web-Api-Services-for-LpdDivision)
-- the settings are as for [ Web Api Service for LpdEmpFirstNameView ](Web-Api-Service-for-LpdEmpFirstNameView)
+- the settings are as for [ Web Api Service for LpdEmpFirstNameView ](#Web-Api-Service-for-LpdEmpFirstNameView)
 
 #### Web Api Service for production LpdEmpSecondNameView
 - We do not describe step by step instructions
   - please repeat the steps similar to those described in the [article 041 for LpdDivision](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#Web-Api-Services-for-LpdDivision)
-- the settings are as for [ Web Api Service for LpdEmpSecondNameView ](Web-Api-Service-for-LpdEmpSecondNameView)
+- the settings are as for [ Web Api Service for LpdEmpSecondNameView ](#Web-Api-Service-for-LpdEmpSecondNameView)
 
 #### Web Api Service for production LprEmployee01View
 - We do not describe step by step instructions
   - please repeat the steps similar to those described in the [article 041 for LprDivision01View](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#web-api-services-for-lprdivision01view)
-- the settings are as for [ Web Api Service for LprEmployee01View ](Web-Api-Service-for-LprEmployee01View)
+- the settings are as for [ Web Api Service for LprEmployee01View ](#Web-Api-Service-for-LprEmployee01View)
 
 #### Web Api Service for production LprEmployee02View
 - We do not describe step by step instructions
   - please repeat the steps similar to those described in the [article 041 for LprDivision02View](https://github.com/chempkovsky/CS82ANGULAR/wiki/041-Web-Api-services-for-Lookup-resource-of-PhbkDivisionView#web-api-services-for-lprdivision02view)
-- the settings are as for [ Web Api Service for LprEmployee02View ](Web-Api-Service-for-LprEmployee02View)
+- the settings are as for [ Web Api Service for LprEmployee02View ](#Web-Api-Service-for-LprEmployee02View)
