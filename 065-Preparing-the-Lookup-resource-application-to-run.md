@@ -39,7 +39,7 @@
 ````
 </details>
 
-- open `phbk-employee-view.extforlkup.interface.cs` mentioned in the [[article 059](https://github.com/chempkovsky/CS82ANGULAR/wiki/059-Classes-used-for-interservice-communication-for-Lookup-Resource-of-PhbkEmployee). In the end of the file you will find the `PhbkEmployeeViewExtForLkUpConf`-class along with the instructions on how to use it
+- open `phbk-employee-view.extforlkup.interface.cs` mentioned in the [article 059](https://github.com/chempkovsky/CS82ANGULAR/wiki/059-Classes-used-for-interservice-communication-for-Lookup-Resource-of-PhbkEmployee). In the end of the file you will find the `PhbkEmployeeViewExtForLkUpConf`-class along with the instructions on how to use it
 
 <details>
   <summary>Click to show the code</summary>
@@ -139,6 +139,7 @@ builder.Services.AddDbContext<LpEmpPhBkContext>(options =>
 - to configure the second instance of the MassTransit Service Bus
   - read the [article](https://masstransit-project.com/usage/containers/multibus.html) first. (It gives an example configuration)
 - Add the `IBusLpPhbkEmployee.cs`-file  in the `Consumers`-folder of the `LpPhBkControllers.csproj`-project with a code
+
 <details>
   <summary>Click to show the code</summary>
 
@@ -207,7 +208,7 @@ builder.Services.AddMassTransit<IBusLpPhbkEmployee>(x => {
 
 ### Set up PhBkWebApp
 #### appsettings json for PhBkWebApp
- - we add the same PhbkDivisionViewExtForLkUpConf-section as for [ appsettings json for LpPhBkWebApp ](#appsettings-json-for-LpPhBkWebApp)
+ - we add the same PhbkEmployeeViewExtForLkUpConf-section as for [ appsettings json for LpPhBkWebApp ](#appsettings-json-for-LpPhBkWebApp)
 
 <details>
   <summary>Click to show the code</summary>
