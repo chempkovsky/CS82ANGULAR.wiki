@@ -3,6 +3,21 @@
 - [ Database context ](#Database-context)
 - [ appsettings json file ](#appsettings-json-file)
 - [ Program file of PhBkWebApp app ](#Program-file-of-PhBkWebApp-app)
+- [ Account controller Dto ](#Account-controller-Dto)
+  - [ Run JavaScript Wizard for Dto ](#Run-JavaScript-Wizard-for-Dto)
+    - [ First page for Dto ](#First-page-for-Dto)
+    - [ Second page for Dto ](#Second-page-for-Dto)
+    - [ Third page for Dto ](#Third-page-for-Dto)
+    - [ Fourth page for Dto ](#Fourth-page-for-Dto)
+    - [ Batch Actions Dialog for Dto ](#Batch-Actions-Dialog-for-Dto)
+- [ Account controller ](#Account-controller)
+  - [ Run JavaScript Wizard ](#Run-JavaScript-Wizard)
+    - [ First page ](#First-page)
+    - [ Second page ](#Second-page)
+    - [ Third page ](#Third-page)
+    - [ Fourth page ](#Fourth-page)
+    - [ Batch Actions Dialog ](#Batch-Actions-Dialog)
+  - [ Modify controller ](#Modify-controller)
 
 ### Two aspects
 Security has two aspects: Authentication and Authorization
@@ -108,3 +123,173 @@ app.UseAuthentication();
 app.UseAuthorization();
 ````
 - read [Middleware order](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-6.0#middleware-order) article as reminder.
+
+#### Account controller Dto
+- We need to define data structures which `Account controller` sends to clients and receives from the clients
+- Create `AspNetReg`-folder in the PhBkViews.csproj-project
+
+##### Run JavaScript Wizard for Dto
+ - right click `AspNetReg`-folder of the `PhBkViews.csproj`-project
+   - select `JavaScript Wizard`-menu item
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s10.png)
+</details>
+
+###### First page for Dto
+- click `Next`-button on the first page
+
+###### Second page for Dto
+- Select `PhbkContext`-project and `PhbkDbContext`-context and click `Next`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s01.png)
+</details>
+
+###### Third page for Dto
+- Select `==Context==` and click `Next`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s03.png)
+</details>
+
+
+###### Fourth page for Dto
+- Click `Batch processing`-button
+  - `Batch Actions`-dialog will be shown
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s04.png)
+</details>
+
+###### Batch Actions Dialog for Dto
+- select `00370-AspNetRegistration.json`- batch script and click start
+  - four files will be created
+- close dialog and close the Wizard
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s11.png)
+</details>
+
+
+#### Account controller
+- Now we need the WebApi controller which implements login, register user, change password
+
+##### Run JavaScript Wizard
+ - right click `Controllers`-folder of the `PhBkControllers.csproj`-project
+   - select `JavaScript Wizard`-menu item
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s01.png)
+</details>
+
+###### First page
+- click `Next`-button on the first page
+
+###### Second page
+- Select `PhbkContext`-project and `PhbkDbContext`-context and click `Next`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s01.png)
+</details>
+
+###### Third page
+- Select `==Context==` and click `Next`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s03.png)
+</details>
+
+###### Fourth page
+- Click `Batch processing`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s04.png)
+</details>
+
+###### Batch Actions Dialog
+- select `00380-AspNetAccountController.json`- batch script and click start
+  - four files will be created
+- close dialog and close the Wizard
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki102s05.png)
+</details>
+
+
+##### Modify controller
+- It's for `Demo` only.
+- open the `Controllers/accountcontroller.cs`-file  of the `PhBkControllers.csproj`-project
+  - Add the following method into the body of the class
+  - current method adds two users
+    - `admin@gmail.com` with a password `5Admin@gmail.com` and `AdminRole`-role
+    - `guest@gmail.com` with a password `5Guest@gmail.com` and `GuestRole`-role
+````csharp
+        private async Task CreateAdminAndGuest()
+        {
+            IdentityUser adminUser = await _userManager.FindByNameAsync("admin@gmail.com");
+            if (adminUser != null) return;
+            adminUser = new() {
+                Email = "admin@gmail.com",
+                SecurityStamp = Guid.NewGuid().ToString(),
+                UserName = "admin@gmail.com"
+            };
+
+            IdentityResult result = await _userManager.CreateAsync(adminUser, "5Admin@gmail.com");
+            if (!result.Succeeded) return;
+
+            if (!await _roleManager.RoleExistsAsync("AdminRole")) await _roleManager.CreateAsync(new IdentityRole("AdminRole"));
+            if (!await _roleManager.RoleExistsAsync("GuestRole")) await _roleManager.CreateAsync(new IdentityRole("GuestRole"));
+
+
+            if (await _roleManager.RoleExistsAsync("AdminRole"))
+            {
+                await _userManager.AddToRoleAsync(adminUser, "AdminRole");
+            }
+
+            IdentityUser guestUser = await _userManager.FindByNameAsync("guest@gmail.com");
+            if (guestUser != null) return;
+            guestUser = new() {
+                Email = "guest@gmail.com",
+                SecurityStamp = Guid.NewGuid().ToString(),
+                UserName = "guest@gmail.com"
+            };
+            result = await _userManager.CreateAsync(guestUser, "5Guest@gmail.com");
+            if (!result.Succeeded) return;
+
+            if (await _roleManager.RoleExistsAsync("GuestRole"))
+            {
+                await _userManager.AddToRoleAsync(guestUser, "GuestRole");
+            }
+        }
+````
+- modify `Register`-method of the controller
+  - Add `await CreateAdminAndGuest();`-line as a first line of method. (It's for Demo)
+
+````csharp
+        [HttpPost]
+        [Route("api/[controller]/register")]
+        public async Task<IActionResult> Register([FromBody] registerbindingmodel model)
+        {
+            await CreateAdminAndGuest();
+            ...
+        }
+````
