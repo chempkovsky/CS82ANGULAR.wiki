@@ -58,3 +58,15 @@ Security has two aspects: Authentication and Authorization
       if(typeof pk === 'undefined') { return 0; } else { return pk; }
     }
 ````
+
+- open the `app-glbl-logout.component.ts`-file
+  - `doSubmit()`-method removes all permission after logout
+````typescrip
+    doSubmit() {
+        this.appGlblSettings.perms = [0,0,0,0,  0,0,0,0,  0,0,0,0,  0,0,  1,0,0];
+        this.appGlblSettings.setAuthInto(null);
+        this.appGlblSettings.userName = null;
+        this.appGlblSettings.vwModels = {};
+        this.router.navigate(['/']);
+    }
+````
