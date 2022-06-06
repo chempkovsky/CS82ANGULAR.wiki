@@ -18,8 +18,8 @@ Security has two aspects: Authentication and Authorization
   - list all [DTOs](https://github.com/chempkovsky/CS82ANGULAR/wiki/010-First-View-(PhoneType).-Wizard-repository.#definition) defined in the app
   - assign permission bitmask for the pair of the given role and the given [DTO](https://github.com/chempkovsky/CS82ANGULAR/wiki/010-First-View-(PhoneType).-Wizard-repository.#definition)
     - permission bitmask consists of the permission bits
-      - BIT0: can display the list of items (Sform-derived components)
-      - BIT1: can Add item 
-      - BIT2: can Update item 
-      - BIT3: can Delete item 
-      - BIT4: can apply full scan filtering
+      - BIT0: permission to display the list of items
+      - BIT1: permission to Add item 
+      - BIT2: permission to Update item 
+      - BIT3: permission to Delete item 
+      - BIT4: permission to apply full scan filtering
