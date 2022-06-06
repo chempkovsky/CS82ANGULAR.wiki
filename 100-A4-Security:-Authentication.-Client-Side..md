@@ -2,6 +2,8 @@
 #### [ Authentication at the client side ](#Authentication-at-the-client-side)
 #### [ Important persistence note ](#Important-persistence-note)
 #### [ Bearer Token usage note ](#Bearer-Token-usage-note)
+#### [ Obtaining Bearer Token ](#Obtaining-Bearer-Token)
+#### [ Cleaning up Bearer Token ](#Cleaning-up-Bearer-Token)
 
 ### Two aspects
 Security has two aspects: Authentication and Authorization
@@ -75,7 +77,8 @@ On the other hand, every method that makes a Web Api call refers to `src\app\sha
 ````
 
 `src\app\shared\services\app-glbl-settings.service.ts` service is used to get URL and to prepare http headers. If **Bearer Token** is available it will be added to the header with `src\app\interceptors\app-glbl.interceptor.ts`. For instance:
-````javasccript
+
+````typescript
 import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler } from '@angular/common/http';
 import { AppGlblSettingsService } from './../services/app-glbl-settings.service';
@@ -101,4 +104,53 @@ export class AppGlblInterceptor implements HttpInterceptor {
     return next.handle(authReq);
   }
 }
+````
+
+### Obtaining Bearer Token
+-  open `doSubmit()`-method of the `shared/components/app-glbl-login/app-glbl-login.component.ts`-file
+````typescript
+    doSubmit() {
+        if(typeof this.loginFormGroup === 'undefined') return;
+        if(this.loginFormGroup === null) return;
+        if (this.loginFormGroup.invalid) {
+            this.loginFormGroup.markAllAsTouched();
+            return;
+        }
+        this.scrtSvr.login(this.loginFormGroup.controls['username'].value, this.loginFormGroup.controls['password'].value)
+        .subscribe({
+            next: (respdata: any ) => { // success path
+                this.appGlblSettings.setAuthInto(respdata);
+                this.appGlblSettings.userName = this.loginFormGroup.controls['username'].value;
+                this.router.navigate(['/']);
+
+                this.scrtSvr.getPermissions().subscribe({
+                    next: (rspdt: {modelName: string, userPerms: number}[]) => {
+                        this.appGlblSettings.vwModels = {};
+                        rspdt.forEach((r: {modelName: string, userPerms: number}) => {
+                            this.appGlblSettings.vwModels[r.modelName] = r.userPerms;
+                        });
+                    },
+                    error: (error) => { 
+                        this.appGlblSettings.showError('http', error)
+                    }
+                });
+            },
+            error: (error) => { // error path
+                this.appGlblSettings.showError('http', error)
+            }
+        });
+    }
+````
+
+### Cleaning up Bearer Token
+-  open `doSubmit()`-method of the `shared/components/app-glbl-login/app-glbl-logout.component.ts`-file
+
+````typescript
+    doSubmit() {
+        this.appGlblSettings.perms = [0,0,0,0,  0,0,0,0,  0,0,0,0,  0,0,  1,0,0];
+        this.appGlblSettings.setAuthInto(null);
+        this.appGlblSettings.userName = null;
+        this.appGlblSettings.vwModels = {};
+        this.router.navigate(['/']);
+    }
 ````
