@@ -17,7 +17,7 @@ Security has two aspects: Authentication and Authorization
 read [the following article as reminder](https://github.com/chempkovsky/CS82ANGULAR/wiki/010-First-View-(PhoneType).-Wizard-repository.#Definition)
 
 ### Steps required to accomplish the task
-- Before we start run "File explorer" open the folder
+- Before we start run "File explorer" and open the folder
   - `%appdata%`
 - navigate to subfolder
   - `%appdata\Local\Microsoft\VisualStudio\17.0_05e4ae16\Extensions\bih0ep3d.wkk\Templates\ContextsToImport%`
