@@ -1,6 +1,8 @@
 #### [ Two aspects ](#Two-aspects)
 #### [ Notes ](#Notes)
 #### [ Common classes info ](#Common-classes-info)
+#### [ Typescript classes ](#Typescript-classes)
+
 
 ## Two aspects
 Security has two aspects: Authentication and Authorization
@@ -40,5 +42,35 @@ Security has two aspects: Authentication and Authorization
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki108s03.png)
 </details>
 
-- save `PhBkContext.PhBkContext.csproj.PhBkContext.PhBk.PhbkDbContext.json`-file
+- save `PhBkContext.PhBkContext.csproj.PhBkContext.Auth.aspnetchckdbcontext.json`-file
 - close both files
+
+## Typescript classes
+- right click `src/app`-folder of the Angular project and select `Javascript Wizard`-menu item
+- on the first page click `next`-button
+- on the second page
+  - select `PhBkContext.csproj`-project
+  - select `aspnetchckdbcontext`-Dbcontext
+  - click `next`-button
+- on the third page
+  - select `aspnetmodelView` in the combo
+  - click `next`-button
+- on the fourth page
+  - click `batch processing`-button
+    - `Batch actions` dialog will be shown
+- on Batch actions` dialog run
+  - `02040-AspNetAllInterfacesBatch.json`
+  - `02041-AspNetAllWebApiServicesBatch.json`
+  - `02042-AspNetAllSFormsBatch.json`
+  - `02043-AspNetAllVformsBatch.json`
+  - `02044-AspNetAllAformsBatch.json`
+  - `02044-AspNetAllUformsBatch.json`
+  - `02044-AspNetAllDformsBatch.json`
+  - `02047-AspNetAllRvBatch.json`
+  - `02048-AspNetAllRaBatch.json`
+  - `02049-AspNetAllRuBatch.json`
+  - `02050-AspNetAllRdBatch.json`
+  - `02051-AspNetAllRlBatch.json`
+  - `02052-AspNetAllRdlBatch.json`
+  
+
