@@ -5,6 +5,8 @@
 #### [ Routes ](#Routes)
 - [ aspnetmodelView ](#aspnetmodelView)
 - [ aspnetroleView ](#aspnetroleView)
+- [ aspnetuserView ](#aspnetuserView)
+- [ Other Views ](#Other-Views)
 
 ## Two aspects
 Security has two aspects: Authentication and Authorization
@@ -109,10 +111,23 @@ Security has two aspects: Authentication and Authorization
   - click `next`-button
 - copy generated code in the `app-routing.module.ts`-file
 - copy the following html in the `app.component.html`-file
-````html
 
+````html
 <a mat-list-item [routerLink]="['RDLaspnetmodelView']" routerLinkActive="active">List of aspnetmodels (Dlg)</a>
 ````
 
 ### aspnetroleView
 repeat the steps similar to those described for [ aspnetmodelView ](#aspnetmodelView)
+
+### aspnetuserView
+repeat the steps similar to those described for [ aspnetmodelView ](#aspnetmodelView)
+
+### Other Views 
+- We do not need generate Routes and menu items for the rest of the Views.
+  - `aspnetrolemaskView` is returned only for one selected role
+  - `aspnetusermaskView` is returned only for one selected user
+    - It is a dynamically generated data. It collects Roles assigned to the given User. 
+    - Having the Roles along with Role Permission Masks it defines permission Masks for the given user. 
+  - `aspnetuserpermsView` is returned only for one selected user.
+    - It is a helper structure that is sent to the client after the user has logged in
+  - `aspnetuserrolesView` is returned only for one selected user. It does not return for one selected Role.
