@@ -2,7 +2,9 @@
 #### [ Notes ](#Notes)
 #### [ Common classes info ](#Common-classes-info)
 #### [ Typescript classes ](#Typescript-classes)
-
+#### [ Routes ](#Routes)
+- [ aspnetmodelView ](#aspnetmodelView)
+- [ aspnetroleView ](#aspnetroleView)
 
 ## Two aspects
 Security has two aspects: Authentication and Authorization
@@ -73,4 +75,44 @@ Security has two aspects: Authentication and Authorization
   - `02051-AspNetAllRlBatch.json`
   - `02052-AspNetAllRdlBatch.json`
   
+## Routes
+- we will generate `Routes` for `Rl` and `Rdl` navigation forms 
+  - Real app require only one type of forms (`Rdl` or `Rl`)
+  - `Rdl` forms implement Add/Update/Delete/View item as popup dialogs
+  - `Rl` forms implement Add/Update/Delete/View item as a separate navigation forms.
+- right click `src/app`-folder of the Angular project and select `Javascript Wizard`-menu item
+- on the first page click `next`-button
+- on the second page
+  - select `PhBkContext.csproj`-project
+  - select `aspnetchckdbcontext`-Dbcontext
+  - click `next`-button
+### aspnetmodelView
+- on the third page
+  - select `aspnetmodelView` in the combo
+  - click `next`-button
+- on the fourth page 
+  - select **`01980-R-lazy.routes.ts`**
+  - click `next`-button
+- on the fifth page  
+  - select `r-lazy.routes.ts.t4`
+  - click `next`-button
+- copy generated code in the `app-routing.module.ts`-file
+- copy the following html in the `app.component.html`-file
+````html
+<a mat-list-item [routerLink]="['aspnetmodelView']" routerLinkActive="active">List of aspnetmodels</a>
+````
+- on the fourth page 
+  - select **`02060-Rdl-lazy.routes.ts`**
+  - click `next`-button
+- on the fifth page  
+  - select `rdl-lazy.routes.ts.t4`
+  - click `next`-button
+- copy generated code in the `app-routing.module.ts`-file
+- copy the following html in the `app.component.html`-file
+````html
 
+<a mat-list-item [routerLink]="['RDLaspnetmodelView']" routerLinkActive="active">List of aspnetmodels (Dlg)</a>
+````
+
+### aspnetroleView
+repeat the steps similar to those described for [ aspnetmodelView ](#aspnetmodelView)
