@@ -1,9 +1,9 @@
-#### [ two aspects ](#two-aspects)
+#### [ Two aspects ](#Two-aspects)
 #### [ Authentication at the client side ](#Authentication-at-the-client-side)
 #### [ Important persistence note ](#Important-persistence-note)
 #### [ Bearer Token usage note ](#Bearer-Token-usage-note)
 
-### two aspects
+### Two aspects
 Security has two aspects: Authentication and Authorization
 
 ### Authentication at the client side
