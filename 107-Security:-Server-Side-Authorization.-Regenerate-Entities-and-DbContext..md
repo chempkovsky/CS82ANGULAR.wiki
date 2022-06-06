@@ -10,6 +10,7 @@ Please, read the [article 104](https://github.com/chempkovsky/CS82ANGULAR/wiki/1
 - repeat the [steps](https://github.com/chempkovsky/CS82ANGULAR/wiki/104-Security:-Server-Side-Authorization.-Entities-and-DbContext.#Entities), but
   - instead of `00040-AspNetEntitiesDev.json`-batch
   - run `00040-AspNetEntitiesProd.json`-batch
+- **Note:** Only two files will be created
 
 ### Dbcontext
 - delete all files in the `Auth`-folder of the `PhBkContext.csproj`-project
