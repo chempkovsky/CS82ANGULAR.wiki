@@ -96,3 +96,15 @@ builder.Services.AddHttpContextAccessor();
 ...
 var app = builder.Build();
 ````
+
+- In the file `Program.cs`-file of the `PhBkWebApp`-project insert the following code below the `var app = builder.Build();`-line
+
+````csharp
+var app = builder.Build();
+...
+#region authentification
+app.UseAuthentication();
+#endregion
+app.UseAuthorization();
+````
+- read [Middleware order](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/middleware/?view=aspnetcore-6.0#middleware-order) article as reminder.
