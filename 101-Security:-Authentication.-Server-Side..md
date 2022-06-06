@@ -38,21 +38,28 @@ namespace PhBkContext.AspNetReg
 
 #### appsettings json file
 - Add `AspNetConnection`-item in the `ConnectionStrings`-secion of the `appsettings.json`- file
+- Add `JWT`-section to the `appsettings.json`- file
 ````json
   "ConnectionStrings": {
     "PhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbDef;Persist Security Info=True;User ID=sa;Password=your_password_here",
     "AuthConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbAuth;Persist Security Info=True;User ID=sa;Password=your_password_here",
     "AspNetConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkAspNet;Persist Security Info=True;User ID=sa;Password=your_password_here"
+  },
+  "JWT": {
+    "ValidAudience": "PhBkAudience",
+    "ValidIssuer": "PhBkIssuer",
+    "Secret": "JWTAuthenticationHIGHsecuredPasswordVVVp1OH7Xzyr"
   }
 ````
 
 #### Program file of PhBkWebApp app
 - **Reminder:** We have already added the reference to the  [Microsoft.AspNetCore.Identity.EntityFrameworkCore](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#webapi-project) package.
+- **Reminder:** We have already added the reference to the  [Microsoft.AspNetCore.Authentication.JwtBearer](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#webapi-project) package.
 - Open `Program.cs`-file of the `PhBkWebApp`-project
   - Add configurations for `AspNetRegistrationDbContext`-context
   - Add configurations for AspNetIdentity
 
-````
+````csharp
 ...
 using Microsoft.AspNetCore.Identity;
 using PhBkContext.AspNetReg;
