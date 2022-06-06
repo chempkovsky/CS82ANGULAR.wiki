@@ -52,6 +52,7 @@ dotnet new classlib -o PhBkContext
 dotnet sln PhonebookSolution.sln add PhBkContext/PhBkContext.csproj --solution-folder Server
 dotnet add PhBkContext/PhBkContext.csproj package Microsoft.EntityFrameworkCore
 dotnet add PhBkContext/PhBkContext.csproj package Microsoft.EntityFrameworkCore.SqlServer
+dotnet add PhBkContext/PhBkContext.csproj package Microsoft.AspNetCore.Identity.EntityFrameworkCore
 dotnet add PhBkContext/PhBkContext.csproj reference PhBkEntity/PhBkEntity.csproj
 ````
 
