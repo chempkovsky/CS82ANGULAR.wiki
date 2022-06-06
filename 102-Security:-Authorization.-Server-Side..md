@@ -5,7 +5,7 @@
 Security has two aspects: Authentication and Authorization
 
 ### Notes
-- The real data protection is implemented on the server side. Client-side security is just a cosmetic helper. It can disable navigation only to those pages whose data is not allowed for the current user. It can disable navigation to add/update/remove pages if these operations are disabled for the current user and for the current view.
+- The real data protection is implemented on the server side. Client-side security is just a cosmetic helper. It can disable navigation to those pages whose data is not allowed for the current user. It can disable navigation to add/update/remove pages if these operations are disabled for the current user and for the current view.
 - We don't need to generate additional code for the Angular project since everything is already in place.
   - `app-glbl-settings.service.ts`-service implements `CanActivate`-inteface
   - `app-glbl-login.component.ts`-the component makes an additional permission vector request for the current user
