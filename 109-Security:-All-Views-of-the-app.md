@@ -8,6 +8,7 @@
 - [ Fourth page of the Wizard ](#Fourth-page-of-the-Wizard)
 - [ Fifth page of the Wizard ](#Fifth-page-of-the-Wizard)
 - [ Sixth page of the Wizard ](#Sixth-page-of-the-Wizard)
+#### [ Database Contexts ](#Database-Contexts)
 
 ## Two aspects
 Security has two aspects: Authentication and Authorization
@@ -69,3 +70,11 @@ Security has two aspects: Authentication and Authorization
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki109s02.png)
 </details>
 
+## Database Contexts
+- here is a list of Database Contexts of the our app
+  - `PhbkDbContext`-context of the `PhBkContext.csproj`-project
+  - `aspnetchckdbcontext`-context of the `PhBkContext.csproj`-project
+  - `AspNetRegistrationDbContex`-context of the `PhBkContext.csproj`-project. Do **not** generate. It repeats the Views of `aspnetchckdbcontext`.
+  - `LpEmpPhBkContext`-context of the `LpPhBkContext.csproj`-project. Do **not** generate. It repeats the Views of `PhbkDbContext`.
+  - `LpPhbkDbContext`-context of the `LpPhBkContext.csproj`-project. Do **not** generate. It repeats the Views of `PhbkDbContext`.
+  - `LpPhnPhBkContext`-context of the `LpPhBkContext.csproj`-project. Do **not** generate. It repeats the Views of `PhbkDbContext`.
