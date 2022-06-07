@@ -96,6 +96,11 @@ Security has two aspects: Authentication and Authorization
     - Webapi service generated for `aspnetusermaskView` returns read only data.
     - Webapi service generated for `aspnetuserpermsView` returns read only data.
     - The Rlform(Rflform) for `aspnetuserrolesView` can be used only as detail panel for `aspnetuserView`-master Rlform(Rflform)
+  - Navigation paths which make sense
+    - `aspnetuserView`-`aspnetroleView`-`aspnetrolemask`
+    - `aspnetuserView`-`aspnetusermaskView`
+    - `aspnetroleView`-`aspnetrolemask`
+    - `aspnetmodelView`-`aspnetrolemask`
 
 - `Rl` and `Rdl` navigation forms: 
   - For our demo app we will generate `Routes` for `Rl` and `Rdl` navigation forms 
