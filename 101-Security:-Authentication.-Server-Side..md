@@ -52,13 +52,13 @@ namespace PhBkContext.AspNetReg
 ````
 
 #### appsettings json file
-- Add `AspNetConnection`-item in the `ConnectionStrings`-secion of the `appsettings.json`- file
+- Add `AspNetRegConnection`-item in the `ConnectionStrings`-secion of the `appsettings.json`- file
 - Add `JWT`-section to the `appsettings.json`- file
 ````json
   "ConnectionStrings": {
     "PhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbDef;Persist Security Info=True;User ID=sa;Password=your_password_here",
     "AuthConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbAuth;Persist Security Info=True;User ID=sa;Password=your_password_here",
-    "AspNetConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkAspNet;Persist Security Info=True;User ID=sa;Password=your_password_here"
+    "AspNetRegConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkAspNet;Persist Security Info=True;User ID=sa;Password=your_password_here"
   },
   "JWT": {
     "ValidAudience": "PhBkAudience",
@@ -87,7 +87,7 @@ ConfigurationManager configuration = builder.Configuration;
 
 #region authentification
 builder.Services.AddDbContext<AspNetRegistrationDbContext>(options =>
-    options.UseSqlServer(configuration.GetConnectionString("AspNetConnection")));
+    options.UseSqlServer(configuration.GetConnectionString("AspNetRegConnection")));
 builder.Services.AddIdentity<IdentityUser, IdentityRole>()
     .AddEntityFrameworkStores<AspNetRegistrationDbContext>().AddDefaultTokenProviders();
 builder.Services.AddAuthentication(options => {
