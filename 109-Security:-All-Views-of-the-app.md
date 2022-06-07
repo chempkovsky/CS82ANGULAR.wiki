@@ -20,6 +20,7 @@ Security has two aspects: Authentication and Authorization
 - `30000-AllModelViews.sql`-script can be used to generate the names along with Sql-code (and C# code) which inserts data in the database table.
   - `JavaScript Wizard` must be used to run the script.
   - The script must be run for each Dbcontext of the application.
+- There is no script for the [Features](https://github.com/chempkovsky/CS82ANGULAR/wiki/019.1-Feature-typescript-component-for-the-First-View-(Material-UI)). Thus, Features must be inserted by hands.
 
 #### Steps required to accomplish the task
 ##### Run JavaScript Wizard
@@ -108,11 +109,16 @@ Security has two aspects: Authentication and Authorization
     modelBuilder.Entity<aspnetmodel>().HasData(new { ModelPk = 24, ModelName = "aspnetuserpermsView", ModelDescription="User perm" });
     modelBuilder.Entity<aspnetmodel>().HasData(new { ModelPk = 25, ModelName = "aspnetuserrolesView", ModelDescription="User Role" });
 
+    // features
+    modelBuilder.Entity<aspnetmodel>().HasData(new { ModelPk = 26, ModelName = "SimpleDictionary", ModelDescription = "Simple feature" });
+
     ////////////////////////////////////////////// Roles //////////////////////////////////////////////
     for (int i = 1; i < 26; i++)
     {
       modelBuilder.Entity<aspnetrolemask>().HasData(new { RoleName = "AdminRole", RoleDescription = "AdminRole", ModelPkRef = i, Mask1 = true, Mask2 = true, Mask3 = true, Mask4 = true, Mask5 = true });
     }
+    // features
+    modelBuilder.Entity<aspnetrolemask>().HasData(new { RoleName = "AdminRole", RoleDescription = "AdminRole", ModelPkRef = 26, Mask1 = true, Mask2 = false, Mask3 = false, Mask4 = false, Mask5 = false });
 
     // 1 "PhbkPhoneTypeView"
     modelBuilder.Entity<aspnetrolemask>().HasData(new { RoleName = "GuestRole", RoleDescription = "GuestRole", ModelPkRef = 1, Mask1 = true, Mask2 = false, Mask3 = false, Mask4 = false, Mask5 = true });
@@ -124,6 +130,6 @@ Security has two aspects: Authentication and Authorization
     modelBuilder.Entity<aspnetrolemask>().HasData(new { RoleName = "GuestRole", RoleDescription = "GuestRole", ModelPkRef = 7, Mask1 = true, Mask2 = false, Mask3 = false, Mask4 = false, Mask5 = false });
     // 13 "PhbkPhoneView"
     modelBuilder.Entity<aspnetrolemask>().HasData(new { RoleName = "GuestRole", RoleDescription = "GuestRole", ModelPkRef = 13, Mask1 = true, Mask2 = false, Mask3 = false, Mask4 = false, Mask5 = false });
-
-
+    // features
+    modelBuilder.Entity<aspnetrolemask>().HasData(new { RoleName = "GuestRole", RoleDescription = "GuestRole", ModelPkRef = 26, Mask1 = true, Mask2 = false, Mask3 = false, Mask4 = false, Mask5 = false });
 ````
