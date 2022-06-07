@@ -112,12 +112,10 @@ const routes: Routes = [
 ];
 ...
 ````
-- to fix this issue, run the following scripts second time. 
+- to fix this issue, run the following batch-scripts second time: 
+  - `02042-AspNetAllSFormsBatch.json`
   - `02043-AspNetAllVformsBatch.json`
   - `02047-AspNetAllRvBatch.json`
-  - `02048-AspNetAllRaBatch.json`
-  - `02049-AspNetAllRuBatch.json`
-  - `02050-AspNetAllRdBatch.json`
   - `02051-AspNetAllRlBatch.json`
   - `02052-AspNetAllRdlBatch.json`
 
