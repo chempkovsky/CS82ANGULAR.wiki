@@ -81,25 +81,28 @@ Security has two aspects: Authentication and Authorization
   
 ## Routes
 ### Which Routes to generate
-- in the [article 106](https://github.com/chempkovsky/CS82ANGULAR/wiki/106-Security:-Server-Side-Authorization.-WebApi-services.) we generated Webapi services.
-  - Webapi service generated for `aspnetroleView` uses `RoleManager<IdentityRole>`-class functionality
-    - `RoleManager` can not return users for the given Role.
-  - Webapi service generated for `aspnetuserView` uses `UserManager<IdentityUser>`-class functionality
-    - `UserManager` can return roles for the given user
+- Navigation paths
+  - in the [article 106](https://github.com/chempkovsky/CS82ANGULAR/wiki/106-Security:-Server-Side-Authorization.-WebApi-services.) we generated Webapi services.
+    - Webapi service generated for `aspnetroleView` uses `RoleManager<IdentityRole>`-class functionality
+      - `RoleManager` can not return users for the given Role.
+    - Webapi service generated for `aspnetuserView` uses `UserManager<IdentityUser>`-class functionality
+      - `UserManager` can return roles for the given user
 
-- in the [article 107](https://github.com/chempkovsky/CS82ANGULAR/wiki/107-Security:-Server-Side-Authorization.-Regenerate-Entities-and-DbContext.) we regenerated entities and Dbcontext for production. 
-  - The List of Entities consists of only two objects:
-    - `aspnetmodel` to persist all Views in the project
-    - `aspnetrolemask` to persist triples (View, Role, Permission Bitmask)
+  - in the [article 107](https://github.com/chempkovsky/CS82ANGULAR/wiki/107-Security:-Server-Side-Authorization.-Regenerate-Entities-and-DbContext.) we regenerated entities and Dbcontext for production. 
+    - The List of Entities consists of only two objects:
+      - `aspnetmodel` to persist all Views in the project
+      - `aspnetrolemask` to persist triples (View, Role, Permission Bitmask)
   - As a result
     - Webapi service generated for `aspnetusermaskView` returns read only data.
     - Webapi service generated for `aspnetuserpermsView` returns read only data.
     - The Rlform(Rflform) for `aspnetuserrolesView` can be used only as detail panel for `aspnetuserView`-master Rlform(Rflform)
 
-- For our demo app we will generate `Routes` for `Rl` and `Rdl` navigation forms 
-  - Real app require only one type of forms (`Rdl` or `Rl`)
-  - `Rdl` forms implement Add/Update/Delete/View item as popup dialogs
-  - `Rl` forms implement Add/Update/Delete/View item as a separate navigation forms.
+- `Rl` and `Rdl` navigation forms: 
+  - For our demo app we will generate `Routes` for `Rl` and `Rdl` navigation forms 
+    - Real app require only one type of forms (`Rdl` or `Rl`)
+    - `Rdl` forms implement Add/Update/Delete/View item as popup dialogs
+    - `Rl` forms implement Add/Update/Delete/View item as a separate navigation forms.
+
 ### Common steps
 - right click `src/app`-folder of the Angular project and select `Javascript Wizard`-menu item
 - on the first page click `next`-button
