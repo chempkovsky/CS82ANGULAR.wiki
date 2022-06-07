@@ -81,9 +81,7 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj package Npgsql.EntityFrameworkCore.Postg
   },
   "AllowedHosts": "*",
   "ConnectionStrings": {
-    "PhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbDef;Persist Security Info=True;User ID=sa;Password=my_Password_here",
-    "AuthConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbAuth;Persist Security Info=True;User ID=sa;Password=my_Password_here",
-    "AspNetConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkAspNet;Persist Security Info=True;User ID=sa;Password=my_Password_here"
+    "PhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbDef;Persist Security Info=True;User ID=sa;Password=my_Password_here"
   },
   "JWT": {
     "ValidAudience": "PhBkAudience",
@@ -120,9 +118,7 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj package Npgsql.EntityFrameworkCore.Postg
   },
   "AllowedHosts": "*",
   "ConnectionStrings": {
-    "PhBkConnection": "Server= 192.168.100.3;Port=3306;Database=PhdctDbDef;User Id=rt;Password=myPss@wrd",
-    "AuthConnection": "Server= 192.168.100.3;Port=3306;Database=PhdctDbAuth;User Id=rt;Password=myPss@wrd",
-    "AspNetConnection": "Server= 192.168.100.3;Port=3306;Database=PhBkAspNet;User Id=rt;Password=myPss@wrd"
+    "PhBkConnection": "Server= 192.168.100.3;Port=3306;Database=PhdctDbDef;User Id=rt;Password=myPss@wrd"
   },
   "JWT": {
     "ValidAudience": "PhBkAudience",
@@ -173,9 +169,7 @@ GRANT ALL PRIVILEGES ON *.* TO 'rt'@'%' WITH GRANT OPTION;
   "AllowedHosts": "*",
   "ConnectionStrings": {
 
-    "PhBkConnection": "Server=192.168.100.3;Port=5432;Database=PhdctDbDef;User Id=postgres;Password=myPss@wrd",
-    "AuthConnection": "Server=192.168.100.3;Port=5432;Database=PhdctDbAuth;User Id=postgres;Password=myPss@wrd",
-    "AspNetConnection": "Server=192.168.100.3;Port=5432;Database=PhdctDbReg;User Id=postgres;Password=myPss@wrd"
+    "PhBkConnection": "Server=192.168.100.3;Port=5432;Database=PhdctDbDef;User Id=postgres;Password=myPss@wrd"
   },
   "JWT": {
     "ValidAudience": "PhBkAudience",
