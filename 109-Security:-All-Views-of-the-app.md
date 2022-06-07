@@ -71,7 +71,7 @@ Security has two aspects: Authentication and Authorization
 </details>
 
 ## Database Contexts
-- here is a list of Database Contexts of the our app
+- here is a list of Database Contexts of the app
   - `PhbkDbContext`-context of the `PhBkContext.csproj`-project
   - `aspnetchckdbcontext`-context of the `PhBkContext.csproj`-project
   - `AspNetRegistrationDbContex`-context of the `PhBkContext.csproj`-project. Do **not** generate. It repeats the Views of `aspnetchckdbcontext`.
