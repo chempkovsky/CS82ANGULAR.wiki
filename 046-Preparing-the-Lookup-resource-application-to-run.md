@@ -139,9 +139,7 @@ namespace LpPhBkViews.PhBk {
   },
   "AllowedHosts": "*",
   "ConnectionStrings": {
-    "LpPhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=LpPhBkDbDef;Persist Security Info=True;User ID=sa;Password=password_here",
-    "AuthConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbAuth;Persist Security Info=True;User ID=sa;Password=password_here",
-    "AspNetConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkAspNet;Persist Security Info=True;User ID=sa;Password=password_here"
+    "LpPhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=LpPhBkDbDef;Persist Security Info=True;User ID=sa;Password=password_here"
   },
   "PhbkDivisionViewExtForLkUpConf": {
     "HostName": "192.168.100.3",
@@ -364,9 +362,7 @@ builder.Services.AddMassTransit(x => {
   },
   "AllowedHosts": "*",
   "ConnectionStrings": {
-    "PhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbDef;Persist Security Info=True;User ID=sa;Password=your_passwork_here",
-    "AuthConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbAuth;Persist Security Info=True;User ID=sa;Password=your_passwork_here",
-    "AspNetConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkAspNet;Persist Security Info=True;User ID=sa;Password=your_passwork_here"
+    "PhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbDef;Persist Security Info=True;User ID=sa;Password=your_passwork_here"
   },
   "JWT": {
     "ValidAudience": "PhBkAudience",
