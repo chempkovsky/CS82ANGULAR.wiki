@@ -64,7 +64,7 @@ Security has two aspects: Authentication and Authorization
 - on the fourth page
   - click `batch processing`-button
     - `Batch actions` dialog will be shown
-- on Batch actions` dialog run
+- on Batch actions dialog run the scripts:
   - `02040-AspNetAllInterfacesBatch.json`
   - `02041-AspNetAllWebApiServicesBatch.json`
   - `02042-AspNetAllSFormsBatch.json`
@@ -78,6 +78,49 @@ Security has two aspects: Authentication and Authorization
   - `02050-AspNetAllRdBatch.json`
   - `02051-AspNetAllRlBatch.json`
   - `02052-AspNetAllRdlBatch.json`
+- After you finish
+  - open the `src\app\components\aspnetuser-view\aspnetuser-view-rdl.routing.module.ts`-file
+    - the `children`-array is empty!!!
+    - here is a fragment
+````typescript
+...
+const routes: Routes = [
+ {
+    path: '',
+    component: AspnetuserViewRdlistComponent,
+    canActivate: [AppGlblSettingsServiceActivator],
+    children: [
+
+//
+// Info: Root Master View  [aspnetuserView] 
+// Info: Detail View  [aspnetuserrolesView] 
+//
+//
+//warning: for the View   [aspnetuserrolesView] the component [02050-Rdl-lazy.routing.module.ts] has not been generated yet
+//
+
+//
+// Info: Root Master View  [aspnetuserView] 
+// Info: Detail View  [aspnetusermaskView] 
+//
+//
+//warning: for the View   [aspnetusermaskView] the component [02050-Rdl-lazy.routing.module.ts] has not been generated yet
+//
+
+    ]
+  }
+];
+...
+````
+- to fix this issue, run the following scripts second time. 
+  - `02043-AspNetAllVformsBatch.json`
+  - `02047-AspNetAllRvBatch.json`
+  - `02048-AspNetAllRaBatch.json`
+  - `02049-AspNetAllRuBatch.json`
+  - `02050-AspNetAllRdBatch.json`
+  - `02051-AspNetAllRlBatch.json`
+  - `02052-AspNetAllRdlBatch.json`
+
   
 ## Routes
 ### Which Routes to generate
