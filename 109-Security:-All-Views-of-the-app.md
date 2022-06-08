@@ -110,7 +110,7 @@ Security has two aspects: Authentication and Authorization
     modelBuilder.Entity<aspnetmodel>().HasData(new { ModelPk = 25, ModelName = "aspnetuserrolesView", ModelDescription="User Role" });
 
     // features
-    modelBuilder.Entity<aspnetmodel>().HasData(new { ModelPk = 26, ModelName = "SimpleDictionary", ModelDescription = "Simple feature" });
+    modelBuilder.Entity<aspnetmodel>().HasData(new { ModelPk = 26, ModelName = "SimpleDictionaryFtrComponent", ModelDescription = "Simple feature" });
 
     ////////////////////////////////////////////// Roles //////////////////////////////////////////////
     for (int i = 1; i < 26; i++)
