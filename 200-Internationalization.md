@@ -2,6 +2,8 @@
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Create messages xlf ](#Create-messages-xlf)
 - [ Translate messages xlf ](#Translate-messages-xlf)
+  - [ Install XlfAutoTranslate ](#Install-XlfAutoTranslate)
+  - [ Translate the file ](#Translate-the-file)
 
 ## Notes
 - read [Angular Internationalization](https://angular.io/guide/i18n-overview) first
@@ -70,3 +72,17 @@ ng extract-i18n --output-path src/locale
 the `src\locale\messages.xlf`-file will be created
 
 ### Translate messages xlf
+- read the [article](https://github.com/danjor/google-translate-xlf) first
+
+#### Install XlfAutoTranslate
+- run the command
+````
+npm install -g xlf-auto-translate
+````
+
+#### Translate the file
+- in **terminal of the project** run the command
+````
+xlf-auto-translate -i src/locale/messages.xlf -o src/locale/messages.ru.xlf -f en -t ru
+````
+the `src\locale\messages.ru.xlf`-file will be created
