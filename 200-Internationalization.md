@@ -222,8 +222,8 @@ the `src\locale\messages.ru.xlf`-file will be created
 </details>
 
 #### Modify projects:AngularPhonebook:architect:serve section
+- **Note:** we have already set `"sourceLocale": "en-US"`
 - We need to add the following sections:
-  - we have already set `"sourceLocale": "en-US"`
 <details>
   <summary>Click to show the code</summary>
 
