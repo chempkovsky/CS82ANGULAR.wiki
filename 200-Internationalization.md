@@ -261,7 +261,7 @@ the `src\locale\messages.ru.xlf`-file will be created
 - run Webapi apps
 - in **terminal of the project** run the command
 ````
-ng serve -configuration=ru
+ng serve -configuration=ru -o
 ````
 
 - here is a result
