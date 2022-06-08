@@ -1,6 +1,7 @@
 #### [ Notes ](#Notes)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Create messages xlf ](#Create-messages-xlf)
+- [ Translate messages xlf ](#Translate-messages-xlf)
 
 ## Notes
 - read [Angular Internationalization](https://angular.io/guide/i18n-overview) first
@@ -67,3 +68,5 @@ export class PhbkDivisionViewAformComponent implements OnInit, OnDestroy, IEvent
 ng extract-i18n --output-path src/locale
 ````
 the `src\locale\messages.xlf`-file will be created
+
+### Translate messages xlf
