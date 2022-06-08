@@ -222,13 +222,17 @@ the `src\locale\messages.ru.xlf`-file will be created
 </details>
 
 #### Modify projects:AngularPhonebook:architect:serve section
-- We need to add the following section:
+- We need to add the following sections:
+  - we have already set `"sourceLocale": "en-US"`
 <details>
   <summary>Click to show the code</summary>
 
 ````json
             "ru": {
               "browserTarget": "AngularPhonebook:build:development:ru"
+            },
+            "en": {
+              "browserTarget": "AngularPhonebook:build:development:en"
             }
 ````
 </details>
@@ -249,7 +253,10 @@ the `src\locale\messages.ru.xlf`-file will be created
               "browserTarget": "AngularPhonebook:build:development"
             },
             "ru": {
-              "browserTarget": "AngularPhonebook:build:development,ru"
+              "browserTarget": "AngularPhonebook:build:development:ru"
+            },
+            "en": {
+              "browserTarget": "AngularPhonebook:build:development:en"
             }
           },
           "defaultConfiguration": "development"
@@ -281,3 +288,8 @@ ng serve -configuration=ru -o
 ![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki200s02.png)
 
 </details>
+
+- **Note:** the following command is available as well:
+````
+ng serve -configuration=en -o
+````
