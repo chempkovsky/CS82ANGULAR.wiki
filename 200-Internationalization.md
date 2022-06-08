@@ -228,7 +228,7 @@ the `src\locale\messages.ru.xlf`-file will be created
 
 ````json
             "ru": {
-              "browserTarget": "AngularPhonebook:build:development,ru"
+              "browserTarget": "AngularPhonebook:build:development:ru"
             }
 ````
 </details>
