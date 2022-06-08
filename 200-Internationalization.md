@@ -4,6 +4,8 @@
 - [ Translate messages xlf ](#Translate-messages-xlf)
   - [ Install XlfAutoTranslate ](#Install-XlfAutoTranslate)
   - [ Translate the file ](#Translate-the-file)
+- [ Modify angular json ](#Modify-angular-json)
+- [ Test ](#Test)
 
 ## Notes
 - read [Angular Internationalization](https://angular.io/guide/i18n-overview) first
@@ -86,3 +88,196 @@ npm install -g xlf-auto-translate
 xlf-auto-translate -i src/locale/messages.xlf -o src/locale/messages.ru.xlf -f en -t ru
 ````
 the `src\locale\messages.ru.xlf`-file will be created
+
+### Modify angular json
+- open `angular.json`-file
+
+#### Modify projects:AngularPhonebook section
+- We need to add the following section:
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+      "i18n": {
+        "sourceLocale": "en-US",
+        "locales": {
+          "ru": {
+            "translation": "src/locale/messages.ru.xlf",
+            "baseHref": ""
+          }
+        }
+      },
+````
+</details>
+
+- Here is a new version
+
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "AngularPhonebook": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:application": {
+          "strict": true
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "i18n": {
+        "sourceLocale": "en-US",
+        "locales": {
+          "ru": {
+            "translation": "src/locale/messages.ru.xlf",
+            "baseHref": ""
+          }
+        }
+      },
+      "architect": {
+
+````
+</details>
+
+#### Modify projects:AngularPhonebook:architect:build:options section
+- we need to add `"localize": true,`
+
+- Here is a new version
+
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "localize": true,
+            "outputPath": "dist/angular-phonebook",
+            "index": "src/index.html",
+````
+</details>
+
+#### Modify projects:AngularPhonebook:architect:build:configurations:development section
+- we need to add `"localize": false,`
+
+- Here is a new version
+
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+            "development": {
+              "localize": false,
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+````
+</details>
+
+#### Modify projects:AngularPhonebook:architect:build:configurations section
+- We need to add the following section:
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+            "ru": {
+              "localize": ["ru"]
+            }            
+````
+</details>
+
+- Here is a new version
+
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+            "development": {
+              "localize": false,
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            },
+            "ru": {
+              "localize": ["ru"]
+            }            
+          },
+          "defaultConfiguration": "production"
+        },
+````
+</details>
+
+#### Modify projects:AngularPhonebook:architect:serve section
+- We need to add the following section:
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+            "ru": {
+              "browserTarget": "AngularPhonebook:build:development,ru"
+            }
+````
+</details>
+
+- Here is a new version
+
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "browserTarget": "AngularPhonebook:build:production"
+            },
+            "development": {
+              "browserTarget": "AngularPhonebook:build:development"
+            },
+            "ru": {
+              "browserTarget": "AngularPhonebook:build:development,ru"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+````
+</details>
+
+### Test
+- run Webapi apps
+- in **terminal of the project** run the command
+````
+ng serve -configuration=ru
+````
+
+- here is a result
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki200s01.png)
+
+</details>
+
+- here is update item form
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki200s02.png)
+
+</details>
