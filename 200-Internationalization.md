@@ -6,6 +6,7 @@
   - [ Translate the file ](#Translate-the-file)
 - [ Modify angular json ](#Modify-angular-json)
 - [ Test ](#Test)
+- [ sourceLocale Reminder ](#sourceLocale-Reminder) 
 
 ## Notes
 - read [Angular Internationalization](https://angular.io/guide/i18n-overview)
@@ -233,6 +234,7 @@ the `src\locale\messages.ru.xlf`-file will be created
 #### Modify projects:AngularPhonebook:architect:serve section
 - **Note:** we have already set `"sourceLocale": "en-US"`
 - We need to add the following sections:
+  - Take care of the last separator. It must be (`,`).
 <details>
   <summary>Click to show the code</summary>
 
@@ -241,7 +243,7 @@ the `src\locale\messages.ru.xlf`-file will be created
               "browserTarget": "AngularPhonebook:build:development,ru"
             },
             "en": {
-              "browserTarget": "AngularPhonebook:build:development:en"
+              "browserTarget": "AngularPhonebook:build:development,en"
             }
 ````
 </details>
@@ -265,18 +267,13 @@ the `src\locale\messages.ru.xlf`-file will be created
               "browserTarget": "AngularPhonebook:build:development,ru"
             },
             "en": {
-              "browserTarget": "AngularPhonebook:build:development:en"
+              "browserTarget": "AngularPhonebook:build:development,en"
             }
           },
           "defaultConfiguration": "development"
         },
 ````
 </details>
-
-- **Note**: The settings for Source Locale and Additional Locale have different delimiters (`,` and `:`)
-  - please compare
-    - **`"browserTarget": "AngularPhonebook:build:development,ru"`**
-    - **`"browserTarget": "AngularPhonebook:build:development:en"`**
 
 ### Test
 - run Webapi apps
@@ -306,4 +303,26 @@ ng serve --configuration=ru -o
 - **Note:** the following command is available as well:
 ````
 ng serve --configuration=en -o
+````
+
+### sourceLocale Reminder
+- We defined `sourceLocale` as string
+````
+      "i18n": {
+...
+        "sourceLocale": "en-US",
+...
+      }
+````
+
+- There is another notation
+````
+      "i18n": {
+...
+        "sourceLocale": {
+          "code": "en-US",
+          "baseHref": "/en/"
+        },
+....
+      }
 ````
