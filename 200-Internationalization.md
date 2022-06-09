@@ -268,7 +268,7 @@ the `src\locale\messages.ru.xlf`-file will be created
 - run Webapi apps
 - in **terminal of the project** run the command
 ````
-ng serve -configuration=ru -o
+ng serve --configuration=ru -o
 ````
 
 - here is a result
@@ -291,5 +291,5 @@ ng serve -configuration=ru -o
 
 - **Note:** the following command is available as well:
 ````
-ng serve -configuration=en -o
+ng serve --configuration=en -o
 ````
