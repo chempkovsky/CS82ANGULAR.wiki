@@ -146,7 +146,7 @@ the `src\locale\messages.ru.xlf`-file will be created
 </details>
 
 #### Modify projects:AngularPhonebook:architect:build:options section
-- we need to add `"localize": true,`
+- we need to add `"localize": true,` and `"aot": true,`
 
 - Here is a new version
 
@@ -159,6 +159,7 @@ the `src\locale\messages.ru.xlf`-file will be created
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
             "localize": true,
+            "aot": true,
             "outputPath": "dist/angular-phonebook",
             "index": "src/index.html",
 ````
@@ -229,7 +230,7 @@ the `src\locale\messages.ru.xlf`-file will be created
 
 ````json
             "ru": {
-              "browserTarget": "AngularPhonebook:build:development:ru"
+              "browserTarget": "AngularPhonebook:build:ru"
             },
             "en": {
               "browserTarget": "AngularPhonebook:build:development:en"
@@ -253,7 +254,7 @@ the `src\locale\messages.ru.xlf`-file will be created
               "browserTarget": "AngularPhonebook:build:development"
             },
             "ru": {
-              "browserTarget": "AngularPhonebook:build:development:ru"
+              "browserTarget": "AngularPhonebook:build:ru"
             },
             "en": {
               "browserTarget": "AngularPhonebook:build:development:en"
@@ -263,6 +264,11 @@ the `src\locale\messages.ru.xlf`-file will be created
         },
 ````
 </details>
+
+- **Note:** The settings for the **Source Locale** and the **Additional Locale** are different.
+  - Please compare
+    - **`"browserTarget": "AngularPhonebook:build:ru"`**
+    - **`"browserTarget": "AngularPhonebook:build:development:en"`**
 
 ### Test
 - run Webapi apps
