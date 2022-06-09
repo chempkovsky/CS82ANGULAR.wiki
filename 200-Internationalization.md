@@ -235,7 +235,7 @@ the `src\locale\messages.ru.xlf`-file will be created
               "browserTarget": "AngularPhonebook:build:development,ru"
             },
             "en": {
-              "browserTarget": "AngularPhonebook:build:development,en"
+              "browserTarget": "AngularPhonebook:build:development:en"
             }
 ````
 </details>
@@ -259,7 +259,7 @@ the `src\locale\messages.ru.xlf`-file will be created
               "browserTarget": "AngularPhonebook:build:development,ru"
             },
             "en": {
-              "browserTarget": "AngularPhonebook:build:development,en"
+              "browserTarget": "AngularPhonebook:build:development:en"
             }
           },
           "defaultConfiguration": "development"
@@ -267,6 +267,10 @@ the `src\locale\messages.ru.xlf`-file will be created
 ````
 </details>
 
+- **Note**: The settings for Source Locale and Additional Locale have different delimiters (`,` and `:`)
+  - please compare
+    - **`"browserTarget": "AngularPhonebook:build:development,ru"`**
+    - **`"browserTarget": "AngularPhonebook:build:development:en"`**
 
 ### Test
 - run Webapi apps
