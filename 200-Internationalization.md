@@ -8,7 +8,9 @@
 - [ Test ](#Test)
 
 ## Notes
-- read [Angular Internationalization](https://angular.io/guide/i18n-overview) first
+- read [Angular Internationalization](https://angular.io/guide/i18n-overview)
+- read [Example Angular Internationalization application](https://angular.io/guide/i18n-example)
+  - with `angular.json`-file
 - In the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#creating-angular-project) we did use the `ng add @angular/localize` command
 - In the [00000 Third page of the Wizard](https://github.com/chempkovsky/CS82ANGULAR/wiki/012.1-Auxiliary-Angular-Typescript-Classes-Material-UI#00000-third-page-of-the-wizard)-paragraph we mentioned `Generate localized typescript code`-CheckBox
 - As a result we generated Html with `i18n`-attributes
@@ -230,10 +232,10 @@ the `src\locale\messages.ru.xlf`-file will be created
 
 ````json
             "ru": {
-              "browserTarget": "AngularPhonebook:build:ru"
+              "browserTarget": "AngularPhonebook:build:development,ru"
             },
             "en": {
-              "browserTarget": "AngularPhonebook:build:development:en"
+              "browserTarget": "AngularPhonebook:build:development,en"
             }
 ````
 </details>
@@ -254,10 +256,10 @@ the `src\locale\messages.ru.xlf`-file will be created
               "browserTarget": "AngularPhonebook:build:development"
             },
             "ru": {
-              "browserTarget": "AngularPhonebook:build:ru"
+              "browserTarget": "AngularPhonebook:build:development,ru"
             },
             "en": {
-              "browserTarget": "AngularPhonebook:build:development:en"
+              "browserTarget": "AngularPhonebook:build:development,en"
             }
           },
           "defaultConfiguration": "development"
@@ -265,10 +267,6 @@ the `src\locale\messages.ru.xlf`-file will be created
 ````
 </details>
 
-- **Note:** The settings for the **Source Locale** and the **Additional Locale** are different.
-  - Please compare
-    - **`"browserTarget": "AngularPhonebook:build:ru"`**
-    - **`"browserTarget": "AngularPhonebook:build:development:en"`**
 
 ### Test
 - run Webapi apps
