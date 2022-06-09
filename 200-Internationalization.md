@@ -321,7 +321,7 @@ ng serve --configuration=en -o
 ...
         "sourceLocale": {
           "code": "en-US",
-          "baseHref": "/en/"
+          "baseHref": ""
         },
 ....
       }
