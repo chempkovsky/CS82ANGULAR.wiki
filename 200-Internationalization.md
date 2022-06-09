@@ -189,13 +189,16 @@ the `src\locale\messages.ru.xlf`-file will be created
 </details>
 
 #### Modify projects:AngularPhonebook:architect:build:configurations section
-- We need to add the following section:
+- We need to add the following two section:
 <details>
   <summary>Click to show the code</summary>
 
 ````json
             "ru": {
               "localize": ["ru"]
+            },
+            "en": {
+              "localize": ["en-US"]
             }            
 ````
 </details>
@@ -217,6 +220,9 @@ the `src\locale\messages.ru.xlf`-file will be created
             },
             "ru": {
               "localize": ["ru"]
+            }            
+            "en": {
+              "localize": ["en-US"]
             }            
           },
           "defaultConfiguration": "production"
