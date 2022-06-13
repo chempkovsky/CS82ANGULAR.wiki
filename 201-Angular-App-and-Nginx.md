@@ -341,7 +341,7 @@ ng serve --configuration=ru -o
 ng serve --configuration=en -o
 ````
 
-- before running the commands above we have to reset back 
+- before running the commands we have to reset back 
   - `"baseHref":""`
   - `"deployUrl": ""`
 
