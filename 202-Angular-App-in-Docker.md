@@ -3,6 +3,7 @@
 - [ Nginx conf ](#Nginx-conf)
 - [ app config template ](#app-config-template)
 - [ Dockerfile ](#Dockerfile)
+- [ Run Docker Image ](#Run-Docker-Image)
 
 ## Notes
 - Read the [article](https://hub.docker.com/_/nginx)
@@ -331,4 +332,10 @@ CMD ["/bin/sh",  "-c",  "envsubst < /usr/share/nginx/html/angular-phonebook/ru/a
 - The command to create the image
 ````
 docker build . -f Dockerfile -t angular-phone-book
+````
+
+### Run Docker Image
+- run the command
+````
+docker run -d -p 90:80 -e PHNLP_URL="http://localhost:5055/" -e EMPLP_URL="http://localhost:5055/" -e DIVLP_URL="http://localhost:5055/"  -e WA_URL="http://localhost:5165/" -e SEC_URL="http://localhost:5165/" -e PERM_URL="http://localhost:5165/" angular-phone-book:latest
 ````
