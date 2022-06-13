@@ -2,6 +2,7 @@
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Install Nginx ](#Install-Nginx)
 - [ Modify angular json ](#Modify-angular-json)
+- [ Modify app component html ](#Modify-app-component-html)
 
 ## Notes
 - We are going to run an angular application under Docker and Nginx is one of the web servers that should be used for this. Let's do short tests to understand the behavior of the localized application and what settings we should apply. 
