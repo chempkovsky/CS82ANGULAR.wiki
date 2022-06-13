@@ -247,7 +247,8 @@ start nginx
 </details>
 
 ### Build for en
-in **terminal of the project** run the command
+- in **terminal of the project** run the command
+  - `ng build --configuration=en --deploy-url="en/"` will work as well
 ````
 ng build --configuration=en --prod
 ````
@@ -262,16 +263,18 @@ dist
 - copy `dist/angular-phonebook/en`-folder into `html/angular-phonebook/en`-folder of Nginx
 
 ### Build for ru
-in **terminal of the project** run the command
+- in **terminal of the project** run the command
+  - `ng build --configuration=ru --deploy-url="ru/"` will work as well
 ````
 ng build --configuration=ru --prod
 ````
+
 
 - it will create only one folder
 ````
 dist
   angular-phonebook
-    en  
+    ru
 ````
 
 - copy `dist/angular-phonebook/ru`-folder into `html/angular-phonebook/ru`-folder of Nginx
