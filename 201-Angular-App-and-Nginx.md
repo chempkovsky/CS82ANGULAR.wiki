@@ -13,6 +13,7 @@
 - [ Build for ru ](#Build-for-ru)
 - [ Second test ](#Second-test)
 - [ Accept language ](#Accept-language)
+- [ Reminder ](#Reminder)
 
 ## Notes
 - Current Angular Version = 13
@@ -332,3 +333,15 @@ http {
 ...
 ````
 </details>
+
+### Reminder
+- returning to `ng serve`-commands
+````
+ng serve --configuration=ru -o
+ng serve --configuration=en -o
+````
+
+- before running the commands above we have to reset back 
+  - `"baseHref":""`
+  - `"deployUrl": ""`
+
