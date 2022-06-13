@@ -12,6 +12,7 @@
 - [ Build for en ](#Build-for-en)
 - [ Build for ru ](#Build-for-ru)
 - [ Second test ](#Second-test)
+- [ Accept language ](#Accept-language)
 
 ## Notes
 - Current Angular Version = 13
@@ -290,4 +291,43 @@ dist
 
 ![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki201s03.png)
 
+</details>
+
+### Accept language
+- Let's add automatic language detection 
+- open `nginx.conf`-file and modify as follows:
+
+<details>
+  <summary>Click to show the code</summary>
+
+````json
+http {
+...
+    # Browser preferred language detection (does NOT require AcceptLanguageModule)
+    map $http_accept_language $accept_language {
+        ~*^ru ru;
+        ~*^en en;
+    }
+...
+    server {
+...
+      # Fallback to default language if no preference defined by browser
+      if ($accept_language ~ "^$") {
+          set $accept_language "en";
+      }
+
+      location /ru/ {
+        alias html/angular-phonebook/ru/;
+        try_files $uri$args $uri$args/ /ru/index.html;
+      }
+      location /en/ {
+        alias html/angular-phonebook/en/;
+        try_files $uri$args $uri$args/ /en/index.html;
+      }
+      location / {
+        alias html/angular-phonebook/$accept_language/;
+        try_files $uri$args $uri$args/ /$accept_language/index.html;
+      }
+...
+````
 </details>
