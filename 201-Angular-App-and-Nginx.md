@@ -14,6 +14,7 @@
 - [ Second test ](#Second-test)
 
 ## Notes
+- Current Angular Version = 13
 - We are going to run an angular application under Docker and Nginx is one of the web servers that should be used for this. Let's do short tests to understand the behavior of the localized application and what settings we should apply. 
 - First, we will install Nginx in our virtual or network environment.
 - Second, we modify `angular.json` to unify the settings.
