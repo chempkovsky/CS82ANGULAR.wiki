@@ -24,7 +24,6 @@
 - Before creating `Docker`-file we need to modify `assets/app-config.template.json`-file
   - read the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/110-Security:-Preparing-application-to-run#appconfig-json)
     - we changed the structure of the `src\assets\app-config.json`-file
-      - it requires to modify `app-config.template.json`-file
       - The latter requires modifying the `app-config.template.json` file
 
 ## Steps required to accomplish the task
