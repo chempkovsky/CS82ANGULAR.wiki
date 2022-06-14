@@ -4,6 +4,8 @@
 - [ definitions json ](#definitions-json)
 - [ Dockerfile ](#Dockerfile)
 - [ Docker compose yml ](#Docker-compose-yml)
+- [ Create Docker Service ](#Create-Docker-Service)
+#### [ Issue ](#Issue)
 
 ## Notes
 - Read the [article](https://hub.docker.com/_/rabbitmq)
@@ -350,3 +352,48 @@ services:
       - 5672:5672
       - 15672:15672
 ````
+
+### Create Docker Service
+- run the command
+````
+docker-compose -f "docker-compose.yml" up -d --build
+````
+
+## Issue
+- Docker control panel stops working after starting a service
+  - Docker command line tool works
+
+- We took the same issue with Docker-compose.yml as follows
+  - with `image: rabbitmq:3-management`
+````
+version: '3.9'
+
+services:
+  rabbit:
+    image: rabbitmq:3-management
+    container_name: 'rabbitmq'
+    environment:
+      RABBITMQ_DEFAULT_USER=admin
+      RABBITMQ_DEFAULT_PASS=admin
+    ports:
+      - 5672:5672
+      - 15672:15672
+````
+
+- We took the same issue with Docker-compose.yml as follows
+  - with `image: rabbitmq:3-management-alpine`
+````
+version: '3.9'
+
+services:
+  rabbit:
+    image: rabbitmq:3-management-alpine
+    container_name: 'rabbitmq'
+    environment:
+      RABBITMQ_DEFAULT_USER=admin
+      RABBITMQ_DEFAULT_PASS=admin
+    ports:
+      - 5672:5672
+      - 15672:15672
+````
+
