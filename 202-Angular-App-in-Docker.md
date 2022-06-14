@@ -4,6 +4,13 @@
 - [ app config template ](#app-config-template)
 - [ Dockerfile ](#Dockerfile)
 - [ Run Docker Image ](#Run-Docker-Image)
+#### [ Docker swarm ](#Docker-swarm)
+- [ Create nginx config ](#create-nginx-config)
+- [ Create app config ](#Create-app-config)
+- [ Create service ](#Create-service)
+- [ Inspect ](#Inspect)
+- [ Remove service ](#Remove-service)
+- [ Remove configs ](#Remove configs)
 
 ## Notes
 - Read the [article](https://hub.docker.com/_/nginx)
@@ -337,4 +344,253 @@ docker build . -f Dockerfile -t angular-phone-book
 - run the command
 ````
 docker run -d -p 90:80 -e PHNLP_URL="http://localhost:5055/" -e EMPLP_URL="http://localhost:5055/" -e DIVLP_URL="http://localhost:5055/"  -e WA_URL="http://localhost:5165/" -e SEC_URL="http://localhost:5165/" -e PERM_URL="http://localhost:5165/" angular-phone-book:latest
+````
+
+## Docker swarm
+### Create nginx config
+- In the current folder create the `nginxdefault.conf` file with the following content
+<details>
+  <summary>Click to show the file</summary>
+
+````
+# Browser preferred language detection (does NOT require AcceptLanguageModule)
+map $http_accept_language $accept_language {
+  ~*^ru ru;
+  ~*^en en;
+}
+
+server {
+    listen       80;
+    listen  [::]:80;
+    server_name  localhost;
+
+    #access_log  /var/log/nginx/host.access.log  main;
+
+    # location / {
+    #    root   /usr/share/nginx/html;
+    #    index  index.html index.htm;
+    # }
+
+    # Fallback to default language if no preference defined by browser
+    if ($accept_language ~ "^$") {
+        set $accept_language "en";
+    }
+
+    location /ru/ {
+      alias /usr/share/nginx/html/angular-phonebook/ru/;
+      try_files $uri$args $uri$args/ /ru/index.html;
+    }
+    location /en/ {
+      alias /usr/share/nginx/html/angular-phonebook/en/;
+      try_files $uri$args $uri$args/ /en/index.html;
+    }
+    location / {
+      alias /usr/share/nginx/html/angular-phonebook/$accept_language/;
+      try_files $uri$args $uri$args/ /$accept_language/index.html;
+    }
+
+    #error_page  404              /404.html;
+
+    # redirect server error pages to the static page /50x.html
+    #
+    error_page   500 502 503 504  /50x.html;
+    #location = /50x.html {
+    #    root   /usr/share/nginx/html;
+    #}
+
+    # proxy the PHP scripts to Apache listening on 127.0.0.1:80
+    #
+    #location ~ \.php$ {
+    #    proxy_pass   http://127.0.0.1;
+    #}
+
+    # pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+    #
+    #location ~ \.php$ {
+    #    root           html;
+    #    fastcgi_pass   127.0.0.1:9000;
+    #    fastcgi_index  index.php;
+    #    fastcgi_param  SCRIPT_FILENAME  /scripts$fastcgi_script_name;
+    #    include        fastcgi_params;
+    #}
+
+    # deny access to .htaccess files, if Apache's document root
+    # concurs with nginx's one
+    #
+    #location ~ /\.ht {
+    #    deny  all;
+    #}
+}
+````
+</details>
+
+- run the following commands
+````
+docker swarm init
+docker config create nginxdefault.conf ./nginxdefault.conf
+docker config ls
+docker config inspect nginxdefault.conf --pretty
+````
+
+### Create app config
+- In the current folder create the `app-config.json` file with the following content
+<details>
+  <summary>Click to show the sample</summary>
+
+````
+{
+  "webApiUrl": "http://localhost:5165/",
+  "securityUrl": "http://localhost:5165/",
+  "permissionWebApi": "http://localhost:5165/",
+  "divisionLpWebApi": "http://localhost:5055/",
+  "employeeLpWebApi": "http://localhost:5055/",
+  "phoneLpWebApi": "http://localhost:5055/"
+}
+````
+</details>
+
+- run the following commands
+````
+docker swarm init
+docker config create app-config.json ./app-config.json
+docker config ls
+docker config inspect app-config.json --pretty
+````
+
+### Create service
+- run the following command
+````
+docker service create  ^
+     --name angular-phone-book-service  ^
+     --config source=app-config.json,target=/usr/share/nginx/html/angular-phonebook/ru/assets/app-config.json  ^
+     --config source=app-config.json,target=/usr/share/nginx/html/angular-phonebook/en/assets/app-config.json  ^
+     --config source=nginxdefault.conf,target=/etc/nginx/conf.d/default.conf  ^
+     --publish published=90,target=80  ^
+     angular-phone-book:latest ^
+    sh -c "exec nginx -g 'daemon off;'"
+````
+
+### Inspect
+- run the following command
+
+````
+docker service ls
+docker ps
+docker exec -it edb915519670 /bin/bash
+cat /usr/share/nginx/html/angular-phonebook/en/assets/app-config.json
+cat /etc/nginx/conf.d/default.conf
+exit
+````
+
+<details>
+  <summary>Click to show the response</summary>
+
+````
+C:\Program Files\Git\usr\bin>docker service ls
+ID             NAME                         MODE         REPLICAS   IMAGE                       PORTS
+cwxp4f6uz04v   angular-phone-book-service   replicated   1/1        angular-phone-book:latest   *:90->80/tcp
+
+C:\Program Files\Git\usr\bin>docker ps
+CONTAINER ID   IMAGE                       COMMAND                  CREATED          STATUS          PORTS     NAMES
+edb915519670   angular-phone-book:latest   "/docker-entrypoint.…"   16 minutes ago   Up 16 minutes   80/tcp    angular-phone-book-service.1.yp5bk2m1pkldmp799jvhgcz6k
+
+C:\Program Files\Git\usr\bin>docker exec -it edb915519670 /bin/bash
+root@edb915519670:/# cat /usr/share/nginx/html/angular-phonebook/en/assets/app-config.json
+
+{
+  "webApiUrl": "http://localhost:5165/",
+  "securityUrl": "http://localhost:5165/",
+  "permissionWebApi": "http://localhost:5165/",
+  "divisionLpWebApi": "http://localhost:5055/",
+  "employeeLpWebApi": "http://localhost:5055/",
+  "phoneLpWebApi": "http://localhost:5055/"
+}root@edb915519670:/# cat /etc/nginx/conf.d/default.conf
+# Browser preferred language detection (does NOT require AcceptLanguageModule)
+map $http_accept_language $accept_language {
+  ~*^ru ru;
+  ~*^en en;
+}
+
+server {
+    listen       80;
+    listen  [::]:80;
+    server_name  localhost;
+
+    #access_log  /var/log/nginx/host.access.log  main;
+
+    # location / {
+    #    root   /usr/share/nginx/html;
+    #    index  index.html index.htm;
+    # }
+
+    # Fallback to default language if no preference defined by browser
+    if ($accept_language ~ "^$") {
+        set $accept_language "en";
+    }
+
+    location /ru/ {
+      alias /usr/share/nginx/html/angular-phonebook/ru/;
+      try_files $uri$args $uri$args/ /ru/index.html;
+    }
+    location /en/ {
+      alias /usr/share/nginx/html/angular-phonebook/en/;
+      try_files $uri$args $uri$args/ /en/index.html;
+    }
+    location / {
+      alias /usr/share/nginx/html/angular-phonebook/$accept_language/;
+      try_files $uri$args $uri$args/ /$accept_language/index.html;
+    }
+
+    #error_page  404              /404.html;
+
+    # redirect server error pages to the static page /50x.html
+    #
+    error_page   500 502 503 504  /50x.html;
+    #location = /50x.html {
+    #    root   /usr/share/nginx/html;
+    #}
+
+    # proxy the PHP scripts to Apache listening on 127.0.0.1:80
+    #
+    #location ~ \.php$ {
+    #    proxy_pass   http://127.0.0.1;
+    #}
+
+    # pass the PHP scripts to FastCGI server listening on 127.0.0.1:9000
+    #
+    #location ~ \.php$ {
+    #    root           html;
+    #    fastcgi_pass   127.0.0.1:9000;
+    #    fastcgi_index  index.php;
+    #    fastcgi_param  SCRIPT_FILENAME  /scripts$fastcgi_script_name;
+    #    include        fastcgi_params;
+    #}
+
+    # deny access to .htaccess files, if Apache's document root
+    # concurs with nginx's one
+    #
+    #location ~ /\.ht {
+    #    deny  all;
+    #}
+}
+root@edb915519670:/# exit
+exit
+C:\Program Files\Git\usr\bin>
+````
+</details>
+
+### Remove service
+- run the commands
+````
+docker service ls
+docker service rm angular-phone-book-service
+docker service ls
+````
+### Remove configs
+- run the commands
+````
+docker config ls
+docker config rm app-config.json
+docker config rm nginxdefault.conf
+docker config ls
 ````
