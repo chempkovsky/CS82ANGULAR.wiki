@@ -347,6 +347,40 @@ docker run -d -p 90:80 -e PHNLP_URL="http://localhost:5055/" -e EMPLP_URL="http:
 ````
 
 ## Docker swarm
+- Suppose we have more than two locales and our `CMD[...]` command is getting too long
+  - we can simplify Dockerfile and use some features of the Docker swarm
+
+<details>
+  <summary>Click to show Dockerfile</summary>
+
+````
+################################################################
+# Build the app in the separate image which is node:latest
+################################################################
+FROM node:latest as build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm install
+COPY . .
+RUN npm install -g @angular/cli
+RUN ng build --configuration=ru --prod --output-path=/dist/angular-phonebook
+RUN mv /dist /ru
+RUN ng build --configuration=en --prod --output-path=/dist/angular-phonebook
+RUN mv /dist /en
+
+
+################################################################
+# Copy form node:latest image into  nginx:latest and exec "CMD"
+################################################################
+FROM nginx:latest as nginxrslt
+## COPY nginxdefault.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /ru/angular-phonebook/ru/ /usr/share/nginx/html/angular-phonebook/ru/
+COPY --from=build /en/angular-phonebook/en/ /usr/share/nginx/html/angular-phonebook/en/
+CMD ["/bin/sh",  "-c",  "exec nginx -g 'daemon off;'"]
+````
+</details>
+
+
 ### Create nginx config
 - In the current folder create the `nginxdefault.conf` file with the following content
 <details>
