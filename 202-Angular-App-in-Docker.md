@@ -10,7 +10,7 @@
 - [ Create service ](#Create-service)
 - [ Inspect ](#Inspect)
 - [ Remove service ](#Remove-service)
-- [ Remove configs ](#Remove configs)
+- [ Remove configs ](#Remove-configs)
 
 ## Notes
 - Read the [article](https://hub.docker.com/_/nginx)
