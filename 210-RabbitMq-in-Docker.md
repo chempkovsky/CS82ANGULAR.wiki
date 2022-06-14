@@ -346,6 +346,7 @@ version: '3.9'
 services:
   rabbit:
     build: .
+    hostname: my-rabbit
     container_name: 'rabbitmq'
     environment:
       RABBITMQ_CONFIG_FILE: '/etc/rabbitmq/rabbitmq.conf'
@@ -371,6 +372,7 @@ version: '3.9'
 
 services:
   rabbit:
+    hostname: my-rabbit
     image: rabbitmq:3-management
     container_name: 'rabbitmq'
     environment:
@@ -388,6 +390,7 @@ version: '3.9'
 
 services:
   rabbit:
+    hostname: my-rabbit
     image: rabbitmq:3-management-alpine
     container_name: 'rabbitmq'
     environment:
@@ -399,4 +402,4 @@ services:
 ````
 
 
-    hostname: my-rabbit
+    
