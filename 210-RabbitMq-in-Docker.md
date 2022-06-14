@@ -6,6 +6,7 @@
 - [ Docker compose yml ](#Docker-compose-yml)
 - [ Create Docker Service ](#Create-Docker-Service)
 #### [ Issue ](#Issue)
+- [ Note ](#Note)
 
 ## Notes
 - Read the [article](https://hub.docker.com/_/rabbitmq)
@@ -419,3 +420,9 @@ services:
       - 5672:5672
       - 15672:15672
 ````
+
+### Note
+- the only way to open containers data page via `volumes`
+  - `docker-compose -f "docker-compose.yml" up -d --build` creates the volume
+    - click `Volumes`
+    - click `In use`
