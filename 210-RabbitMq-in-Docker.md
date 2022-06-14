@@ -42,7 +42,8 @@ load_definitions        = /etc/rabbitmq/definitions.json
 - `load_definitions=...` is the only line that matters to us
 
 ### definitions json
-- use the following command to export the settings:
+- we have [RabbitMq running in the virtual machine](https://github.com/chempkovsky/CS82ANGULAR/wiki/045-Install-and-configure-RabbitMq)
+- we used the following command to export settings:
 ````
 rabbitmqctl export_definitions C:\tmp\definitions.json --format json
 ````
@@ -360,8 +361,8 @@ docker-compose -f "docker-compose.yml" up -d --build
 ````
 
 ## Issue
-- Docker control panel stops working after starting a service
-  - Docker command line tool works
+- Docker control panel (Docker Desktop for Windows) stops working after starting a service
+  - Docker command line tool works!
 
 - We took the same issue with Docker-compose.yml as follows
   - with `image: rabbitmq:3-management`
@@ -397,3 +398,5 @@ services:
       - 15672:15672
 ````
 
+
+    hostname: my-rabbit
