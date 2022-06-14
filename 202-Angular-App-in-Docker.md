@@ -471,7 +471,7 @@ docker service create  ^
 ````
 
 ### Inspect
-- run the following command
+- run the commands
 
 ````
 docker service ls
