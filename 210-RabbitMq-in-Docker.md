@@ -401,5 +401,21 @@ services:
       - 15672:15672
 ````
 
+- We took the same issue with Docker-compose.yml as follows
+  - with `image: bitnami/rabbitmq:latest`
+  - [bitnami](https://hub.docker.com/r/bitnami/rabbitmq)
+````
+version: '3.10' 
 
-    
+services:
+  rabbitmq:
+    hostname: my-rabbit
+    image: bitnami/rabbitmq:latest
+    container_name: 'rabbitmq'
+    environment:
+      RABBITMQ_USERNAME: admin
+      RABBITMQ_PASSWORD: admin
+    ports:
+      - 5672:5672
+      - 15672:15672
+````
