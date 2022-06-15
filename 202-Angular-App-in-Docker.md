@@ -11,6 +11,10 @@
 - [ Inspect ](#Inspect)
 - [ Remove service ](#Remove-service)
 - [ Remove configs ](#Remove-configs)
+#### [ Docker compose ](#Docker-compose)
+- [ Create Docker compose ](#create-Docker-compose)
+- [ Up Docker compose ](#Up-Docker-compose)
+- [ Down Docker compose ](#Down-Docker-compose)
 
 ## Notes
 - Read the [article](https://hub.docker.com/_/nginx)
@@ -376,7 +380,7 @@ FROM nginx:latest as nginxrslt
 ## COPY nginxdefault.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /ru/angular-phonebook/ru/ /usr/share/nginx/html/angular-phonebook/ru/
 COPY --from=build /en/angular-phonebook/en/ /usr/share/nginx/html/angular-phonebook/en/
-CMD ["/bin/sh",  "-c",  "exec nginx -g 'daemon off;'"]
+## CMD ["/bin/sh",  "-c",  "exec nginx -g 'daemon off;'"]
 ````
 </details>
 
@@ -627,4 +631,99 @@ docker config ls
 docker config rm app-config.json
 docker config rm nginxdefault.conf
 docker config ls
+````
+
+## Docker compose
+- Suppose we have more than two locales and our `CMD[...]` command is getting too long
+  - we can simplify Dockerfile and use some features of the Docker compose
+
+<details>
+  <summary>Click to show Dockerfile</summary>
+
+````
+################################################################
+# Build the app in the separate image which is node:latest
+################################################################
+FROM node:latest as build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm install
+COPY . .
+RUN npm install -g @angular/cli
+RUN ng build --configuration=ru --prod --output-path=/dist/angular-phonebook
+RUN mv /dist /ru
+RUN ng build --configuration=en --prod --output-path=/dist/angular-phonebook
+RUN mv /dist /en
+
+
+################################################################
+# Copy form node:latest image into  nginx:latest and exec "CMD"
+################################################################
+FROM nginx:latest as nginxrslt
+## COPY nginxdefault.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /ru/angular-phonebook/ru/ /usr/share/nginx/html/angular-phonebook/ru/
+COPY --from=build /en/angular-phonebook/en/ /usr/share/nginx/html/angular-phonebook/en/
+## CMD ["/bin/sh",  "-c",  "exec nginx -g 'daemon off;'"]
+````
+</details>
+
+- in the same folder we create `app-config.json`-file with the [ content shown in the paragraph ](#Create-app-config)
+- in the same folder we create `nginxdefault.conf`-file with the [ content shown in the paragraph ](#create-nginx-config)
+
+### Create Docker compose
+- in the same folder we create `docker-compose.yml`-file with the content as follows
+
+<details>
+  <summary>Click to show Dockerfile</summary>
+
+````yaml
+services:
+  angularphonebook:
+    build: .
+    container_name: 'angular-phone-book'
+    configs:
+      - source: appconfig
+        target: /usr/share/nginx/html/angular-phonebook/ru/assets/app-config.json
+        uid: "103"
+        gid: "103"
+        mode: 0440
+      - source: appconfig
+        target: /usr/share/nginx/html/angular-phonebook/en/assets/app-config.json
+        uid: "103"
+        gid: "103"
+        mode: 0440
+      - source: nginxdefaultconf
+        target: /etc/nginx/conf.d/default.conf
+        uid: "103"
+        gid: "103"
+        mode: 0440
+    ports:
+      - 90:80
+    command: ["/bin/sh", "-c", "exec nginx -g 'daemon off;'"]
+configs:
+  appconfig:
+    file: ./app-config.json
+  nginxdefaultconf:
+    file: ./nginxdefault.conf
+````
+</details>
+
+### Up Docker compose
+- run the command
+````
+docker-compose -f "docker-compose.yml" up -d --build
+````
+
+- [check if files have been copied](#Inspect)
+
+### Down Docker compose
+- run the command
+````
+docker-compose -f "docker-compose.yml" down
+````
+
+- remove image
+````
+docker image ls
+docker image rm angularphonebook_angularphonebook
 ````
