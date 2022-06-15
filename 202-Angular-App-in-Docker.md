@@ -15,6 +15,10 @@
 - [ Create Docker compose ](#create-Docker-compose)
 - [ Up Docker compose ](#Up-Docker-compose)
 - [ Down Docker compose ](#Down-Docker-compose)
+#### [ Bash Script ](#Bash-Script)
+- [ Create startnginx sh ](#create-startnginx-sh)
+- [ Dockerfile with Bash Script ](#Dockerfile-with-Bash-Script)
+- [ Run Docker Image with Bash Script ](#Run-Docker-Image-with-Bash-Script)
 
 ## Notes
 - Read the [article](https://hub.docker.com/_/nginx)
@@ -351,7 +355,7 @@ docker run -d -p 90:80 -e PHNLP_URL="http://localhost:5055/" -e EMPLP_URL="http:
 ````
 
 ## Docker swarm
-- Suppose we have more than two locales and our `CMD[...]` command is getting too long
+- Suppose we have more than two locales and our [`CMD[...]` command](#Dockerfile) is getting too long
   - we can simplify Dockerfile and use some features of the Docker swarm
 
 <details>
@@ -634,7 +638,7 @@ docker config ls
 ````
 
 ## Docker compose
-- Suppose we have more than two locales and our `CMD[...]` command is getting too long
+- Suppose we have more than two locales and our [`CMD[...]` command](#Dockerfile) is getting too long
   - we can simplify Dockerfile and use some features of the Docker compose
 
 <details>
@@ -726,4 +730,77 @@ docker-compose -f "docker-compose.yml" down
 ````
 docker image ls
 docker image rm angularphonebook_angularphonebook
+````
+
+## Bash Script
+- Suppose we have more than two locales and our [`CMD[...]` command](#Dockerfile) is getting too long
+  - we can save all the commands in the separate Bash Script file
+
+- in the same folder we create `nginxdefault.conf`-file with the [ content shown in the paragraph ](#create-nginx-config)
+
+
+### Create startnginx sh
+- in the same folder we create `startnginx.sh` file with the content as follows
+
+````
+#!/bin/bash
+envsubst < /usr/share/nginx/html/angular-phonebook/ru/assets/app-config.template.json > /usr/share/nginx/html/angular-phonebook/ru/assets/app-config.json
+envsubst < /usr/share/nginx/html/angular-phonebook/en/assets/app-config.template.json > /usr/share/nginx/html/angular-phonebook/en/assets/app-config.json
+exec nginx -g 'daemon off;'
+````
+
+### Dockerfile with Bash Script
+- in the same folder we create `Dockerfile` file with the content as follows
+<details>
+  <summary>Click to show Dockerfile</summary>
+
+````
+################################################################
+# Build the app in the separate image which is node:latest
+################################################################
+FROM node:latest as build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm install
+COPY . .
+RUN npm install -g @angular/cli
+RUN ng build --configuration=ru --prod --output-path=/dist/angular-phonebook
+RUN mv /dist /ru
+RUN ng build --configuration=en --prod --output-path=/dist/angular-phonebook
+RUN mv /dist /en
+
+
+################################################################
+# Copy form node:latest image into  nginx:latest and exec "CMD"
+################################################################
+FROM nginx:latest as nginxrslt
+COPY nginxdefault.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /ru/angular-phonebook/ru/ /usr/share/nginx/html/angular-phonebook/ru/
+COPY --from=build /en/angular-phonebook/en/ /usr/share/nginx/html/angular-phonebook/en/
+COPY ./startnginx.sh /
+RUN chmod +x /startnginx.sh
+CMD ["/startnginx.sh"]
+## CMD ["/bin/sh",  "-c",  "envsubst < /usr/share/nginx/html/angular-phonebook/ru/assets/app-config.template.json > /usr/share/nginx/html/angular-phonebook/ru/assets/app-config.json && envsubst < /usr/share/nginx/html/angular-phonebook/en/assets/app-config.template.json > /usr/share/nginx/html/angular-phonebook/en/assets/app-config.json &&  exec nginx -g 'daemon off;'"]
+````
+</details>
+
+- the command to create the image
+````
+docker build . -f Dockerfile -t angular-phone-book
+````
+
+### Run Docker Image with Bash Script
+- run the command
+````
+docker run -d -p 90:80 -e PHNLP_URL="http://localhost:5055/" -e EMPLP_URL="http://localhost:5055/" -e DIVLP_URL="http://localhost:5055/"  -e WA_URL="http://localhost:5165/" -e SEC_URL="http://localhost:5165/" -e PERM_URL="http://localhost:5165/" angular-phone-book:latest
+````
+
+- [ Inspect ](#Inspect) 
+
+- to remove the container and image run the commands
+````
+docker ps
+docker container stop e1c6ce6470a4
+docker container rm e1c6ce6470a4
+docker image rm angular-phone-book
 ````
