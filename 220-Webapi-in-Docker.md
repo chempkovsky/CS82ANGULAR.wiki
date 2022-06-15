@@ -1,0 +1,190 @@
+#### [ Notes ](#Notes)
+#### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
+- [ LpPhBkWebApp ](#LpPhBkWebApp)
+  - [ Create Dockerfile for LpPhBkWebApp ](#Create-Dockerfile-for-LpPhBkWebApp)
+  - [ Create Docker Image for LpPhBkWebApp ](#Create-Docker-Image-for-LpPhBkWebApp)
+  - [ Run LpPhBkWebApp in docker ](#Run-LpPhBkWebApp-in-docker)
+- [ PhBkWebApp ](#PhBkWebApp)
+  - [ Create Dockerfile for PhBkWebApp ](#Create-Dockerfile-for-PhBkWebApp)
+  - [ Create Docker Image for PhBkWebApp ](#Create-Docker-Image-for-PhBkWebApp)
+  - [ Run PhBkWebApp in docker ](#Run-PhBkWebApp-in-docker)
+
+## Notes
+- We need to run two Webapi projects in Docker.
+  - `LpPhBkWebApp.csproj`
+  - `PhBkWebApp.csproj`
+
+
+## Steps required to accomplish the task
+### LpPhBkWebApp
+
+#### Create Dockerfile for LpPhBkWebApp
+- right click `LpPhBkWebApp.csproj` select 
+  - `Add/Docker Support` menu item
+- `Docker file options` dialog will be shown
+  - click `Linux` radio button
+  - click `Ok` button
+  - `Dockerfile` will be added to the folder of the project
+<details>
+  <summary>Click to show the file</summary>
+
+````yaml
+#See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
+WORKDIR /app
+EXPOSE 80
+EXPOSE 443
+
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+WORKDIR /src
+COPY ["LpPhBkWebApp/LpPhBkWebApp.csproj", "LpPhBkWebApp/"]
+COPY ["LpPhBkControllers/LpPhBkControllers.csproj", "LpPhBkControllers/"]
+COPY ["LpPhBkContext/LpPhBkContext.csproj", "LpPhBkContext/"]
+COPY ["LpPhBkEntity/LpPhBkEntity.csproj", "LpPhBkEntity/"]
+COPY ["LpPhBkViews/LpPhBkViews.csproj", "LpPhBkViews/"]
+COPY ["PhBkViews/PhBkViews.csproj", "PhBkViews/"]
+RUN dotnet restore "LpPhBkWebApp/LpPhBkWebApp.csproj"
+COPY . .
+WORKDIR "/src/LpPhBkWebApp"
+RUN dotnet build "LpPhBkWebApp.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "LpPhBkWebApp.csproj" -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "LpPhBkWebApp.dll"]
+````
+</details>
+
+#### Create Docker Image for LpPhBkWebApp
+- run the command
+````
+docker build . -f Dockerfile -t phone-book-lookup
+````
+
+#### Run LpPhBkWebApp in docker
+- run the command
+
+<details>
+  <summary>Click to show the command</summary>
+
+````
+docker run -d -p 91:80 ^
+ ^
+-e "ConnectionStrings:LpPhnPhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=LpPhnPhBkDbDef;Persist Security Info=True;User ID=sa;Password=Password_here" ^
+-e "ConnectionStrings:LpEmpPhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=LpEmpPhBkDbDef;Persist Security Info=True;User ID=sa;Password=Password_here" ^
+-e "ConnectionStrings:LpPhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=LpPhBkDbDef;Persist Security Info=True;User ID=sa;Password=Password_here" ^
+-e "JWT:ValidAudience": "PhBkAudience" ^
+-e "JWT:ValidIssuer": "PhBkIssuer" ^
+-e "JWT:Secret": "JWTAuthenticationHIGHsecuredPasswordVVVp1OH7Xzyr" ^
+ ^
+-e "PhbkDivisionViewExtForLkUpConf:HostName": "192.168.100.3" ^
+-e "PhbkDivisionViewExtForLkUpConf:Username": "admin" ^
+-e "PhbkDivisionViewExtForLkUpConf:Password": "admin" ^
+-e "PhbkDivisionViewExtForLkUpConf:VirtualHostName": "phbkhost" ^
+-e "PhbkDivisionViewExtForLkUpConf:ClusterIpAddresses": [] ^
+ ^
+-e "PhbkEmployeeViewExtForLkUpConf:HostName": "192.168.100.3" ^
+-e "PhbkEmployeeViewExtForLkUpConf:Username": "admin" ^
+-e "PhbkEmployeeViewExtForLkUpConf:Password": "admin" ^
+-e "PhbkEmployeeViewExtForLkUpConf:VirtualHostName": "phbkhost" ^
+-e "PhbkEmployeeViewExtForLkUpConf:ClusterIpAddresses": [] ^
+ ^
+-e "PhbkPhoneViewExtForLkUpConf:HostName": "192.168.100.3" ^
+-e "PhbkPhoneViewExtForLkUpConf:Username": "admin" ^
+-e "PhbkPhoneViewExtForLkUpConf:Password": "admin" ^
+-e "PhbkPhoneViewExtForLkUpConf:VirtualHostName": "phbkhost" ^
+-e "PhbkPhoneViewExtForLkUpConf:ClusterIpAddresses": [] ^
+ ^
+webapi-phone-dictionary 
+````
+</details>
+
+### PhBkWebApp
+
+#### Create Dockerfile for PhBkWebApp
+- right click `PhBkWebApp.csproj` select 
+  - `Add/Docker Support` menu item
+- `Docker file options` dialog will be shown
+  - click `Linux` radio button
+  - click `Ok` button
+  - `Dockerfile` will be added to the folder of the project
+<details>
+  <summary>Click to show the file</summary>
+
+````yaml
+#See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
+WORKDIR /app
+EXPOSE 80
+EXPOSE 443
+
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+WORKDIR /src
+COPY ["PhBkWebApp/PhBkWebApp.csproj", "PhBkWebApp/"]
+COPY ["PhBkViews/PhBkViews.csproj", "PhBkViews/"]
+COPY ["PhBkControllers/PhBkControllers.csproj", "PhBkControllers/"]
+COPY ["PhBkEntity/PhBkEntity.csproj", "PhBkEntity/"]
+COPY ["LpPhBkViews/LpPhBkViews.csproj", "LpPhBkViews/"]
+COPY ["PhBkContext/PhBkContext.csproj", "PhBkContext/"]
+RUN dotnet restore "PhBkWebApp/PhBkWebApp.csproj"
+COPY . .
+WORKDIR "/src/PhBkWebApp"
+RUN dotnet build "PhBkWebApp.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "PhBkWebApp.csproj" -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "PhBkWebApp.dll"]
+````
+</details>
+
+#### Create Docker Image for PhBkWebApp
+- run the command
+````
+docker build . -f Dockerfile -t phone-book
+````
+
+#### Run PhBkWebApp in docker
+- run the command
+<details>
+  <summary>Click to show the command</summary>
+
+````
+docker run -d -p 92:80 ^
+ ^
+-e "ConnectionStrings:PhBkConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbDef;Persist Security Info=True;User ID=sa;Password=Password_here" ^
+-e "ConnectionStrings:AuthConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkDbAuth;Persist Security Info=True;User ID=sa;Password=Password_here" ^
+-e "AspNetRegConnection": "Data Source=SVR2016SQL2017;Initial Catalog=PhBkAspNet;Persist Security Info=True;User ID=sa;Password=Password_here" ^
+-e "JWT:ValidAudience": "PhBkAudience" ^
+-e "JWT:ValidIssuer": "PhBkIssuer" ^
+-e "JWT:Secret": "JWTAuthenticationHIGHsecuredPasswordVVVp1OH7Xzyr" ^
+ ^
+-e "PhbkDivisionViewExtForLkUpConf:HostName": "192.168.100.3" ^
+-e "PhbkDivisionViewExtForLkUpConf:Username": "admin" ^
+-e "PhbkDivisionViewExtForLkUpConf:Password": "admin" ^
+-e "PhbkDivisionViewExtForLkUpConf:VirtualHostName": "phbkhost" ^
+-e "PhbkDivisionViewExtForLkUpConf:ClusterIpAddresses": [] ^
+ ^
+-e "PhbkEmployeeViewExtForLkUpConf:HostName": "192.168.100.3" ^
+-e "PhbkEmployeeViewExtForLkUpConf:Username": "admin" ^
+-e "PhbkEmployeeViewExtForLkUpConf:Password": "admin" ^
+-e "PhbkEmployeeViewExtForLkUpConf:VirtualHostName": "phbkhost" ^
+-e "PhbkEmployeeViewExtForLkUpConf:ClusterIpAddresses": [] ^
+ ^
+-e "PhbkPhoneViewExtForLkUpConf:HostName": "192.168.100.3" ^
+-e "PhbkPhoneViewExtForLkUpConf:Username": "admin" ^
+-e "PhbkPhoneViewExtForLkUpConf:Password": "admin" ^
+-e "PhbkPhoneViewExtForLkUpConf:VirtualHostName": "phbkhost" ^
+-e "PhbkPhoneViewExtForLkUpConf:ClusterIpAddresses": [] ^
+ ^
+phone-book
+````
+</details>
