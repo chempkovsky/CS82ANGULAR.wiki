@@ -9,7 +9,7 @@
 - [ Regenerate LprDivision02View and LprDivision02ViewPage ](#Regenerate-LprDivision02View-and-LprDivision02ViewPage)
 
 ## Notes
-- In the [article 035](https://github.com/chempkovsky/CS82ANGULAR/wiki/035-Modify-DBContext-for-the-Modeling-Lookup-Resource-of-PhbkDivision) we created tree Entities, but at the end we removed them from the project. Those Entities were used more the modeling only.
+- In the [article 035](https://github.com/chempkovsky/CS82ANGULAR/wiki/035-Modify-DBContext-for-the-Modeling-Lookup-Resource-of-PhbkDivision) we created three Entities, but at the end we removed them from the project. Those Entities were used more the modeling only.
 - Now it's time to create the entities and DbContext that will be used by the **lookup resource** to access the database.
   - `LpPhBkEntity`-project will be used for the entities
   - `LpPhBkContext`-project will be used for DbContext
