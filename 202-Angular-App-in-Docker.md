@@ -341,7 +341,7 @@ CMD ["/bin/sh",  "-c",  "envsubst < /usr/share/nginx/html/angular-phonebook/ru/a
 
 - The command to create the image
 ````
-docker build . -f Dockerfile -t angular-phone-book
+docker build -f Dockerfile -t angular-phone-book
 ````
 
 ### Run Docker Image
