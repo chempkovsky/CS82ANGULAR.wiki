@@ -35,7 +35,7 @@
 
 
 ## Separate lookup resource as a solution
-- To solve the problem mentioned above, we need a separate lookup resource for tables that have foreign keys or low selectivity columns, but these columns are required to be used for filtering or even for any table you like.
+- To solve the problem mentioned above, we need a separate lookup resource for tables that have foreign keys or low selectivity columns, but these columns are required to be used for filtering.  Separate lookup resource can be created for any table you like.
 - Let us formulate the requirements for such a lookup resource for the **given** table
   - It must be implemented as a set of separate tables (even on the separate SQL-server)
   - It accepts only queries by unique or primary key
