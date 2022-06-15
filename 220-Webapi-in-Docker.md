@@ -62,7 +62,7 @@ ENTRYPOINT ["dotnet", "LpPhBkWebApp.dll"]
 #### Create Docker Image for LpPhBkWebApp
 - run the command
 ````
-docker build . -f Dockerfile -t phone-book-lookup
+docker build . -f Dockerfile -t webapi-phone-book-lookup
 ````
 
 #### Run LpPhBkWebApp in docker
@@ -99,7 +99,7 @@ docker run -d -p 91:80 ^
 -e "PhbkPhoneViewExtForLkUpConf:VirtualHostName": "phbkhost" ^
 -e "PhbkPhoneViewExtForLkUpConf:ClusterIpAddresses": [] ^
  ^
-webapi-phone-dictionary 
+webapi-phone-book-lookup 
 ````
 </details>
 
@@ -149,7 +149,7 @@ ENTRYPOINT ["dotnet", "PhBkWebApp.dll"]
 #### Create Docker Image for PhBkWebApp
 - run the command
 ````
-docker build . -f Dockerfile -t phone-book
+docker build . -f Dockerfile -t webapi-phone-book
 ````
 
 #### Run PhBkWebApp in docker
@@ -185,6 +185,6 @@ docker run -d -p 92:80 ^
 -e "PhbkPhoneViewExtForLkUpConf:VirtualHostName": "phbkhost" ^
 -e "PhbkPhoneViewExtForLkUpConf:ClusterIpAddresses": [] ^
  ^
-phone-book
+webapi-phone-book
 ````
 </details>
