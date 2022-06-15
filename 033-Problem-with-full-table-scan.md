@@ -132,7 +132,7 @@ namespace PhBkViews.PhBk {
 
 - In addition to the **lookup dictionary**, lookup resource must include so called **lookup refs** table
   - **lookup refs** table must satisfy the following requirements
-    - primary key of the **lookup refs** table must include all the columns of the table
+    - primary key of the **lookup refs** table must include all the columns of the *given table* (the table for which we create lookup resource)
     - the order of the columns in the table's primary key is important for **lookup refs**
       - if **additional properties** are included into lookup resource they must follow first in the list of the primary key of **lookup refs**-table
       - if **foreign key properties** are included into lookup resource they must follow next in the list of the primary key of **lookup refs**-table
