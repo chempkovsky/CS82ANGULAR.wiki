@@ -10,6 +10,11 @@
 - create Docker images for `Angular App`. Read [Final Docker Images](https://github.com/chempkovsky/CS82ANGULAR/wiki/202-Angular-App-in-Docker#final-docker-image)
 - Create the file `docker-compose.yml` in any folder you like
   - the content of the file should be as follows
+
+<details>
+  <summary>Click to show the file</summary>
+
+
 ````yaml
 services:
   pbdb:
@@ -136,6 +141,7 @@ services:
       webapiphnbk:
         condition: service_started
 ````
+</details>
 
 - in the windows terminal run the command
 ````
