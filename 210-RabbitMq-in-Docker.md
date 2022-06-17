@@ -7,6 +7,7 @@
 - [ Create Docker Service ](#Create-Docker-Service)
 #### [ Issue ](#Issue)
 - [ Note ](#Note)
+#### [ Final Docker Image ](#Final-Docker-Image)
 
 ## Notes
 - Read the [article](https://hub.docker.com/_/rabbitmq)
@@ -426,3 +427,12 @@ services:
   - `docker-compose -f "docker-compose.yml" up -d --build` creates the volume
     - click `Volumes`
     - click `In use`
+
+## Final Docker Image
+- Create working folder
+- Copy [definitions.json](#definitions-json) file in the working folder
+- Copy [Dockerfile](#Dockerfile) file in the working folder
+- Run the command in the windows terminal
+````
+docker build . -f Dockerfile -t rabbitmq-phn-bk
+````
