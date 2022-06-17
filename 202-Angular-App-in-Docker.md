@@ -809,7 +809,7 @@ docker image rm angular-phone-book
 ## Final Docker Image
 - Use `\src`-folder as a working folder
 - [ Create startnginx sh ](#create-startnginx-sh)
-- [ Dockerfile with Bash Script ](#Dockerfile-with-Bash-Script)
+- [ Create Dockerfile with Bash Script ](#Dockerfile-with-Bash-Script)
 - run the command
 ````
 docker build . -f Dockerfile -t angular-phn-bk
