@@ -7,7 +7,7 @@
 - create Docker image for `MsSql`. Read [Final Docker Image](https://github.com/chempkovsky/CS82ANGULAR/wiki/230-MsSql-in-Docker#final-docker-image)
 - create Docker image for `RabbitMq`. Read [Final Docker Image](https://github.com/chempkovsky/CS82ANGULAR/wiki/210-RabbitMq-in-Docker#final-docker-image)
 - create Docker images for `Webapi`. Read [Final Docker Images](https://github.com/chempkovsky/CS82ANGULAR/wiki/220-Webapi-in-Docker#final-docker-images)
-- create Docker images for `Angular App`. Read [Final Docker Images](https://github.com/chempkovsky/CS82ANGULAR/wiki/202-Angular-App-in-Docker#final-docker-image)
+- create Docker images for `Angular App`. Read [Final Docker Image](https://github.com/chempkovsky/CS82ANGULAR/wiki/202-Angular-App-in-Docker#final-docker-image)
 - Create the file `docker-compose.yml` in any folder you like
   - the content of the file should be as follows
 
