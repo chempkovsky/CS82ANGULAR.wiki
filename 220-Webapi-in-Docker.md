@@ -8,6 +8,7 @@
   - [ Create Dockerfile for PhBkWebApp ](#Create-Dockerfile-for-PhBkWebApp)
   - [ Create Docker Image for PhBkWebApp ](#Create-Docker-Image-for-PhBkWebApp)
   - [ Run PhBkWebApp in docker ](#Run-PhBkWebApp-in-docker)
+#### [ Error CTC1003 Visual Studio container tools require Docker to be running ](#Error-CTC1003-Visual-Studio-container-tools-require-Docker-to-be-running)
 
 ## Notes
 - We need to run two Webapi projects in Docker.
@@ -188,3 +189,38 @@ docker run -d -p 92:80 ^
 webapi-phone-book
 ````
 </details>
+
+## Error CTC1003 Visual Studio container tools require Docker to be running
+- After adding Docker support
+  - Sometimes you need to debug your app without Docker
+  - Stopping Docker is not enough
+    - Visual Studio returns an error
+````
+Error CTC1003 Visual Studio container tools require Docker to be running
+````
+- Here is how to switch back and forth between a Docker and a Non-Docker debug configuration
+  - open `Your_Project_Name.csproj.user` file
+    - In our case we have two files
+      - `PhonebookSolution\PhBkWebApp\PhBkWebApp.csproj.user`
+      - `PhonebookSolution\LpPhBkWebApp\LpPhBkWebApp.csproj.user`
+
+- the content of the files will be as follows
+
+````xml
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ActiveDebugProfile>Docker</ActiveDebugProfile>
+  </PropertyGroup>
+</Project>
+````
+
+- we need to replace `Docker` with `Debug`
+````xml
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ActiveDebugProfile>Debug</ActiveDebugProfile>
+  </PropertyGroup>
+</Project>
+````
