@@ -10,6 +10,11 @@
   - [ Run PhBkWebApp in docker ](#Run-PhBkWebApp-in-docker)
 #### [ Error CTC1003 Visual Studio container tools require Docker to be running ](#Error-CTC1003-Visual-Studio-container-tools-require-Docker-to-be-running)
 
+#### [ Final Docker Image ](#Final-Docker-Image)
+
+
+
+
 ## Notes
 - We need to run two Webapi projects in Docker.
   - `LpPhBkWebApp.csproj`
@@ -224,3 +229,12 @@ Error CTC1003 Visual Studio container tools require Docker to be running
   </PropertyGroup>
 </Project>
 ````
+
+## Final Docker Image
+- Run windows terminal
+- in the windows terminal make the solution folder current
+  - **Note:** It must be the `solution folder` and not the `project folder`!!!
+    - Generated Docker files have the commands like `COPY ["LpPhBkControllers/LpPhBkControllers.csproj", "LpPhBkControllers/"]`
+    - [Directory.Build.props](https://github.com/chempkovsky/CS82ANGULAR/wiki/035-Modify-DBContext-for-the-Modeling-Lookup-Resource-of-PhbkDivision#reset-directory-build-props-file) must be available for the build process
+
+  
