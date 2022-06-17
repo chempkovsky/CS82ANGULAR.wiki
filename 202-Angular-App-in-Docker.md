@@ -19,6 +19,7 @@
 - [ Create startnginx sh ](#create-startnginx-sh)
 - [ Dockerfile with Bash Script ](#Dockerfile-with-Bash-Script)
 - [ Run Docker Image with Bash Script ](#Run-Docker-Image-with-Bash-Script)
+#### [ Final Docker Image ](#Final-Docker-Image)
 
 ## Notes
 - Read the [article](https://hub.docker.com/_/nginx)
@@ -803,4 +804,13 @@ docker ps
 docker container stop e1c6ce6470a4
 docker container rm e1c6ce6470a4
 docker image rm angular-phone-book
+````
+
+## Final Docker Image
+- Use `\src`-folder as a working folder
+- [ Create startnginx sh ](#create-startnginx-sh)
+- [ Dockerfile with Bash Script ](#Dockerfile-with-Bash-Script)
+- run the command
+````
+docker build . -f Dockerfile -t angular-phn-bk
 ````
