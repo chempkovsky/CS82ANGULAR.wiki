@@ -4,6 +4,7 @@
 - [ Create main WebApi project ](#Create-main-WebApi-project)
 - [ Modify appsettings json ](#Modify-appsettings-json)
 - [ Modify Program file ](#Modify-Program-file)
+- [ MySql Remote connect ](#MySql-Remote-connect)
 
 ## Notes
 - We moved all WebApi controllers to separate projects
@@ -542,3 +543,12 @@ app.MapControllers();
 app.Run();
 ````
 </details>
+
+## MySql Remote connect
+- By default, you can only connect to localhost
+- to connect to MySql remotely run the following Sql commands:
+
+````sql
+CREATE USER 'rt'@'%' IDENTIFIED BY '*********';
+GRANT ALL PRIVILEGES ON *.* TO 'rt'@'%' WITH GRANT OPTION;
+````
