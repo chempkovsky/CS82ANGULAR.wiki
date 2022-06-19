@@ -148,7 +148,8 @@ services:
 ````
 </details>
 
-- read [the notes](https://github.com/chempkovsky/AngularPhonebook#docker-compose-%D1%84%D0%B0%D0%B9%D0%BB-%D0%B4%D0%BB%D1%8F-mssql) about the very first run after logging in as administrator
+- read [the notes](https://github.com/chempkovsky/AngularPhonebook#docker-compose-%D1%84%D0%B0%D0%B9%D0%BB-%D0%B4%D0%BB%D1%8F-mssql) about the very first run after logging in as administrator.
+  - possible temporary errors are due to the fact that when the administrator requests data for the very first time, then the database creation and filling with data begins.
 
 ### Overview
 - CS82ANGULAR includes modeling tool and code generators based on [Microsoft Code Generation and T4 Text Templates](https://docs.microsoft.com/en-us/visualstudio/modeling/code-generation-and-t4-text-templates?view=vs-2022)
