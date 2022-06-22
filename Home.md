@@ -155,9 +155,9 @@ services:
   - possible temporary errors are due to the fact that when the administrator requests data for the very first time, then the database creation and filling with data begins.
     - `Access denied`-message will be shown.
   - Please click 
-    - `Phone Types` 
-    - then `Phone Types Dlg` (5-10 seconds later)
-    - then `Phone Types` again (5-10 seconds later)
+    - `Phones` 
+    - then `Phones Dlg` (5-10 seconds later)
+    - then `Phones` again (5-10 seconds later)
   - After that, the application starts to work stably.
 
 ### Overview
