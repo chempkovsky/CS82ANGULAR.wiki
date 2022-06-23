@@ -654,7 +654,6 @@ docker build . -f ./WebApplication3/Dockerfile -t webapplication3
 - start app with the command without `-d` flag
 
 ````
-docker-compose -f "docker-compose.yml" down
 docker-compose -f "docker-compose.yml" up
 ````
 - in the browser run goto url=`https://localhost:91/app3/WeatherForecast/Weather`
