@@ -15,6 +15,7 @@
 - [ Create Image for Nginx ](#Create-Image-for-Nginx)
 - [ Create Docker compose file ](#Create-Docker-compose-file)
 - [ Run Docker compose ](#Run-Docker-compose)
+- [ Call Webapi methods ](#Call-Webapi-methods)
 
 ## Notes
 - current Hand-on-lab will be base on the articles 
@@ -584,3 +585,9 @@ docker-compose -f "docker-compose.yml" up -d
 ````
 docker-compose -f "docker-compose.yml" down
 ````
+
+### Call Webapi methods
+- go to URL=`https://localhost:91/app1/token`
+  - the Browser show `Your connection is not private`-message
+    - click `Advances` button
+    - click `proceed`
