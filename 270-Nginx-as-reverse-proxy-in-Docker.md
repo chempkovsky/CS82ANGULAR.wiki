@@ -11,6 +11,6 @@
     - have Bearer token protection
   - configure Nginx
     - only with ssl enabled
-    - which redirects an **HTTPS** request to an **HTTP**-only WebApi applications
+    - which redirects an **HTTPS** requests to an **HTTP**-only WebApi applications
       - it means Nginx will work as a reverse proxy
     - which works as a load balancer for WebApi applications
