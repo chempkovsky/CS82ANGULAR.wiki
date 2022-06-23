@@ -11,6 +11,10 @@
 - [ Create Docker Images ](#Create-Docker-Images)
 - [ Create nginx config file ](#Create-nginx-config-file)
 - [ Create certificate ](#Create-certificate)
+- [ Create Docker file for Nginx ](#Create-Docker-file-for-Nginx)
+- [ Create Image for Nginx ](#Create-Image-for-Nginx)
+- [ Create Docker compose file ](#Create-Docker-compose-file)
+- [ Run Docker compose ](#Run-Docker-compose)
 
 ## Notes
 - current Hand-on-lab will be base on the articles 
@@ -360,7 +364,6 @@ docker build . -f ./WebApplication3/Dockerfile -t webapplication3
 <details>
   <summary>Click to show the file</summary>
 
-
 ````
 server {
 
@@ -433,3 +436,151 @@ server {
   - in our case it is `e:\NginxBalancer`
 - follow the steps described in the article
   - [Advanced example: Use configs with a Nginx service](https://docs.docker.com/engine/swarm/configs/#advanced-example-use-configs-with-a-nginx-service)
+
+- run two commands
+````
+openssl genrsa -out "root-ca.key" 4096
+
+openssl req -new -key "root-ca.key" -out "root-ca.csr" -sha256 -subj '/C=US/ST=CA/L=San Francisco/O=Docker/CN=Swarm Secret Example CA'
+
+````
+
+- create `root-ca.cnf` file with the content
+````
+[root_ca]
+basicConstraints = critical,CA:TRUE,pathlen:1
+keyUsage = critical, nonRepudiation, cRLSign, keyCertSign
+subjectKeyIdentifier=hash
+````
+
+- run three commands
+````
+openssl x509 -req -days 3650 -in "root-ca.csr" -signkey "root-ca.key" -sha256 -out "root-ca.crt" -extfile "root-ca.cnf" -extensions root_ca
+
+openssl genrsa -out "site.key" 4096
+
+openssl req -new -key "site.key" -out "site.csr" -sha256 -subj '/C=US/ST=CA/L=San Francisco/O=Docker/CN=localhost'
+````
+
+- create `site.cnf` file with the content
+````
+[server]
+authorityKeyIdentifier=keyid,issuer
+basicConstraints = critical,CA:FALSE
+extendedKeyUsage=serverAuth
+keyUsage = critical, digitalSignature, keyEncipherment
+subjectAltName = DNS:localhost, IP:127.0.0.1
+subjectKeyIdentifier=hash
+````
+
+- run the command
+````
+openssl x509 -req -days 750 -in "site.csr" -sha256 -CA "root-ca.crt" -CAkey "root-ca.key" -CAcreateserial -out "site.crt" -extfile "site.cnf" -extensions server
+````
+- here is a result
+````
+E:\NginxBalancer>dir
+ Volume in drive E is Local Drive
+ Volume Serial Number is 6041-FF43
+
+ Directory of E:\NginxBalancer
+
+06/23/2022  05:24 PM    <DIR>          .
+06/23/2022  05:24 PM    <DIR>          ..
+06/23/2022  04:34 PM               340 .dockerignore
+06/23/2022  05:19 PM               221 Dockerfile
+06/23/2022  03:45 PM             2,020 NginxBalancerSolution.sln
+06/23/2022  05:25 PM             1,822 nginxdefault.conf
+06/23/2022  05:08 PM               142 root-ca.cnf
+06/23/2022  05:11 PM             2,009 root-ca.crt
+06/23/2022  05:09 PM             1,695 root-ca.csr
+06/23/2022  05:05 PM             3,243 root-ca.key
+06/23/2022  05:14 PM                41 root-ca.srl
+06/23/2022  05:13 PM               241 site.cnf
+06/23/2022  05:14 PM             2,094 site.crt
+06/23/2022  05:12 PM             1,675 site.csr
+06/23/2022  05:11 PM             3,243 site.key
+06/23/2022  04:34 PM    <DIR>          WebApplication1
+06/23/2022  04:45 PM    <DIR>          WebApplication2
+06/23/2022  04:46 PM    <DIR>          WebApplication3
+              13 File(s)         18,786 bytes
+               5 Dir(s)  269,358,137,344 bytes free
+
+E:\NginxBalancer>
+````
+
+### Create Docker file for Nginx
+- make solution folder active
+  - in our case it is `e:\NginxBalancer`
+- create `Dockerfile`-file with the content
+
+<details>
+  <summary>Click to show the file</summary>
+
+````
+FROM nginx:latest as nginxrslt
+COPY nginxdefault.conf /etc/nginx/conf.d/default.conf
+COPY root-ca.crt /run/secrets/site.crt
+COPY root-ca.key /run/secrets/site.key
+CMD ["/bin/sh",  "-c",  "exec nginx -g 'daemon off;'"]
+````
+</details>
+
+### Create Image for Nginx
+- make solution folder active
+  - in our case it is `e:\NginxBalancer`
+- run the command
+````
+docker build . -f Dockerfile -t nginxlb
+````
+
+### Create Docker compose file
+- make solution folder active
+  - in our case it is `e:\NginxBalancer`
+- create `docker-compose.yml`-file with the content
+<details>
+  <summary>Click to show the file</summary>
+
+````
+services:
+  webapplication01:
+    image: "webapplication1:latest"
+    deploy:
+      replicas: 2    
+    expose:
+      - "80"
+  webapplication02:
+    image: "webapplication2:latest"
+    deploy:
+      replicas: 2    
+    expose:
+      - "80"
+  webapplication03:
+    image: "webapplication3:latest"
+    deploy:
+      replicas: 2    
+    expose:
+      - "80"
+  nginxlb:
+    image: "nginxlb:latest"
+    ports:
+      - 91:443
+    depends_on:
+      - webapplication01
+      - webapplication02
+      - webapplication03      
+````
+</details>
+
+### Run Docker compose
+- make solution folder active
+  - in our case it is `e:\NginxBalancer`
+- run the command
+````
+docker-compose -f "docker-compose.yml" up -d
+````
+- to stop app
+  - run the command
+````
+docker-compose -f "docker-compose.yml" down
+````
