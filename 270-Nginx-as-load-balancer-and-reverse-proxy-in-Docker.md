@@ -9,6 +9,8 @@
 - [ Protect WebApi method of the WebApplication2 project with AdminRole ](#Protect-WebApi-method-of-the-WebApplication2-project-with-AdminRole)
 - [ Docker file for each project ](#Docker-file-for-each-project)
 - [ Create Docker Images ](#Create-Docker-Images)
+- [ Create nginx config file ](#Create-nginx-config-file)
+- [ Create certificate ](#Create-certificate)
 
 ## Notes
 - current Hand-on-lab will be base on the articles 
@@ -351,3 +353,83 @@ docker build . -f ./WebApplication1/Dockerfile -t webapplication1
 docker build . -f ./WebApplication2/Dockerfile -t webapplication2
 docker build . -f ./WebApplication3/Dockerfile -t webapplication3
 ````
+
+### Create nginx config file
+- in the solution folder create `nginxdefault.conf` file with the content as follows
+
+<details>
+  <summary>Click to show the file</summary>
+
+
+````
+server {
+
+    listen                443 ssl;
+    server_name           localhost;
+    ssl_certificate       /run/secrets/site.crt;
+    ssl_certificate_key   /run/secrets/site.key;
+
+    resolver 127.0.0.11 valid=1s;
+    set $webapplication01  http://webapplication01:80;
+    set $webapplication02  http://webapplication02:80;
+    set $webapplication03  http://webapplication03:80;
+
+    location /app2/ {
+        proxy_pass         $webapplication02;
+        proxy_http_version 1.1;
+        proxy_set_header   Upgrade $http_upgrade;
+        proxy_set_header   Connection keep-alive;
+        proxy_set_header   Host $host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+    }
+    location /app3/ {
+        proxy_pass         $webapplication03;
+        proxy_http_version 1.1;
+        proxy_set_header   Upgrade $http_upgrade;
+        proxy_set_header   Connection keep-alive;
+        proxy_set_header   Host $host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+    }
+    location / {
+        proxy_pass         $webapplication01;
+        proxy_http_version 1.1;
+        proxy_set_header   Upgrade $http_upgrade;
+        proxy_set_header   Connection keep-alive;
+        proxy_set_header   Host $host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+    }
+
+    #error_page  404              /404.html;
+
+    # redirect server error pages to the static page /50x.html
+    #
+    error_page   500 502 503 504  /50x.html;
+}
+````
+</details>
+
+- `Nginx.conf` declares 
+  - listen on port 443 
+  - use ssl connection
+  - use `site.crt` and `site.key` files for ssl connection
+  - three entities which is defined with a resolver
+    - `$webapplication01`
+    - `$webapplication02`
+    - `$webapplication03`
+  -  three locations
+    - `/`
+    - `/app2/`
+    - `/app3/`
+- resolver is defined by IP=`127.0.0.11`, which is a Docker Dns-server
+
+### Create certificate
+- in the solution folder 
+  - in our case it is `e:\NginxBalancer`
+- follow the steps described in the article
+  - [Advanced example: Use configs with a Nginx service](https://docs.docker.com/engine/swarm/configs/#advanced-example-use-configs-with-a-nginx-service)
