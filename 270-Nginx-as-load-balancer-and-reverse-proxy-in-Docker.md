@@ -16,6 +16,8 @@
 - [ Create Docker compose file ](#Create-Docker-compose-file)
 - [ Run Docker compose ](#Run-Docker-compose)
 - [ Call Webapi methods ](#Call-Webapi-methods)
+  - [ Proxy ](#Proxy)
+  - [ Balancer ](#Balancer)
 
 ## Notes
 - current Hand-on-lab will be base on the articles 
@@ -587,6 +589,7 @@ docker-compose -f "docker-compose.yml" down
 ````
 
 ### Call Webapi methods
+#### Proxy
 - go to URL=`https://localhost:91/app1/WeatherForecast/token`
   - the Browser show `Your connection is not private`-message
     - click `Advances` button
@@ -595,5 +598,82 @@ docker-compose -f "docker-compose.yml" down
 ````
 {"token_type":"Bearer","user_name":"userUserName","access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoidXNlclVzZXJOYW1lIiwianRpIjoiMzliMzFmNzktNWQxNS00YTRkLWIyNmYtZjcyNWIzNzc4MDczIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIkFkbWluUm9sZSIsIkd1ZXN0Um9sZSJdLCJleHAiOjE2NTYwMjQxMDYsImlzcyI6Ik5naW54QmFsYW5jZXJJc3N1ZXIiLCJhdWQiOiJOZ2lueEJhbGFuY2VyQXVkaWVuY2UifQ.qA2k3BJYzk4qpAbP4rpIhYmkwpRQtLvIAEkRvK6mRMc","expiration":"2022-06-23T22:41:46Z"}
 ````
-- we installed `Yet Another REST Client` extensions. Using it we are going to call protected method
+- We need to test if the service of the WebApplication2 project has role-based protection
+  - the url for the method of the second project is as follows
+````
+https://localhost:91/app2/WeatherForecast/Weather
+````
+- We installed `Yet Another REST Client` extensions. Using it we are going to call protected method
+- The first call was without Authentication:
+  - we took `404`-status code
+<details>
+  <summary>Click to show the picture</summary>
 
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki270s01.png)
+</details>
+
+- The second call was with Authentication in the form:
+````
+Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoidXNlclVzZXJOYW1lIiwianRpIjoiMzliMzFmNzktNWQxNS00YTRkLWIyNmYtZjcyNWIzNzc4MDczIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS93cy8yMDA4LzA2L2lkZW50aXR5L2NsYWltcy9yb2xlIjpbIkFkbWluUm9sZSIsIkd1ZXN0Um9sZSJdLCJleHAiOjE2NTYwMjQxMDYsImlzcyI6Ik5naW54QmFsYW5jZXJJc3N1ZXIiLCJhdWQiOiJOZ2lueEJhbGFuY2VyQXVkaWVuY2UifQ.qA2k3BJYzk4qpAbP4rpIhYmkwpRQtLvIAEkRvK6mRMc
+````
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki270s02.png)
+</details>
+
+#### Balancer
+- stop app
+````
+docker-compose -f "docker-compose.yml" down
+````
+
+- In the WebApplication3 project
+  - we add `_logger.LogInformation` method call as follwos
+````csharp
+    [HttpGet]
+    [Route("Weather")]
+    public IEnumerable<WeatherForecast> Get()
+    {
+        _logger.LogInformation("Before App3 Get called at {DT}", DateTime.UtcNow.ToLongTimeString());
+        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        {
+            Date = DateTime.Now.AddDays(index),
+            TemperatureC = Random.Shared.Next(-20, 55),
+            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+        })
+        .ToArray();
+    }
+````
+rebuild the docker image
+````
+docker build . -f ./WebApplication3/Dockerfile -t webapplication3
+````
+
+- start app with the command without `-d` flag
+
+````
+docker-compose -f "docker-compose.yml" down
+docker-compose -f "docker-compose.yml" up
+````
+- in the browser run goto url=`https://localhost:91/app3/WeatherForecast/Weather`
+ - we refreshed several times with 2s interval
+ - here is a result
+````
+nginxbalancer-webapplication03-1  | info: WebApplication3.Controllers.WeatherForecastController[0]
+nginxbalancer-webapplication03-1  |       Before App3 Get called at 15:53:48
+nginxbalancer-nginxlb-1           | 192.168.48.1 - - [23/Jun/2022:15:53:48 +0000] "GET /app3/WeatherForecast/Weather HTTP/1.1" 200 508 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36" "-"
+nginxbalancer-webapplication03-2  | info: WebApplication3.Controllers.WeatherForecastController[0]
+nginxbalancer-webapplication03-2  |       Before App3 Get called at 15:53:51
+nginxbalancer-nginxlb-1           | 192.168.48.1 - - [23/Jun/2022:15:53:51 +0000] "GET /app3/WeatherForecast/Weather HTTP/1.1" 200 520 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36" "-"
+nginxbalancer-webapplication03-1  | info: WebApplication3.Controllers.WeatherForecastController[0]
+nginxbalancer-webapplication03-1  |       Before App3 Get called at 15:53:53
+nginxbalancer-nginxlb-1           | 192.168.48.1 - - [23/Jun/2022:15:53:53 +0000] "GET /app3/WeatherForecast/Weather HTTP/1.1" 200 522 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36" "-"
+nginxbalancer-webapplication03-1  | info: WebApplication3.Controllers.WeatherForecastController[0]
+nginxbalancer-webapplication03-1  |       Before App3 Get called at 15:53:59
+nginxbalancer-nginxlb-1           | 192.168.48.1 - - [23/Jun/2022:15:53:59 +0000] "GET /app3/WeatherForecast/Weather HTTP/1.1" 200 512 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36" "-"
+nginxbalancer-webapplication03-2  | info: WebApplication3.Controllers.WeatherForecastController[0]
+nginxbalancer-webapplication03-2  |       Before App3 Get called at 15:54:00
+nginxbalancer-nginxlb-1           | 192.168.48.1 - - [23/Jun/2022:15:54:00 +0000] "GET /app3/WeatherForecast/Weather HTTP/1.1" 200 511 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/102.0.0.0 Safari/537.36" "-"
+````
