@@ -3,7 +3,7 @@
 - [ Create Angular Mono Repository ](#Create-Angular-Mono-Repository)
 - [ Create subprojects ](#Create-subprojects)
 - [ Create Home component for shell subproject ](#Create-Home-component-for-shell-subproject)
-- [ Create two module for mfe1 subproject ](#Create-two-module-for-mfe1-subproject)
+- [ Create two modules for mfe1 subproject ](#Create-two-modules-for-mfe1-subproject)
 - [ Add two components to each module created in the mfe1 subproject ](#Add-two-components-to-each-module-created-in-the-mfe1-subproject)
 
 ## Notes
@@ -47,7 +47,7 @@ ng generate application shell
 ng generate component home --project shell
 ````
 
-### Create two module for mfe1 subproject
+### Create two modules for mfe1 subproject
 - we continue with the current folder
   - in our case it is `e:\ang-monorepo`
 - run the following commands
