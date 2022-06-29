@@ -2,12 +2,14 @@
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Create Angular Mono Repository ](#Create-Angular-Mono-Repository)
 - [ Create subprojects ](#Create-subprojects)
-- [ Create Home component for shell subproject ](#Create-Home-component-for-shell-subproject)
+- [ Create Home component for subprojects ](#Create-Home-component-for-subprojects)
 - [ Create two modules for mfe1 subproject ](#Create-two-modules-for-mfe1-subproject)
   - [ Add two components to each module created in the mfe1 subproject ](#Add-two-components-to-each-module-created-in-the-mfe1-subproject)
 - [ Create one module for mfe2 subproject ](#Create-one-module-for-mfe2-subproject)
   - [ Add two components to module created in the mfe2 subproject ](#Add-two-components-to-module-created-in-the-mfe2-subproject)
 - [ RouterModule forChild for mfe1 and mfe2 subprojects ](#RouterModule-forChild-for-mfe1-and-mfe2-subprojects)
+- [ RouterModule forRoot for mfe1 and mfe2 subprojects ](#RouterModule-forRoot-for-mfe1-and-mfe2-subprojects)
+- [ App Component Html for mfe1 and mfe2 subprojects ](#App-Component-Html-for-mfe1-and-mfe2-subprojects)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -42,12 +44,14 @@ ng generate application shell
   - Angular routing = Yes
   - stylesheet = css
 
-### Create Home component for shell subproject
+### Create Home component for subprojects
 - we continue with the current folder
   - in our case it is `e:\ang-monorepo`
 - run the following command
 ````
-ng generate component home --project shell
+ng generate component home0 --project shell
+ng generate component home1 --project mfe1
+ng generate component home2 --project mfe2
 ````
 
 ### Create two modules for mfe1 subproject
@@ -116,5 +120,170 @@ const routes: Routes = [
   exports: [RouterModule]
 })
 export class Md21RoutingModule { }
+````
+</details>
+
+- modify `\ang-monorepo\projects\mfe1\src\app\components\md12\md12-routing.module.ts` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { Detail12Component } from './detail12/detail12.component';
+import { Master12Component } from './master12/master12.component';
+
+const routes: Routes = [
+  {
+    path: 'detail12',
+    component: Detail12Component
+  },
+  {
+    path: '',
+    component: Master12Component,
+    pathMatch: 'full'
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class Md12RoutingModule { }
+````
+</details>
+
+
+- modify `\ang-monorepo\projects\mfe2\src\app\components\md21\md21-routing.module.ts` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { Detail21Component } from './detail21/detail21.component';
+import { Master21Component } from './master21/master21.component';
+
+const routes: Routes = [
+  {
+    path: 'detail21',
+    component: Detail21Component
+  },
+  {
+    path: '',
+    component: Master21Component,
+    pathMatch: 'full'
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class Md21RoutingModule { }
+````
+</details>
+
+### RouterModule forRoot for mfe1 and mfe2 subprojects
+- modify `\ang-monorepo\projects\mfe1\src\app\app-routing.module.ts` file as follows
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { Home1Component } from './home1/home1.component';
+
+const routes: Routes = [
+  { 
+    path: '', 
+    component: Home1Component, 
+    pathMatch: 'full'
+ },
+ { 
+    path: 'master011', 
+    loadChildren: () => import('./components/md11/md11.module')
+        .then(m => m.Md11Module)
+ },
+ { 
+   path: 'master012', 
+   loadChildren: () => import('./components/md12/md12.module')
+       .then(m => m.Md12Module)
+ }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+````
+</details>
+
+- modify `\ang-monorepo\projects\mfe2\src\app\app-routing.module.ts` file as follows
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { Home2Component } from './home2/home2.component';
+
+const routes: Routes = [
+  { 
+    path: '', 
+    component: Home2Component, 
+    pathMatch: 'full'
+ },
+ { 
+    path: 'master021', 
+    loadChildren: () => import('./components/md21/md21.module')
+        .then(m => m.Md21Module)
+ }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+````
+</details>
+
+###  App Component Html for mfe1 and mfe2 subprojects
+- modify `\ang-monorepo\projects\mfe1\src\app\app.component.html` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````html
+<style> a { margin: 5px;  } </style>
+
+<p>Mfe1 AppComponent works!</p>
+
+<a routerLink="/">Go to home 1 component</a>
+<a routerLink="/master011">Go to master 011</a>
+<a routerLink="/master012">Go to master 012</a>
+
+<router-outlet></router-outlet>
+````
+</details>
+
+- modify `\ang-monorepo\projects\mfe1\src\app\app.component.html` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````html
+<style> a { margin: 5px;  } </style>
+
+<p>Mfe2 AppComponent works!</p>
+
+<a routerLink="/">Go to home 2 component</a>
+<a routerLink="/master021">Go to master 021</a>
+
+<router-outlet></router-outlet>
 ````
 </details>
