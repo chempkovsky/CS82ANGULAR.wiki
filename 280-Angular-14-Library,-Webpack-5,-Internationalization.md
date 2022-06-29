@@ -723,7 +723,7 @@ Error: projects/mfe2/src/app/components/md21/master21/master21.component.ts:13:2
 ````
 
 ### Fixing a localization issue
-in the `polyfills.ts` file of each project  (shell, mfe1 and mfe2) add the line:
+- in the `polyfills.ts` file of each project  (shell, mfe1 and mfe2) add the line:
 ````
 import '@angular/localize/init';
 ````
