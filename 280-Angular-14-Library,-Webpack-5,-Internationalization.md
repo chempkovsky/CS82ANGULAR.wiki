@@ -19,6 +19,10 @@
 - [ RouterModule forRoot for shell subproject ](#RouterModule-forRoot-for-shell-subproject)
 - [ Master Html for shell subproject ](#Master-Html-for-shell-subproject)
 - [ Test soluton ](#Test-soluton)
+#### [ Internationalization ](#Internationalization)
+- [ angular localize ](#angular-localize)
+- [ modify master component ts ](#modify-master-component-ts)
+- [ Cannot find name localize ](#Cannot-find-name-localize)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -560,9 +564,130 @@ ng serve -o --project shell
 ````
 
 - make sure navigation to remote apps is working properly
-
+  - stop all apps
 <details>
   <summary>Click to show the picture</summary>
 
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s03.png)
 </details>
+
+
+## Internationalization
+### angular localize
+- we continue with the current folder
+  - in our case it is `e:\ang-monorepo`
+- run the following commands
+
+````
+ng add @angular/localize
+````
+
+- here is a response
+````
+E:\ang-monorepo>ng add @angular/localize
+i Using package manager: npm
+√ Found compatible package version: @angular/localize@14.0.3.
+√ Package information loaded.
+
+The package @angular/localize@14.0.3 will be installed and executed.
+Would you like to proceed? Yes
+√ Packages successfully installed.
+Option "name" is required.
+
+E:\ang-monorepo>
+````
+
+### modify master component ts
+- modify `\ang-monorepo\projects\mfe1\src\app\components\md11\master11\master11.component.ts` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { Component, OnInit } from '@angular/core';
+@Component({
+  selector: 'app-master11',
+  templateUrl: './master11.component.html',
+  styleUrls: ['./master11.component.css']
+})
+export class Master11Component implements OnInit {
+  additionaltitle: string = '';
+  frases: {[key:string]: string}  = {
+    'additionaltitle': $localize`:Here is a title to translate@@Master11Component.title-to-translate:Here is a title to translate`,
+  };
+  constructor() { 
+    this.additionaltitle = this.frases['additionaltitle'];
+  }
+  ngOnInit(): void {
+  }
+}
+````
+</details>
+
+- modify `\ang-monorepo\projects\mfe1\src\app\components\md12\master12\master12.component.ts` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { Component, OnInit } from '@angular/core';
+@Component({
+  selector: 'app-master12',
+  templateUrl: './master12.component.html',
+  styleUrls: ['./master12.component.css']
+})
+export class Master12Component implements OnInit {
+  additionaltitle: string = '';
+  frases: {[key:string]: string}  = {
+    'additionaltitle': $localize`:Here is a title to translate@@Master12Component.title-to-translate:Here is a title to translate`,
+  };
+  constructor() { 
+    this.additionaltitle = this.frases['additionaltitle'];
+  }
+  ngOnInit(): void {
+  }
+}
+````
+</details>
+
+
+- modify `\ang-monorepo\projects\mfe2\src\app\components\md21\master21\master21.component.ts` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { Component, OnInit } from '@angular/core';
+@Component({
+  selector: 'app-master21',
+  templateUrl: './master21.component.html',
+  styleUrls: ['./master21.component.css']
+})
+export class Master21Component implements OnInit {
+  additionaltitle: string = '';
+  frases: {[key:string]: string}  = {
+    'additionaltitle': $localize`:Here is a title to translate@@Master21Component.title-to-translate:Here is a title to translate`,
+  };
+  constructor() { 
+    this.additionaltitle = this.frases['additionaltitle'];
+  }
+  ngOnInit(): void {
+  }
+}
+````
+</details>
+
+### Cannot find name localize
+- try to start the app with the command
+````
+ng serve -o --project mfe2
+````
+
+- The error will be shown
+````
+Error: projects/mfe2/src/app/components/md21/master21/master21.component.ts:13:24 - error TS2304: Cannot find name '$localize'.
+13     'additionaltitle': $localize`:Here is a title to translate@@Master21Component.title-to-translate:Here is a title to translate`,
+                          ~~~~~~~~~
+** Angular Live Development Server is listening on localhost:4202, open your browser on http://localhost:4202/ **
+× Failed to compile.
+````
