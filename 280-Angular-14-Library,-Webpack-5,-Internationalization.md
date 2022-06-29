@@ -271,7 +271,7 @@ export class AppRoutingModule { }
 ````
 </details>
 
-- modify `\ang-monorepo\projects\mfe1\src\app\app.component.html` file as follows
+- modify `\ang-monorepo\projects\mfe2\src\app\app.component.html` file as follows
 
 <details>
   <summary>Click to show the code</summary>
