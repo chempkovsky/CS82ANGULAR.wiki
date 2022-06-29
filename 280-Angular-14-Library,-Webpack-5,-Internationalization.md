@@ -1,5 +1,5 @@
-#### [ Notes ](#Notes)
-#### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
+### [ Notes ](#Notes)
+### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Create Angular Mono Repository ](#Create-Angular-Mono-Repository)
 - [ Create subprojects ](#Create-subprojects)
 - [ Create Home component for subprojects ](#Create-Home-component-for-subprojects)
@@ -14,6 +14,11 @@
 - [ Detail Html for mfe1 and mfe2 subprojects ](#Detail-Html-for-mfe1-and-mfe2-subprojects)
 - [ Test mfe1 and mfe2 subprojects ](#Test-mfe1-and-mfe2-subprojects)
 #### [ Preliminary result ](#Preliminary-result)
+#### [ Add module federation support ](#Add-module-federation-support)
+- [ webpack config for mfe1 and mfe2 subprojects ](webpack-config-for-mfe1-and-mfe2-subprojects)
+- [ RouterModule forRoot for shell subproject ](#RouterModule-forRoot-for-shell-subproject)
+- [ Master Html for shell subproject ](#Master-Html-for-shell-subproject)
+- [ Test soluton ](#Test-soluton)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -398,3 +403,166 @@ ng serve -o --project mfe2
 - Both apps can be developed and tested independently 
   - mfe1 
   - mfe2
+
+## Add module federation support
+- we continue with the current folder
+  - in our case it is `e:\ang-monorepo`
+- run the following commands
+
+````
+ng add @angular-architects/module-federation --project mfe1 --port 4201 --type remote
+ng add @angular-architects/module-federation --project mfe2 --port 4202 --type remote
+ng add @angular-architects/module-federation --project shell --port 4200 --type dynamic-host
+````
+
+### webpack config for mfe1 and mfe2 subprojects
+- modify `\ang-monorepo\projects\mfe1\webpack.config.js` file as follows
+<details>
+  <summary>Click to show the code</summary>
+
+````javascript
+const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
+
+module.exports = withModuleFederationPlugin({
+
+  name: 'mfe1',
+
+  exposes: {
+    './Themodule11': './projects/mfe1/src/app/components/md11/md11.module',
+    './Themodule12': './projects/mfe1/src/app/components/md12/md12.module',
+  },
+
+  shared: {
+    ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+  },
+
+});
+````
+</details>
+
+- modify `\ang-monorepo\projects\mfe2\webpack.config.js` file as follows
+<details>
+  <summary>Click to show the code</summary>
+
+````javascript
+const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
+
+module.exports = withModuleFederationPlugin({
+
+  name: 'mfe1',
+
+  exposes: {
+    './Themodule21': './projects/mfe2/src/app/components/md21/md21.module',
+  },
+
+  shared: {
+    ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+  },
+
+});
+````
+</details>
+
+### RouterModule forRoot for shell subproject
+- modify `\ang-monorepo\projects\shell\src\app\app-routing.module.ts` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````javascript
+import { loadRemoteModule } from '@angular-architects/module-federation';
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { Home0Component } from './home0/home0.component';
+
+const routes: Routes = [
+  { 
+    path: '', 
+    component: Home0Component, 
+    pathMatch: 'full'
+ },
+ {
+  path: 'mfe011',
+  loadChildren: () => loadRemoteModule({
+      type: 'manifest',
+      remoteName: 'mfe1',
+      exposedModule: './Themodule11'
+    })
+    .then(m => m.Md11Module)
+ },
+ {
+  path: 'mfe012',
+  loadChildren: () => loadRemoteModule({
+      type: 'manifest',
+      remoteName: 'mfe1',
+      exposedModule: './Themodule12'
+    })
+    .then(m => m.Md12Module)
+ },
+ {
+  path: 'mfe021',
+  loadChildren: () => loadRemoteModule({
+      type: 'manifest',
+      remoteName: 'mfe2',
+      exposedModule: './Themodule21'
+    })
+    .then(m => m.Md21Module)
+ },
+
+  
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }
+````
+</details>
+
+### Master Html for shell subproject
+
+- modify `\ang-monorepo\projects\shell\src\app\app.component.html` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````html
+<style> a { margin: 5px;  } </style>
+
+<p>Shell AppComponent works!</p>
+
+<a routerLink="/">Go to home 0 component</a>
+<a routerLink="/mfe011">Go to master 011</a>
+<a routerLink="/mfe012">Go to master 012</a>
+<a routerLink="/mfe021">Go to master 021</a>
+
+<router-outlet></router-outlet>
+````
+</details>
+
+### Test soluton
+- we continue with the current folder
+  - in our case it is `e:\ang-monorepo`
+- run the following commands
+````
+ng serve -o --project mfe1
+````
+
+- in the second terminal
+````
+ng serve -o --project mfe2
+````
+
+- in the third terminal
+````
+ng serve -o --project shell
+````
+
+- make sure navigation to remote apps is working properly
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s03.png)
+</details>
