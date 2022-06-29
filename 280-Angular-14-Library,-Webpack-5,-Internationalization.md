@@ -12,6 +12,7 @@
 - [ App Component Html for mfe1 and mfe2 subprojects ](#App-Component-Html-for-mfe1-and-mfe2-subprojects)
 - [ Master Html for mfe1 and mfe2 subprojects ](#Master-Html-for-mfe1-and-mfe2-subprojects)
 - [ Detail Html for mfe1 and mfe2 subprojects ](#Detail-Html-for-mfe1-and-mfe2-subprojects)
+- [ Test mfe1 and mfe2 subprojects ](#Test-mfe1-and-mfe2-subprojects)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -361,3 +362,20 @@ export class AppRoutingModule { }
 <a routerLink="../" >Go to master 21</a>
 ````
 </details>
+
+###  Test mfe1 and mfe2 subprojects
+- we continue with the current folder
+  - in our case it is `e:\ang-monorepo`
+- run the following command
+
+````
+ng serve -o --project mfe1
+````
+- make sure the navigation works as expected
+
+- run the following command
+````
+ng serve -o --project mfe2
+````
+
+- make sure the navigation works as expected
