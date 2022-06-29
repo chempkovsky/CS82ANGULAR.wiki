@@ -373,9 +373,22 @@ ng serve -o --project mfe1
 ````
 - make sure the navigation works as expected
 
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s01.png)
+</details>
+
+
 - run the following command
 ````
 ng serve -o --project mfe2
 ````
 
 - make sure the navigation works as expected
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s02.png)
+</details>
