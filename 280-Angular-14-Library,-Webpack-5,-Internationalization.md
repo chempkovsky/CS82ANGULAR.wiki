@@ -4,7 +4,10 @@
 - [ Create subprojects ](#Create-subprojects)
 - [ Create Home component for shell subproject ](#Create-Home-component-for-shell-subproject)
 - [ Create two modules for mfe1 subproject ](#Create-two-modules-for-mfe1-subproject)
-- [ Add two components to each module created in the mfe1 subproject ](#Add-two-components-to-each-module-created-in-the-mfe1-subproject)
+  - [ Add two components to each module created in the mfe1 subproject ](#Add-two-components-to-each-module-created-in-the-mfe1-subproject)
+- [ Create one module for mfe2 subproject ](#Create-one-module-for-mfe2-subproject)
+  - [ Add two components to module created in the mfe2 subproject ](#Add-two-components-to-module-created-in-the-mfe2-subproject)
+- [ RouterModule forChild for mfe1 and mfe2 subprojects ](#RouterModule-forChild-for-mfe1-and-mfe2-subprojects)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -56,7 +59,7 @@ ng generate module components/md11 --routing --project mfe1
 ng generate module components/md12 --routing --project mfe1
 ````
 
-### Add two components to each module created in the mfe1 subproject
+#### Add two components to each module created in the mfe1 subproject
 - we continue with the current folder
   - in our case it is `e:\ang-monorepo`
 - run the following commands
@@ -66,3 +69,52 @@ ng generate component components/md11/detail11 --project mfe1
 ng generate component components/md12/master12 --project mfe1
 ng generate component components/md12/detail12 --project mfe1
 ````
+
+### Create one module for mfe2 subproject
+- we continue with the current folder
+  - in our case it is `e:\ang-monorepo`
+- run the following commands
+````
+ng generate module components/md21 --routing --project mfe2
+````
+
+#### Add two components to module created in the mfe2 subproject
+- we continue with the current folder
+  - in our case it is `e:\ang-monorepo`
+- run the following commands
+````
+ng generate component components/md21/master21 --project mfe2
+ng generate component components/md21/detail21 --project mfe2
+````
+
+### RouterModule forChild for mfe1 and mfe2 subprojects
+- modify `\ang-monorepo\projects\mfe1\src\app\components\md11\md11-routing.module.ts` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { Detail21Component } from './detail21/detail21.component';
+import { Master21Component } from './master21/master21.component';
+
+const routes: Routes = [
+  {
+    path: 'detail21',
+    component: Detail21Component
+  },
+  {
+    path: '',
+    component: Master21Component,
+    pathMatch: 'full'
+  },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule]
+})
+export class Md21RoutingModule { }
+````
+</details>
