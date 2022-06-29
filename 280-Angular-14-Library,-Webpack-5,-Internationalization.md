@@ -13,6 +13,7 @@
 - [ Master Html for mfe1 and mfe2 subprojects ](#Master-Html-for-mfe1-and-mfe2-subprojects)
 - [ Detail Html for mfe1 and mfe2 subprojects ](#Detail-Html-for-mfe1-and-mfe2-subprojects)
 - [ Test mfe1 and mfe2 subprojects ](#Test-mfe1-and-mfe2-subprojects)
+#### [ Preliminary result ](#Preliminary result)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -392,3 +393,8 @@ ng serve -o --project mfe2
 
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s02.png)
 </details>
+
+## Preliminary result
+- Both apps can be developed and tested independently 
+  - mfe1 
+  - mfe2
