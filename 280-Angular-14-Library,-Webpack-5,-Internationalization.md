@@ -13,7 +13,7 @@
 - [ Master Html for mfe1 and mfe2 subprojects ](#Master-Html-for-mfe1-and-mfe2-subprojects)
 - [ Detail Html for mfe1 and mfe2 subprojects ](#Detail-Html-for-mfe1-and-mfe2-subprojects)
 - [ Test mfe1 and mfe2 subprojects ](#Test-mfe1-and-mfe2-subprojects)
-#### [ Preliminary result ](#Preliminary result)
+#### [ Preliminary result ](#Preliminary-result)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
