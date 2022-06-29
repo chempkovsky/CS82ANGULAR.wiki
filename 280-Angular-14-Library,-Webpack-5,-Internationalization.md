@@ -23,6 +23,7 @@
 - [ angular localize ](#angular-localize)
 - [ modify master component ts ](#modify-master-component-ts)
 - [ Cannot find name localize ](#Cannot-find-name-localize)
+- [ Fixing a localization issue ](#Fixing-a-localization-issue)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -677,6 +678,35 @@ export class Master21Component implements OnInit {
 ````
 </details>
 
+- modify `\ang-monorepo\projects\shell\src\app\app.component.ts` file as follows
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'shell';
+
+  additionaltitle: string = '';
+
+  frases: {[key:string]: string}  = {
+    'additionaltitle': $localize`:Here is a title to translate@@AppComponent.title-to-translate:Here is a title to translate`,
+  };
+
+  constructor() { 
+    this.additionaltitle = this.frases['additionaltitle'];
+  }
+
+}
+````
+</details>
+
 ### Cannot find name localize
 - try to start the app with the command
 ````
@@ -690,4 +720,10 @@ Error: projects/mfe2/src/app/components/md21/master21/master21.component.ts:13:2
                           ~~~~~~~~~
 ** Angular Live Development Server is listening on localhost:4202, open your browser on http://localhost:4202/ **
 × Failed to compile.
+````
+
+### Fixing a localization issue
+in the `polyfills.ts` file of each project add the line (shell, mfe1 and mfe2)
+````
+import '@angular/localize/init';
 ````
