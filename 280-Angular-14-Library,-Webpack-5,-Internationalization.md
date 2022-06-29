@@ -10,6 +10,8 @@
 - [ RouterModule forChild for mfe1 and mfe2 subprojects ](#RouterModule-forChild-for-mfe1-and-mfe2-subprojects)
 - [ RouterModule forRoot for mfe1 and mfe2 subprojects ](#RouterModule-forRoot-for-mfe1-and-mfe2-subprojects)
 - [ App Component Html for mfe1 and mfe2 subprojects ](#App-Component-Html-for-mfe1-and-mfe2-subprojects)
+- [ Master Html for mfe1 and mfe2 subprojects ](#Master-Html-for-mfe1-and-mfe2-subprojects)
+- [ Detail Html for mfe1 and mfe2 subprojects ](#Detail-Html-for-mfe1-and-mfe2-subprojects)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -285,5 +287,77 @@ export class AppRoutingModule { }
 <a routerLink="/master021">Go to master 021</a>
 
 <router-outlet></router-outlet>
+````
+</details>
+
+###  Master Html for mfe1 and mfe2 subprojects
+
+- modify `\ang-monorepo\projects\mfe1\src\app\components\md11\master11\master11.component.html` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````html
+<p>master11 works!</p>
+<a routerLink="./detail11" >Go to detail 11</a>
+````
+</details>
+
+
+- modify `\ang-monorepo\projects\mfe1\src\app\components\md12\master12\master12.component.html` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````html
+<p>master12 works!</p>
+<a routerLink="./detail12" >Go to detail 12</a>
+````
+</details>
+
+- modify `\ang-monorepo\projects\mfe2\src\app\components\md21\master21\master21.component.html` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````html
+<p>master21 works!</p>
+<a routerLink="./detail21" >Go to detail 21</a>
+````
+</details>
+
+###  Detail Html for mfe1 and mfe2 subprojects
+
+- modify `\ang-monorepo\projects\mfe1\src\app\components\md11\detail11\detail11.component.html` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````html
+<p>detail11 works!</p>
+<a routerLink="../" >Go to master 11</a>
+````
+</details>
+
+
+- modify `\ang-monorepo\projects\mfe1\src\app\components\md12\detail12\detail12.component.html` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````html
+<p>detail12 works!</p>
+<a routerLink="../" >Go to master 12</a>
+````
+</details>
+
+- modify `\ang-monorepo\projects\mfe2\src\app\components\md21\detail21\detail21.component.html` file as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````html
+<p>detail21 works!</p>
+<a routerLink="../" >Go to master 21</a>
 ````
 </details>
