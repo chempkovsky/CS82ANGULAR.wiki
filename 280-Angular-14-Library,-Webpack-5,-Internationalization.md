@@ -1255,6 +1255,7 @@ PS E:\ang-monorepo>
 ````
 
 ### Fix build time error
+- read the article [High Level libraries](https://www.typescriptlang.org/tsconfig#high-level-libraries)
 - for each project (mfe1, mfe2, shell) we changed the `tsconfig.app.json` file
   - we replaced `"target": "es2020"` with `"target": "es2015"`
 - all final files are as follows:
