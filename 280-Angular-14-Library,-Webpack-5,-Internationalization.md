@@ -1257,7 +1257,7 @@ PS E:\ang-monorepo>
 ### Fix build time error
 - read the article [High Level libraries](https://www.typescriptlang.org/tsconfig#high-level-libraries)
 - for each project (mfe1, mfe2, shell) we changed the `tsconfig.app.json` file
-  - we replaced `"target": "es2020"` with `"target": "es2015"`
+  - we replaced `"target": "es2020"` with `"target": "ES2019"`
 - all final files are as follows:
 <details>
   <summary>Click to show the picture</summary>
@@ -1268,7 +1268,7 @@ PS E:\ang-monorepo>
   "compilerOptions": {
     "outDir": "../../out-tsc/app",
     "types": [],
-    "target": "es2015"
+    "target": "ES2019"
   },
   "files": [
     "src/main.ts",
@@ -1288,7 +1288,7 @@ ng build --project mfe2
 ng build --project shell
 ````
 
-- **Note:** after replacing `"target": "es2020"` with `"target": "es2015"` apps works in dev mode
+- **Note:** after replacing `"target": "es2020"` with `"target": "ES2019"` apps works in dev mode
   - we mean: apps started with a commands
 ````
 ng serve -o --project mfe1 --configuration=ru
@@ -1296,7 +1296,7 @@ ng serve -o --project mfe2 --configuration=ru
 ng serve -o --project shell --configuration=ru
 ````
 
-- **Note:** after replacing `"target": "es2020"` with `"target": "es2015"` 
+- **Note:** after replacing `"target": "es2020"` with `"target": "ES2019"` 
   - the error is present in the console: [ Module federation Issue ](#Module-federation-Issue)
 ````
 Uncaught SyntaxError: Cannot use 'import.meta' outside a module
