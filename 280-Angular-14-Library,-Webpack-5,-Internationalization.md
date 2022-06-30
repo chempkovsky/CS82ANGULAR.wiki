@@ -23,6 +23,7 @@
 #### [ Internationalization ](#Internationalization)
 - [ angular localize ](#angular-localize)
 - [ modify master component ts ](#modify-master-component-ts)
+- [ modify master component html ](#modify-master-component-html)
 - [ Cannot find name localize ](#Cannot-find-name-localize)
 - [ Fixing a localization issue ](#Fixing-a-localization-issue)
 
@@ -747,6 +748,18 @@ export class AppComponent {
 ````
 </details>
 
+### modify master component html
+
+- in the following files
+  - `\ang-monorepo\projects\shell\src\app\app.component.html`
+  - `\ang-monorepo\projects\mfe1\src\app\components\md11\master11\master11.component.html`
+  - `\ang-monorepo\projects\mfe1\src\app\components\md12\master12\master12.component.html`
+  - `\ang-monorepo\projects\mfe2\src\app\components\md21\master21\master21.component.html`
+- we add html as below
+````html
+<p>{{additionaltitle}}</p>
+````
+
 ### Cannot find name localize
 - try to start the app with the command
 ````
@@ -767,3 +780,55 @@ Error: projects/mfe2/src/app/components/md21/master21/master21.component.ts:13:2
 ````
 import '@angular/localize/init';
 ````
+
+- **Note:** We can start each app but we took lots of exceptions
+  - here are a couple of them
+<details>
+  <summary>Click to show the code</summary>
+  
+````
+Uncaught Error: Shared module is not available for eager consumption: 7017
+    at __webpack_require__.m.<computed> (consumes:148:1)
+    at __webpack_require__ (bootstrap:19:1)
+    at 9321 (init.mjs:18:1)
+    at __webpack_require__ (bootstrap:19:1)
+    at 6344 (zone.js:2778:1)
+    at __webpack_require__ (bootstrap:19:1)
+    at 425 (polyfills.js:12:80)
+    at __webpack_require__ (bootstrap:19:1)
+    at startup:5:1
+
+core.mjs:6406 
+        
+       ERROR Error: Uncaught (in promise): Error: It looks like your application or one of its dependencies is using i18n.
+Angular 9 introduced a global `$localize()` function that needs to be loaded.
+Please run `ng add @angular/localize` from the Angular CLI.
+(For non-CLI projects, add `import '@angular/localize/init';` to your `polyfills.ts` file.
+For server-side rendering applications add the import to your `main.server.ts` file.)
+Error: It looks like your application or one of its dependencies is using i18n.
+Angular 9 introduced a global `$localize()` function that needs to be loaded.
+Please run `ng add @angular/localize` from the Angular CLI.
+(For non-CLI projects, add `import '@angular/localize/init';` to your `polyfills.ts` file.
+For server-side rendering applications add the import to your `main.server.ts` file.)
+    at _global.$localize (core.mjs:29876:15)
+    at new Master11Component (master11.component.ts:12:33)
+    at NodeInjectorFactory.Master11Component_Factory [as factory] (master11.component.ts:18:4)
+    at getNodeInjectable (core.mjs:3618:44)
+    at instantiateRootComponent (core.mjs:12424:23)
+    at createRootComponent (core.mjs:13982:23)
+    at ComponentFactory.create (core.mjs:22303:25)
+    at ViewContainerRef.createComponent (core.mjs:23574:47)
+    at RouterOutlet.activateWith (router.mjs:2326:39)
+    at ActivateRoutes.activateRoutes (router.mjs:2752:40)
+    at resolvePromise (zone.js:1211:31)
+    at resolvePromise (zone.js:1165:17)
+    at zone.js:1278:17
+    at _ZoneDelegate.invokeTask (zone.js:406:31)
+    at Object.onInvokeTask (core.mjs:26510:33)
+    at _ZoneDelegate.invokeTask (zone.js:405:60)
+    at Zone.runTask (zone.js:178:47)
+    at drainMicroTaskQueue (zone.js:585:35)
+````
+</details>
+
+- our next step is to modify `\ang-monorepo\angular.json` file for localize
