@@ -39,6 +39,9 @@
 - [ Modify Master ts of the mfe1 project ](#Modify-Master-ts-of-the-mfe1-project)
 - [ extract i18n and translate ](#extract-i18n-and-translate)
 - [ Run the test for share lib ](#Run-the-test-for-share-lib)
+#### [ Build the projects ](#Build-the-projects)
+- [ Try to build  ](#Try-to-build)
+- [ Fix build time error ](#Fix-build-time-error)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -789,6 +792,7 @@ Error: projects/mfe2/src/app/components/md21/master21/master21.component.ts:13:2
 ````
 
 ### Fixing a localization issue
+- read the article first [$localize Global Import Migration](https://angular.io/guide/migration-localize)
 - in the `polyfills.ts` file of each project  (shell, mfe1 and mfe2) add the line:
 ````
 import '@angular/localize/init';
@@ -1231,6 +1235,68 @@ ng serve -o --project shell --configuration=ru
 </details>
 
 - the error is present in the console: [ Module federation Issue ](#Module-federation-Issue)
+````
+Uncaught SyntaxError: Cannot use 'import.meta' outside a module
+````
+
+## Build the projects
+### Try to build
+- run the command
+````
+ng build --project mfe1
+````
+- The following build error will be shown
+````
+PS E:\ang-monorepo> ng build --project mfe1   
+✔ Browser application bundle generation complete.
+✖ Localized bundle generation failed: Cannot assign to read only property 'message' of object 'SyntaxError: import.meta may appear only with 'sourceType: "module"' (1:3681)        
+An error occurred inlining file "main.af7a6c95807649d3.js"
+PS E:\ang-monorepo> 
+````
+
+### Fix build time error
+- for each project (mfe1, mfe2, shell) we changed the `tsconfig.app.json` file
+  - we replaced `"target": "es2020"` with `"target": "es2015"`
+- all final files are as follows:
+<details>
+  <summary>Click to show the picture</summary>
+
+````
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/app",
+    "types": [],
+    "target": "es2015"
+  },
+  "files": [
+    "src/main.ts",
+    "src/polyfills.ts"
+  ],
+  "include": [
+    "src/**/*.d.ts"
+  ]
+}
+````
+</details>
+
+- after that we have no error at build time with the commands
+````
+ng build --project mfe1   
+ng build --project mfe2
+ng build --project shell
+````
+
+- **Note:** after replacing `"target": "es2020"` with `"target": "es2015"` apps works in dev mode
+  - we mean: apps started with a commands
+````
+ng serve -o --project mfe1 --configuration=ru
+ng serve -o --project mfe2 --configuration=ru
+ng serve -o --project shell --configuration=ru
+````
+
+- **Note:** after replacing `"target": "es2020"` with `"target": "es2015"` 
+  - the error is present in the console: [ Module federation Issue ](#Module-federation-Issue)
 ````
 Uncaught SyntaxError: Cannot use 'import.meta' outside a module
 ````
