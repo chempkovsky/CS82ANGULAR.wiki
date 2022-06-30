@@ -1254,6 +1254,8 @@ PS E:\ang-monorepo> ng build --project mfe1
 An error occurred inlining file "main.af7a6c95807649d3.js"
 PS E:\ang-monorepo> 
 ````
+- we are not first
+  - read the last [message](https://bytemeta.vip/repo/angular-architects/module-federation-plugin/issues/96?page=5)
 
 ### Fix build time error
 - read the article [High Level libraries](https://www.typescriptlang.org/tsconfig#high-level-libraries)
