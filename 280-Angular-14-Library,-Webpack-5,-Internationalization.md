@@ -472,7 +472,7 @@ const { shareAll, withModuleFederationPlugin } = require('@angular-architects/mo
 
 module.exports = withModuleFederationPlugin({
 
-  name: 'mfe1',
+  name: 'mfe2',
 
   exposes: {
     './Themodule21': './projects/mfe2/src/app/components/md21/md21.module',
