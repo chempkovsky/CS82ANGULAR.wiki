@@ -19,6 +19,7 @@
 - [ RouterModule forRoot for shell subproject ](#RouterModule-forRoot-for-shell-subproject)
 - [ Master Html for shell subproject ](#Master-Html-for-shell-subproject)
 - [ Test soluton ](#Test-soluton)
+  - [ Module federation Issue ](#Module-federation-Issue)
 #### [ Internationalization ](#Internationalization)
 - [ angular localize ](#angular-localize)
 - [ modify master component ts ](#modify-master-component-ts)
@@ -572,6 +573,43 @@ ng serve -o --project shell
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s03.png)
 </details>
 
+#### Module federation Issue
+- Browser console shown the following error
+````
+Uncaught SyntaxError: Cannot use 'import.meta' outside a module (at styles.js:7831:29)  styles.js:7831
+````
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s04.png)
+</details>
+
+- here is some details
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s05.png)
+</details>
+
+- here is the function
+<details>
+  <summary>Click to show the code</summary>
+
+````javascript
+/******/ /* webpack/runtime/publicPath */
+/******/ (() => {
+/******/ 	var scriptUrl;
+/******/ 	if (typeof import.meta.url === "string") scriptUrl = import.meta.url
+/******/ 	// When supporting browsers where an automatic publicPath is not supported you must specify an output.publicPath manually via configuration
+/******/ 	// or pass an empty string ("") and set the __webpack_public_path__ variable from your code to use your own logic.
+/******/ 	if (!scriptUrl) throw new Error("Automatic publicPath is not supported in this browser");
+/******/ 	scriptUrl = scriptUrl.replace(/#.*$/, "").replace(/\?.*$/, "").replace(/\/[^\/]+$/, "/");
+/******/ 	__webpack_require__.p = scriptUrl;
+/******/ })();
+````
+</details>
 
 ## Internationalization
 ### angular localize
