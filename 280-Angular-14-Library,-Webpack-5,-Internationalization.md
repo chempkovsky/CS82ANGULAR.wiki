@@ -26,6 +26,7 @@
 - [ modify master component html ](#modify-master-component-html)
 - [ Cannot find name localize ](#Cannot-find-name-localize)
 - [ Fixing a localization issue ](#Fixing-a-localization-issue)
+- [ Prepare angular json ](#Prepare-angular-json)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -831,4 +832,7 @@ For server-side rendering applications add the import to your `main.server.ts` f
 ````
 </details>
 
-- our next step is to modify `\ang-monorepo\angular.json` file for localize
+- our next step is to modify `\ang-monorepo\angular.json` file for localize. 
+  - we need to repeat all the steps of the article [Modify angular json](https://github.com/chempkovsky/CS82ANGULAR/wiki/200-Internationalization#modify-angular-json) for our three subprojects.
+
+### Prepare angular json
