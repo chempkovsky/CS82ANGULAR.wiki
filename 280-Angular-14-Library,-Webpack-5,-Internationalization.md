@@ -628,7 +628,8 @@ Uncaught SyntaxError: Cannot use 'import.meta' outside a module (at styles.js:78
 ````
 </details>
 
-- *leave it alone for a while*
+- *leave it alone for a while* 
+  - they wrote [Please ignore this error in the styles.js for the time being.](https://bytemeta.vip/repo/angular-architects/module-federation-plugin/issues/96?page=4)
 
 ## Internationalization
 ### angular localize
