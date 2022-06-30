@@ -114,17 +114,17 @@ ng generate component components/md21/detail21 --project mfe2
 ````typescript
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { Detail21Component } from './detail21/detail21.component';
-import { Master21Component } from './master21/master21.component';
+import { Detail11Component } from './detail11/detail11.component';
+import { Master11Component } from './master11/master11.component';
 
 const routes: Routes = [
   {
-    path: 'detail21',
-    component: Detail21Component
+    path: 'detail11',
+    component: Detail11Component
   },
   {
     path: '',
-    component: Master21Component,
+    component: Master11Component,
     pathMatch: 'full'
   },
 ];
