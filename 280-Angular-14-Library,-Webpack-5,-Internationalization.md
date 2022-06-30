@@ -1229,3 +1229,8 @@ ng serve -o --project shell --configuration=ru
 
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s07.png)
 </details>
+
+- the error is present in the console: [ Module federation Issue ](#Module-federation-Issue)
+````
+Uncaught SyntaxError: Cannot use 'import.meta' outside a module
+````
