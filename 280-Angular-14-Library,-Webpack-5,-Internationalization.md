@@ -1304,4 +1304,4 @@ ng serve -o --project shell --configuration=ru
 ````
 Uncaught SyntaxError: Cannot use 'import.meta' outside a module
 ````
-- **Note:** read the article [ng build localize with module federation](https://github.com/angular/angular-cli/issues/23008)
+- **Note:** read the article [ng build localize with module federation](https://github.com/angular-architects/module-federation-plugin/issues/139)
