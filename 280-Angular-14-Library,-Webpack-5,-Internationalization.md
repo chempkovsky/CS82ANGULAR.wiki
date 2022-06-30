@@ -31,6 +31,14 @@
 - [ extract i18n ](#extract-i18n)
 - [ translate i18n ](#translate-i18n)
 - [ Run the test for i18n ](#Run-the-test-for-i18n)
+#### [ Shared lib ](#Shared-lib)
+- [ Modify Shared service ](#Modify-Shared-service)
+- [ Try to build share lib ](#Try-to-build-share-lib)
+- [ Fixing share lib build error ](#Fixing-share-lib-build-error)
+- [ Modify AppComponent ts of the shell project ](#Modify-AppComponent-ts-of-the-shell-project)
+- [ Modify Master ts of the mfe1 project ](#Modify-Master-ts-of-the-mfe1-project)
+- [ extract i18n and translate ](#extract-i18n-and-translate)
+- [ Run the test for share lib ](#Run-the-test-for-share-lib)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -1007,7 +1015,7 @@ index.js:551 [webpack-dev-server] Live Reloading enabled.
 </details>
 
 ### extract i18n
-- run the commnds
+- run the commands
 ````
 ng extract-i18n --project mfe1 --output-path projects/mfe1/src/locale
 ng extract-i18n --project mfe2 --output-path projects/mfe2/src/locale
@@ -1046,3 +1054,178 @@ ng serve -o --project shell --configuration=ru
 ````
 Uncaught SyntaxError: Cannot use 'import.meta' outside a module
 ````
+
+## Shared lib
+### Modify Shared service
+- modify the body of the `\ang-monorepo\projects\share-lib\src\lib\share-lib.service.ts` file as shown below
+
+<details>
+  <summary>Click to show the code</summary>
+
+````typescript
+import { Injectable } from '@angular/core';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ShareLibService {
+
+  frases: {[key:string]: string}  = {
+    'thisIsText': $localize`:This is the text from share servive@@ShareLibService.This-is-the-text:This is the text from share servive`,
+  };
+
+
+  constructor() { }
+  public getText(): string {
+    return this.frases['thisIsText'];
+  }
+
+  protected commonData: string = '';
+  public GetCommonData(): string {
+    return this.commonData;
+  }
+  public SetCommonData(s: string): void {
+    this.commonData = s;
+  }
+
+}
+````
+</details>
+
+### Try to build share lib
+- run the command
+````
+ng build --project share-lib
+````
+- we took an error
+
+<details>
+  <summary>Click to show the response</summary>
+
+````
+PS E:\ang-monorepo> ng build --project share-lib
+Building Angular Package
+------------------------------------------------------------------------------
+Building entry point 'share-lib'
+------------------------------------------------------------------------------
+✖ Compiling with Angular sources in Ivy partial compilation mode.
+projects/share-lib/src/lib/share-lib.service.ts:9:19 - error TS2304: Cannot find name '$localize'.
+
+9     'thisIsText': $localize`:This is the text from share servive@@ShareLibService.This-is-the-text:This is the text from share servive`,
+                    ~~~~~~~~~
+PS E:\ang-monorepo>
+- [ Modify Shared service
+````
+</details>
+
+### Fixing share lib build error
+- we have no `polyfills.ts` file in the `share-lib`
+  - instead we use `public-api.ts`. 
+- Open the `\ang-monorepo\projects\share-lib\src\public-api.ts` file and modify as follows
+````
+/*
+ * Public API Surface of share-lib
+ */
+
+import '@angular/localize/init';
+
+export * from './lib/share-lib.service';
+export * from './lib/share-lib.component';
+export * from './lib/share-lib.module';
+````
+
+- save and run the command
+````
+ng build --project share-lib
+````
+
+### Modify AppComponent ts of the shell project
+- modify `\ang-monorepo\projects\shell\src\app\app.component.ts` as follows
+
+<details>
+  <summary>Click to show the code</summary>
+
+````typescrript
+import { Component } from '@angular/core';
+import { ShareLibService } from 'share-lib';
+
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+export class AppComponent {
+  title = 'shell';
+
+  additionaltitle: string = '';
+
+  frases: {[key:string]: string}  = {
+    'additionaltitle': $localize`:Here is a title to translate@@AppComponent.title-to-translate:Here is a title to translate`,
+  };
+
+  constructor(protected srv: ShareLibService) { 
+    srv.SetCommonData('the string is added in the AppComponent');
+    this.additionaltitle = this.frases['additionaltitle'] + ' ::: ' + srv.getText();
+  }
+
+}
+````
+</details>
+
+### Modify Master ts of the mfe1 project
+modify the `\ang-monorepo\projects\mfe1\src\app\components\md11\master11\master11.component.ts` file
+
+<details>
+  <summary>Click to show the code</summary>
+
+````typescrript
+import { Component, OnInit } from '@angular/core';
+import { ShareLibService } from 'share-lib';
+
+@Component({
+  selector: 'app-master11',
+  templateUrl: './master11.component.html',
+  styleUrls: ['./master11.component.css']
+})
+export class Master11Component implements OnInit {
+
+  additionaltitle: string = '';
+  frases: {[key:string]: string}  = {
+    'additionaltitle': $localize`:Here is a title to translate@@Master11Component.title-to-translate:Here is a title to translate`,
+  };
+  constructor(protected srv: ShareLibService) { 
+    this.additionaltitle = this.frases['additionaltitle'] + ' ::: ' + srv.getText() + ' ::: ' + srv.GetCommonData();
+  }
+  ngOnInit(): void {
+  }
+}
+````
+</details>
+
+### extract i18n and translate
+- run the commands
+````
+ng extract-i18n --project mfe1 --output-path projects/mfe1/src/locale
+ng extract-i18n --project mfe2 --output-path projects/mfe2/src/locale
+ng extract-i18n --project shell --output-path projects/shell/src/locale
+
+xlf-auto-translate -i projects/mfe1/src/locale/messages.xlf -o projects/mfe1/src/locale/messages.ru.xlf -f en -t ru
+xlf-auto-translate -i projects/mfe2/src/locale/messages.xlf -o projects/mfe2/src/locale/messages.ru.xlf -f en -t ru
+xlf-auto-translate -i projects/shell/src/locale/messages.xlf -o projects/shell/src/locale/messages.ru.xlf -f en -t ru
+````
+
+### Run the test for share lib
+- run the commands
+````
+ng serve -o --project mfe1 --configuration=ru
+ng serve -o --project mfe2 --configuration=ru
+ng serve -o --project shell --configuration=ru
+````
+- navigate to `master01`
+- it works
+  - here is a result
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s07.png)
+</details>
