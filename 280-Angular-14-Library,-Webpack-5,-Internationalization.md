@@ -611,6 +611,8 @@ Uncaught SyntaxError: Cannot use 'import.meta' outside a module (at styles.js:78
 ````
 </details>
 
+- *leave it alone for a while*
+
 ## Internationalization
 ### angular localize
 - we continue with the current folder
