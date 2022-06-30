@@ -27,6 +27,10 @@
 - [ Cannot find name localize ](#Cannot-find-name-localize)
 - [ Fixing a localization issue ](#Fixing-a-localization-issue)
 - [ Prepare angular json ](#Prepare-angular-json)
+- [ Run the test ](#Run-the-test)
+- [ extract i18n ](#extract-i18n)
+- [ translate i18n ](#translate-i18n)
+- [ Run the test for i18n ](#Run-the-test-for-i18n)
 
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
@@ -836,3 +840,209 @@ For server-side rendering applications add the import to your `main.server.ts` f
   - we need to repeat all the steps of the article [Modify angular json](https://github.com/chempkovsky/CS82ANGULAR/wiki/200-Internationalization#modify-angular-json) for our three subprojects.
 
 ### Prepare angular json
+- open `\ang-monorepo\angular.json` file and make the following changes
+#### 1. In the sections
+  - `projects:mfe1`
+  - `projects:mfe2`
+  - `projects:shell`
+- and json fragment
+<details>
+  <summary>Click to show the code for projects:mfe1</summary>
+
+````json
+			"i18n": {
+				"sourceLocale": {
+					"code": "en",
+					"baseHref": ""
+				},				
+				"locales": {
+				  "ru": {
+					"translation": "projects/mfe1/src/locale/messages.ru.xlf",
+					"baseHref": ""
+				  }
+				}
+			}
+````
+</details>
+
+<details>
+  <summary>Click to show the code for projects:mfe2</summary>
+
+````json
+			"i18n": {
+				"sourceLocale": {
+					"code": "en",
+					"baseHref": ""
+				},				
+				"locales": {
+				  "ru": {
+					"translation": "projects/mfe2/src/locale/messages.ru.xlf",
+					"baseHref": ""
+				  }
+				}
+			}
+````
+</details>
+
+<details>
+  <summary>Click to show the code for projects:shell</summary>
+
+````json
+			"i18n": {
+				"sourceLocale": {
+					"code": "en",
+					"baseHref": ""
+				},				
+				"locales": {
+				  "ru": {
+					"translation": "projects/shell/src/locale/messages.ru.xlf",
+					"baseHref": ""
+				  }
+				}
+			}
+````
+</details>
+
+- **Note:** `messages.ru.xlf` file we will create later
+
+#### 2. In the sections
+  - `projects:mfe1:architect:build:options`
+  - `projects:mfe2:architect:build:options`
+  - `projects:shell:architect:build:options`
+- and json fragment
+````
+"localize": true,
+"aot": true,
+````
+
+#### 3. In the sections
+  - `projects:mfe1:architect:build:configurations:development`
+  - `projects:mfe2:architect:build:configurations:development`
+  - `projects:shell:architect:build:configurations:development`
+- and json fragment
+````
+"localize": false,
+````
+
+#### 4. In the sections
+  - `projects:mfe1:architect:build:configurations`
+  - `projects:mfe2:architect:build:configurations`
+  - `projects:shell:architect:build:configurations`
+- and json fragment
+````
+            "ru": {
+              "localize": ["ru"]
+            },
+            "en": {
+              "localize": ["en"]
+            }            
+````
+
+#### 5. In the sections
+- `projects:mfe1:architect:serve:configurations`
+  - and json fragment
+<details>
+  <summary>Click to show the code </summary>
+
+````
+            "ru": {
+              "browserTarget": "mfe1:build:development,ru"
+            },
+            "en": {
+              "browserTarget": "mfe1:build:development,en"
+            }
+````
+</details>
+
+- `projects:mfe2:architect:serve:configurations`
+  - and json fragment
+<details>
+  <summary>Click to show the code </summary>
+
+````
+            "ru": {
+              "browserTarget": "mfe2:build:development,ru"
+            },
+            "en": {
+              "browserTarget": "mfe2:build:development,en"
+            }
+````
+</details>
+
+- `projects:shell:architect:serve:configurations`
+  - and json fragment
+<details>
+  <summary>Click to show the code </summary>
+
+````
+            "ru": {
+              "browserTarget": "shell:build:development,ru"
+            },
+            "en": {
+              "browserTarget": "shell:build:development,en"
+            }
+````
+</details>
+
+### Run the test
+- run the commands (You need to use three terminals for this)
+````
+ng serve -o --project mfe1 --configuration=en
+ng serve -o --project mfe2 --configuration=en
+ng serve -o --project shell --configuration=en
+````
+- the only one error is shown in the terminal. 
+  - read the paragraph [ Module federation Issue ](#Module-federation-Issue)
+<details>
+  <summary>Click to show the responce </summary>
+
+````
+Uncaught SyntaxError: Cannot use 'import.meta' outside a module  styles.js:7831
+index.js:551 [webpack-dev-server] Live Reloading enabled.
+index.js:551 [webpack-dev-server] Live Reloading enabled.
+core.mjs:25867 Angular is running in development mode. Call enableProdMode() to enable production mode.
+index.js:551 [webpack-dev-server] Live Reloading enabled.
+index.js:551 [webpack-dev-server] Live Reloading enabled.
+````
+</details>
+
+### extract i18n
+- run the commnds
+````
+ng extract-i18n --project mfe1 --output-path projects/mfe1/src/locale
+ng extract-i18n --project mfe2 --output-path projects/mfe2/src/locale
+ng extract-i18n --project shell --output-path projects/shell/src/locale
+````
+
+### translate i18n
+- install the tool
+````
+npm install -g xlf-auto-translate
+````
+
+- run the commands
+````
+xlf-auto-translate -i projects/mfe1/src/locale/messages.xlf -o projects/mfe1/src/locale/messages.ru.xlf -f en -t ru
+xlf-auto-translate -i projects/mfe2/src/locale/messages.xlf -o projects/mfe2/src/locale/messages.ru.xlf -f en -t ru
+xlf-auto-translate -i projects/shell/src/locale/messages.xlf -o projects/shell/src/locale/messages.ru.xlf -f en -t ru
+````
+
+### Run the test for i18n
+- run the commands (You need to use three terminals for this)
+````
+ng serve -o --project mfe1 --configuration=ru
+ng serve -o --project mfe2 --configuration=ru
+ng serve -o --project shell --configuration=ru
+````
+- It works
+  - here is a result:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki280s06.png)
+</details>
+
+- the error is present in the console: [ Module federation Issue ](#Module-federation-Issue)
+````
+Uncaught SyntaxError: Cannot use 'import.meta' outside a module
+````
