@@ -46,11 +46,16 @@
 ## Notes
 - start with a review article on [@angular-architects/module-federation](https://npmmirror.com/package/@angular-architects/module-federation/v/14.0.3)
   - continue with [article series about Module Federation](https://www.angulararchitects.io/aktuelles/dynamic-module-federation-with-angular/).
+- Creating a new Dynamic Host application
 - our goal is to make sure that **Internationalization** will work correctly with the **Angular 14 library**, **federation module** on the dev bench.
   - we will create a couple of subprojects with type = **remote** 
   - one subproject with type = **shell**
   - one **library** subproject
   - using generated service in the library we will send data from **shell** app to **remote** app
+- take a look at "nx"-tool
+  - [generate static host](https://nx.dev/recipe/dynamic-module-federation-with-angular#creating-our-applications)
+  - [converting to dynamic host manually](https://nx.dev/recipe/dynamic-module-federation-with-angular#converting-the-dashboard-application)
+  - [generate dynamic host](https://nx.dev/recipe/dynamic-module-federation-with-angular#creating-a-new-dynamic-host-application)
 
 ## Steps required to accomplish the task
 ### Create Angular Mono Repository
