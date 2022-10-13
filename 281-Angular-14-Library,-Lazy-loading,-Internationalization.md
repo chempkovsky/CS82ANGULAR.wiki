@@ -22,6 +22,7 @@
 - [ extract i18n ](#extract-i18n)
 - [ translate i18n ](#translate-i18n)
 - [ Test app with i18n ](#Test-app-with-i18n)
+### [ Conclusion ](#Conclusion)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
@@ -433,3 +434,14 @@ xlf-auto-translate -i projects/lazy-shell/src/locale/messages.xlf -o projects/la
 ng serve -o --project lazy-shell --configuration=ru
 ````
 - Everything is fine
+
+## Conclusion
+- we do not need to make separate i18n-translation of the library
+- The notation of *Lazy Loading* is as follows:
+````
+ {
+  path: 'lazycomponent',
+  loadChildren: () => import('lazy-lib').then(m=>m.LazymoduleModule)
+ }
+````
+- this requires a proper definition of `public-api.ts` for each custom library of the app.
