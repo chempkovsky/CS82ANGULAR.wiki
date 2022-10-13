@@ -19,6 +19,9 @@
 - [ Try to serve app ](#Try-to-serve-app)
 - [ Modify polyfills file and serve app ](#Modify-polyfills-file-and-build)
 - [ Modify Angular json ](#Modify-Angular-json)
+- [ extract i18n ](#extract-i18n)
+- [ translate i18n ](#translate-i18n)
+- [ Test app with i18n ](#Test-app-with-i18n)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
@@ -366,9 +369,67 @@ Modify `angular.json` file as follows
 - under **projects:lazy-shell:architect:serve:configurations** add
 ````
             "ru": {
-              "browserTarget": "shell:build:development,ru"
+              "browserTarget": "lazy-shell:build:development,ru"
             },
             "en": {
-              "browserTarget": "shell:build:development,en"
+              "browserTarget": "lazy-shell:build:development,en"
             }            
 ````
+
+### extract i18n
+- we continue with the current folder
+  - in our case it is `e:\test-lib`
+- run the following command
+````
+ng extract-i18n --project lazy-shell --output-path projects/lazy-shell/src/locale
+````
+- Here is `projects\lazy-shell\src\locale\messages.xlf` file
+````
+<?xml version="1.0" encoding="UTF-8" ?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="ng2.template">
+    <body>
+      <trans-unit id="LazycompComponent.title-to-translate-for-LazycompComponent" datatype="html">
+        <source>Here is a title to translate for LazycompComponent</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/lazy-lib/src/lib/lazymodule/lazycomp/lazycomp.component.ts</context>
+          <context context-type="linenumber">10,17</context>
+        </context-group>
+        <note priority="1" from="description">Here is a title to translate for LazycompComponent</note>
+      </trans-unit>
+      <trans-unit id="ShellcompComponent.title-to-translate-for-ShellcompComponent" datatype="html">
+        <source>Here is a title to translate for ShellcompComponent</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">projects/lazy-shell/src/app/shellcomp/shellcomp.component.ts</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+        <note priority="1" from="description">Here is a title to translate for ShellcompComponent</note>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
+````
+- **For understanding: the following fragment is from the library !!!!**
+````
+<trans-unit id="LazycompComponent.title-to-translate-for-LazycompComponent" datatype="html">
+...
+</trans-unit>
+````
+
+### translate i18n
+- we continue with the current folder
+  - in our case it is `e:\test-lib`
+- run the following commands
+````
+npm install -g xlf-auto-translate
+xlf-auto-translate -i projects/lazy-shell/src/locale/messages.xlf -o projects/lazy-shell/src/locale/messages.ru.xlf -f en -t ru
+````
+
+### Test app with i18n
+- we continue with the current folder
+  - in our case it is `e:\test-lib`
+- run the following commands
+````
+ng serve -o --project lazy-shell --configuration=ru
+````
+- Everything is fine
