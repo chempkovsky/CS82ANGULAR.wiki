@@ -444,4 +444,5 @@ ng serve -o --project lazy-shell --configuration=ru
   loadChildren: () => import('lazy-lib').then(m=>m.LazymoduleModule)
  }
 ````
-- this requires a proper definition of `public-api.ts` for each custom library of the app.
+- The last requires a proper definition of `public-api.ts` for each library of the app. 
+  - In case of the custom code generators it requires the parsing of `public-api.ts`-file. :(
