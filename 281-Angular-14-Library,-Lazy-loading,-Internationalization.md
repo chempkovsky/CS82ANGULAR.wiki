@@ -8,6 +8,7 @@
 - [ Modify public api file ](#Modify-public-api-file)
 - [ Build the Lib ](#Build-the-Lib)
 - [ Modify routing module of the app ](#Modify-routing-module-of-the-app)
+- [ Test app ](#Test-app)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
@@ -126,3 +127,12 @@ const routes: Routes = [
 })
 export class AppRoutingModule { }
 ````
+
+### Test app
+- we continue with the current folder
+  - in our case it is `e:\test-lib`
+- run the following command
+````
+ng serve -o --project lazy-shell
+````
+- **make sure the navigation is working properly !!!**
