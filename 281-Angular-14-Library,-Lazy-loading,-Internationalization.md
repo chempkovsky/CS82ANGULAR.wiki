@@ -9,6 +9,16 @@
 - [ Build the Lib ](#Build-the-Lib)
 - [ Modify routing module of the app ](#Modify-routing-module-of-the-app)
 - [ Test app ](#Test-app)
+- [ Add Internationalization ](#Add-Internationalization)
+- [ Modify LazycompComponent ts ](#Modify-LazycompComponent-ts)
+- [ Modify ShellcompComponent ts ](#Modify-ShellcompComponent-ts)
+- [ Modify LazycompComponent html ](#Modify-LazycompComponent-html)
+- [ Modify ShellcompComponent html ](#Modify-ShellcompComponent-html)
+- [ Try to build lib ](#Try-to-build-lib)
+- [ Modify public api file and build ](#Modify-public-api-file-and-build)
+- [ Try to serve app ](#Try-to-serve-app)
+- [ Modify polyfills file and serve app ](#Modify-polyfills-file-and-build)
+- [ Modify Angular json ](#Modify-Angular-json)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
@@ -136,3 +146,229 @@ export class AppRoutingModule { }
 ng serve -o --project lazy-shell
 ````
 - **make sure the navigation is working properly !!!**
+
+### Add Internationalization
+- we continue with the current folder
+  - in our case it is `e:\test-lib`
+- run the following command
+````
+ng add @angular/localize
+````
+- Here is a responce
+````
+E:\test-lib>ng add @angular/localize
+i Using package manager: npm
+√ Found compatible package version: @angular/localize@14.2.6.
+√ Package information loaded.
+
+The package @angular/localize@14.2.6 will be installed and executed.
+Would you like to proceed? Yes
+√ Packages successfully installed.
+Option "project" is required.
+````
+
+### Modify LazycompComponent ts
+Modify `projects\lazy-lib\src\lib\lazymodule\lazycomp\lazycomp.component.ts` file as follows
+````
+import { Component, OnInit } from '@angular/core';
+@Component({
+  selector: 'lib-lazycomp',
+  templateUrl: './lazycomp.component.html',
+  styleUrls: ['./lazycomp.component.css']
+})
+export class LazycompComponent implements OnInit {
+  additionaltitle: string='';
+  frases: {[key:string]: string}  = {
+    'additionaltitle': $localize`:Here is a title to translate for LazycompComponent@@LazycompComponent.title-to-translate-for-LazycompComponent:Here is a title to translate for LazycompComponent`,
+  };
+  constructor() { }
+  ngOnInit(): void {
+    this.additionaltitle = this.frases['additionaltitle'];
+  }
+}
+````
+
+### Modify ShellcompComponent ts
+Modify `projects\lazy-shell\src\app\shellcomp\shellcomp.component.ts` file as follows
+````
+import { Component, OnInit } from '@angular/core';
+@Component({
+  selector: 'app-shellcomp',
+  templateUrl: './shellcomp.component.html',
+  styleUrls: ['./shellcomp.component.css']
+})
+export class ShellcompComponent implements OnInit {
+  additionaltitle: string='';
+  frases: {[key:string]: string}  = {
+    'additionaltitle': $localize`:Here is a title to translate for ShellcompComponent@@ShellcompComponent.title-to-translate-for-ShellcompComponent:Here is a title to translate for ShellcompComponent`,
+  };
+  constructor() { }
+  ngOnInit(): void {
+    this.additionaltitle = this.frases['additionaltitle'];
+  }
+}
+````
+
+### Modify LazycompComponent html
+Modify `projects\lazy-lib\src\lib\lazymodule\lazycomp\lazycomp.component.html` file as follows
+````
+<p>lazycomp works!</p>
+<p>{{ additionaltitle }}</p>
+````
+
+### Modify ShellcompComponent html
+Modify `projects\lazy-shell\src\app\shellcomp\shellcomp.component.html` file as follows
+````
+<p>shellcomp works!</p>
+<p>{{ additionaltitle }}</p>
+````
+
+### Try to build lib
+- we continue with the current folder
+  - in our case it is `e:\test-lib`
+- run the following command
+````
+ng build --project lazy-lib
+````
+- Here is a response
+````
+PS E:\test-lib> ng build --project lazy-lib
+Building Angular Package
+
+------------------------------------------------------------------------------
+Building entry point 'lazy-lib'
+------------------------------------------------------------------------------
+✖ Compiling with Angular sources in Ivy partial compilation mode.
+projects/lazy-lib/src/lib/lazymodule/lazycomp/lazycomp.component.ts:10:24 - error TS2304: Cannot find name '$localize'.
+
+10     'additionaltitle': $localize`:Here is a title to translate for LazycompComponent@@LazycompComponent.title-to-translate-for-LazycompComponent:Here is a title to translate for LazycompComponent`,
+                          ~~~~~~~~~
+````
+
+### Modify public api file and build
+Modify `projects/lazy-lib/src/public-api.ts` file as follows
+````
+/*
+ * Public API Surface of lazy-lib
+ */
+
+//export * from './lib/lazy-lib.service';
+//export * from './lib/lazy-lib.component';
+//export * from './lib/lazy-lib.module';
+import '@angular/localize/init';
+export * from './lib/lazymodule/lazymodule.module';
+````
+- we continue with the current folder
+  - in our case it is `e:\test-lib`
+- run the following command
+````
+ng build --project lazy-lib
+````
+- Here is a response
+````
+PS E:\test-lib> ng build --project lazy-lib
+Building Angular Package
+
+------------------------------------------------------------------------------
+Building entry point 'lazy-lib'
+------------------------------------------------------------------------------
+✔ Compiling with Angular sources in Ivy partial compilation mode.
+✔ Generating FESM2020
+✔ Generating FESM2015
+✔ Copying assets
+✔ Writing package manifest
+✔ Built lazy-lib
+
+------------------------------------------------------------------------------
+Built Angular Package
+ - from: E:\test-lib\projects\lazy-lib
+ - to:   E:\test-lib\dist\lazy-lib
+------------------------------------------------------------------------------
+
+Build at: 2022-10-13T12:48:15.754Z - Time: 7490ms
+````
+
+### Try to serve app
+- we continue with the current folder
+  - in our case it is `e:\test-lib`
+- run the following command
+````
+ng serve -o --project lazy-shell
+````
+The error will be shown in the console
+````
+main.ts:11 ERROR Error: Uncaught (in promise): Error: It looks like your application or one of its dependencies is using i18n.
+Angular 9 introduced a global `$localize()` function that needs to be loaded.
+Please run `ng add @angular/localize` from the Angular CLI.
+(For non-CLI projects, add `import '@angular/localize/init';` to your `polyfills.ts` file.
+For server-side rendering applications add the import to your `main.server.ts` file.)
+Error: It looks like your application or one of its dependencies is using i18n.
+Angular 9 introduced a global `$localize()` function that needs to be loaded.
+Please run `ng add @angular/localize` from the Angular CLI.
+(For non-CLI projects, add `import '@angular/localize/init';` to your `polyfills.ts` file.
+For server-side rendering applications add the import to your `main.server.ts` file.)
+    at _global.$localize (core.mjs:29729:15)
+    at new ShellcompComponent (shellcomp.component.ts:11:33)
+    at NodeInjectorFactory.ShellcompComponent_Factory [as factory] (shellcomp.component.ts:16:4)
+...
+````
+
+### Modify polyfills file and serve app
+Modify `projects\lazy-shell\src\polyfills.ts` file as follows
+````
+import 'zone.js';  // Included with Angular CLI.
+import '@angular/localize/init';
+````
+- we continue with the current folder
+  - in our case it is `e:\test-lib`
+- run the following command
+````
+ng serve -o --project lazy-shell
+````
+- There is no error!!!
+
+### Modify Angular json
+Modify `angular.json` file as follows
+- under **projects:lazy-shell** add
+````
+			"i18n": {
+				"sourceLocale": {
+					"code": "en",
+					"baseHref": ""
+				},				
+				"locales": {
+				  "ru": {
+					"translation": "projects/lazy-shell/src/locale/messages.ru.xlf",
+					"baseHref": ""
+				  }
+				}
+			},
+````
+- under **projects:lazy-shell:architect:build:options** add
+````
+"localize": true,
+"aot": true,
+````
+- under **projects:lazy-shell:architect:build:configurations:development** add
+````
+"localize": false,
+````
+- under **projects:lazy-shell:architect:build:configurations** add
+````
+            "ru": {
+              "localize": ["ru"]
+            },
+            "en": {
+              "localize": ["en"]
+            }            
+````
+
+- under **projects:lazy-shell:architect:serve:configurations** add
+````
+            "ru": {
+              "browserTarget": "shell:build:development,ru"
+            },
+            "en": {
+              "browserTarget": "shell:build:development,en"
+            }            
+````
