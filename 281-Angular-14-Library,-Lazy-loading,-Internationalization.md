@@ -449,4 +449,4 @@ ng serve -o --project lazy-shell --configuration=ru
   - In case of the custom code generators it requires the parsing of `public-api.ts`-file. :(
 
 
-## How to update webpack.config.js
+## How to update webpack config js
