@@ -24,6 +24,7 @@
 - [ Test app with i18n ](#Test-app-with-i18n)
 ### [ Conclusion ](#Conclusion)
 ### [ How to update webpack.config.js ](#How-to-update-webpack-config-js)
+- [ Reading ](#Reading)
 - [ We start with a file ](#We-start-with-a-file)
 - [ Create new folder ](#Create-new-folder)
 - [ Install babel ](#Install-babel)
@@ -460,6 +461,12 @@ ng serve -o --project lazy-shell --configuration=ru
 
 
 ## How to update webpack config js
+### Reading
+- [babel-handbook](https://github.com/jamiebuilds/babel-handbook/blob/master/translations/en/README.md)
+- [Babylon AST node types](https://github.com/babel/babylon/blob/master/ast/spec.md)
+- [babel-core](https://babeljs.io/docs/en/babel-core)
+- [we a going to use Jering.Javascript.NodeJS](https://github.com/JeringTech/Javascript.NodeJS)
+
 ### We start with a file
 - The typical file will be as follows
 ````
