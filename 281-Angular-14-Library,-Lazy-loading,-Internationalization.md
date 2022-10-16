@@ -33,6 +33,7 @@
 - [ Run the third test ](#Run-the-third-test)
 - [ Run the fourth test ](#Run-the-fourth-test)
 - [ Run the fifth test ](#Run-the-fifth-test)
+- [ Run updater js anywhere ](#Run-updater-js-anywhere)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
@@ -716,3 +717,50 @@ module.exports = withModuleFederationPlugin();
 ````
 node updater.js "./projects/folder_for_test/lazymodule.module000"
 ````
+
+### Run updater js anywhere
+- copy `updater.js` into new **empty** folder
+- we continue with the current folder
+  - in our case it is `e:\test`
+- run the following commands
+
+````
+mkdir e:\test1
+copy updater.js e:\test1\updater.js
+cd e:\test1
+node updater.js "./projects/folder_for_test/lazymodule.module000"
+````
+- here is a response
+````
+e:\test1>node updater.js "./projects/folder_for_test/lazymodule.module000"
+node:internal/modules/cjs/loader:959
+  throw err;
+  ^
+
+Error: Cannot find module '@babel/parser'
+Require stack:
+- e:\test1\updater.js
+←[90m    at Function.Module._resolveFilename (node:internal/modules/cjs/loader:956:15)←[39m
+←[90m    at Function.Module._load (node:internal/modules/cjs/loader:804:27)←[39m
+←[90m    at Module.require (node:internal/modules/cjs/loader:1028:19)←[39m
+←[90m    at require (node:internal/modules/cjs/helpers:102:18)←[39m
+    at Object.<anonymous> ←[90m(e:\test1\←[39mupdater.js:21:20←[90m)←[39m
+←[90m    at Module._compile (node:internal/modules/cjs/loader:1126:14)←[39m
+←[90m    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1180:10)←[39m
+←[90m    at Module.load (node:internal/modules/cjs/loader:1004:32)←[39m
+←[90m    at Function.Module._load (node:internal/modules/cjs/loader:839:12)←[39m
+←[90m    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:81:12)←[39m {
+  code: ←[32m'MODULE_NOT_FOUND'←[39m,
+  requireStack: [ ←[32m'e:\\test1\\updater.js'←[39m ]
+}
+````
+- Modify two lines of the `e:\test1\updater.js` as follows
+````
+const parserInst = require('e:/test/node_modules/@babel/parser');
+const babelInst = require(`e:/test/node_modules/@babel/core`);
+````
+- run the command
+````
+node updater.js "./projects/folder_for_test/lazymodule.module000"
+````
+- There is no error!!!
