@@ -24,6 +24,15 @@
 - [ Test app with i18n ](#Test-app-with-i18n)
 ### [ Conclusion ](#Conclusion)
 ### [ How to update webpack.config.js ](#How-to-update-webpack-config-js)
+- [ We start with a file ](#We-start-with-a-file)
+- [ Create new folder ](#Create-new-folder)
+- [ Install babel ](#Install-babel)
+- [ Create the file for testing ](#Create-the-file-for-testing)
+- [ Run the first test ](#Run-the-first-test)
+- [ Run the second test ](#Run-the-second-test)
+- [ Run the third test ](#Run-the-third-test)
+- [ Run the fourth test ](#Run-the-fourth-test)
+- [ Run the fifth test ](#Run-the-fifth-test)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
@@ -450,3 +459,260 @@ ng serve -o --project lazy-shell --configuration=ru
 
 
 ## How to update webpack config js
+### We start with a file
+- The typical file will be as follows
+````
+const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
+module.exports = withModuleFederationPlugin({
+    name: 'test_module_federation',
+    exposes: {
+      './Themodule11': './projects/mfe1/src/app/components/md11/md11.module',
+      './Themodule12': './projects/mfe1/src/app/components/md12/lazymodule.module1',
+    },
+    shared: {
+      ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+    },
+}); 
+````
+- we need to update the body of `exposes`-property
+
+### Create new folder
+- lets create `test`- folder on the disk `e:`
+````
+e:
+mkdir test
+cd test
+````
+
+### Install babel
+- we continue with the current folder
+  - in our case it is `e:\test`
+- run the following commands
+````
+npm install --save-dev @babel/core
+````
+
+### Create the file for testing
+- we continue with the current folder
+  - in our case it is `e:\test`
+- create `E:\test\updater.js`-file with the following content
+<pre>
+const code = `
+const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
+module.exports = withModuleFederationPlugin({
+    name: 'test_module_federation',
+    exposes: {
+      './Themodule11': './projects/mfe1/src/app/components/md11/md11.module',
+      './Themodule12': './projects/mfe1/src/app/components/md12/lazymodule.module1',
+    },
+    shared: {
+      ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+    },
+}); 
+`;
+
+
+var fullPath = process.argv[2];
+var lastName = '';
+let indexOfLastDelimeter = fullPath.lastIndexOf('/');
+if(indexOfLastDelimeter > -1) {
+  lastName = fullPath.substring(indexOfLastDelimeter+1);
+} else {
+  lastName = fullPath;
+}
+
+const parserInst = require('@babel/parser');
+const babelInst = require("@babel/core");
+
+const ast = parserInst.parse(code, {
+  sourceType: "module",
+  plugins: ["flow"]
+});
+
+let isNotUpdated =  true;
+let isExposesPresent = false;
+const StringLiteralVisitor = {StringLiteral(path) {
+    if(path.node.value.endsWith('/'+ lastName) || (path.node.value === lastName)) {
+      path.node.value = fullPath;
+      isNotUpdated = false;
+    }
+}};
+const ObjectPropertyVisitor = {ObjectProperty(path) {
+    if(path.node.value.value.endsWith('/'+ lastName) || (path.node.value.value === lastName)) {
+      path.node.value.value = fullPath;
+      isNotUpdated = false;
+    }
+}};
+const IdentifierVisitor = { Identifier(path) {
+    if(path.node.name === "exposes") {
+      path.parentPath.traverse(ObjectPropertyVisitor);
+      isExposesPresent = true;
+    }
+}};
+
+babelInst.traverse(ast, IdentifierVisitor);
+  
+if(isNotUpdated) {
+  if(isExposesPresent) {
+    babelInst.traverse(ast, {
+      Identifier: function(path) {
+          if(path.node.name === "exposes") {
+            path.parentPath.node.value.properties.push(babelInst.types.objectProperty(babelInst.types.stringLiteral(fullPath),babelInst.types.stringLiteral(fullPath)));
+          }
+        },
+      });
+  } else {
+    babelInst.traverse(ast, {
+      CallExpression: function(path) {
+        if(path.node.callee.type === 'Identifier') {
+          if (path.node.callee.name === 'withModuleFederationPlugin') {
+            if (path.node.arguments.count < 1) {
+                path.node.arguments.push(
+                  babelInst.types.objectExpression([
+                    babelInst.types.objectProperty(
+                      // key
+                      babelInst.types.identifier("exposes"),
+                      // value
+                      babelInst.types.objectExpression([babelInst.types.objectProperty(babelInst.types.stringLiteral(fullPath),babelInst.types.stringLiteral(fullPath))])
+                    )
+                  ])
+                );
+              } else {
+                path.node.arguments = [
+                  babelInst.types.objectExpression([
+                    babelInst.types.objectProperty(
+                      // key
+                      babelInst.types.identifier("exposes"),
+                      // value
+                      babelInst.types.objectExpression([
+                        babelInst.types.objectProperty(babelInst.types.stringLiteral(fullPath),babelInst.types.stringLiteral(fullPath))
+                      ])
+                    )
+                  ])
+                ];
+              }
+          }
+        }
+      }
+    });
+  }
+}
+  
+const result = babelInst.transformFromAst(ast);
+console.log(result.code);
+</pre>
+
+### Run the first test
+- the first test modifies existing line
+- we continue with the current folder
+  - in our case it is `e:\test`
+- run the following commands
+````
+node updater.js "./projects/folder_for_test/lazymodule.module"
+````
+
+- Here is a response
+````
+PS E:\test> node updater.js "./projects/folder_for_test/lazymodule.module"
+const {
+  shareAll,
+  withModuleFederationPlugin
+} = require('@angular-architects/module-federation/webpack');
+module.exports = withModuleFederationPlugin({
+  name: 'test_module_federation',
+  exposes: {
+    './Themodule11': './projects/mfe1/src/app/components/md11/md11.module',
+    './Themodule12': "./projects/folder_for_test/lazymodule.module"
+  },
+  shared: {
+    ...shareAll({
+      singleton: true,
+      strictVersion: true,
+      requiredVersion: 'auto'
+    })
+  }
+});
+PS E:\test> 
+````
+
+### Run the second test
+- the second test adds new line
+- we continue with the current folder
+  - in our case it is `e:\test`
+- run the following command
+````
+node updater.js "./projects/folder_for_test/lazymodule.module000"
+````
+
+### Run the third test
+- the third test adds new line into empty `exposes`
+  - modify the `code` as follows
+<pre>
+const code = `
+const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
+module.exports = withModuleFederationPlugin({
+    name: 'test_module_federation',
+    exposes: {},
+    shared: {
+      ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+    },
+}); 
+`;
+</pre>
+- we continue with the current folder
+  - in our case it is `e:\test`
+- run the following command
+````
+node updater.js "./projects/folder_for_test/lazymodule.module000"
+````
+
+### Run the fourth test
+- the fourth test adds `exposes`-def
+  - modify the `code` as follows
+<pre>
+const code = `
+const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
+module.exports = withModuleFederationPlugin({
+    name: 'test_module_federation',
+    shared: {
+      ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+    },
+}); 
+`;
+</pre>
+
+- we continue with the current folder
+  - in our case it is `e:\test`
+- run the following command
+````
+node updater.js "./projects/folder_for_test/lazymodule.module000"
+````
+
+### Run the fifth test
+- the fifths test modifies `{}`-empty object
+  - modify the `code` as follows
+<pre>
+const code = `
+const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
+module.exports = withModuleFederationPlugin({}); 
+`;
+</pre>
+- run the following command
+````
+node updater.js "./projects/folder_for_test/lazymodule.module000"
+````
+
+### Run the sixth test
+- the sixth test modifies method call without params
+  - modify the `code` as follows
+<pre>
+const code = `
+const { shareAll, withModuleFederationPlugin } = require('@angular-architects/module-federation/webpack');
+module.exports = withModuleFederationPlugin(); 
+`;
+</pre>
+
+- run the following command
+````
+node updater.js "./projects/folder_for_test/lazymodule.module000"
+````
