@@ -23,6 +23,7 @@
 - [ translate i18n ](#translate-i18n)
 - [ Test app with i18n ](#Test-app-with-i18n)
 ### [ Conclusion ](#Conclusion)
+### [ How to update webpack.config.js ](#How-to-update-webpack.config.js)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
@@ -446,3 +447,6 @@ ng serve -o --project lazy-shell --configuration=ru
 ````
 - The last requires a proper definition of `public-api.ts` for each library of the app. 
   - In case of the custom code generators it requires the parsing of `public-api.ts`-file. :(
+
+
+## How to update webpack.config.js
