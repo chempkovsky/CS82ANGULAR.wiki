@@ -23,7 +23,7 @@
 - [ translate i18n ](#translate-i18n)
 - [ Test app with i18n ](#Test-app-with-i18n)
 ### [ Conclusion ](#Conclusion)
-### [ How to update webpack.config.js ](#How-to-update-webpack.config.js)
+### [ How to update webpack.config.js ](#How-to-update-webpack-config-js)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
