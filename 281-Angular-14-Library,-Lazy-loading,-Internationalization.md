@@ -38,7 +38,7 @@
 ### [ How to update public-api.ts ](#How-to-update-public-api-ts)
 - [ We start with a typical file ](#We-start-with-a-typical-file)
 - [ File for testing ](#File-for-testing)
-- [ Three tests ](#Three tests)
+- [ Three tests ](#Three-tests)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
