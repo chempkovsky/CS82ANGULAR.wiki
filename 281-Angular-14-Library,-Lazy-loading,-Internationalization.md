@@ -35,6 +35,10 @@
 - [ Run the fourth test ](#Run-the-fourth-test)
 - [ Run the fifth test ](#Run-the-fifth-test)
 - [ Run updater js anywhere ](#Run-updater-js-anywhere)
+### [ How to update public-api.ts ](#How-to-update-public-api-ts)
+- [ We start with a typical file ](#We-start-with-a-typical-file)
+- [ File for testing ](#File-for-testing)
+- [ Three tests ](#Three tests)
 
 ## Steps required to accomplish the task
 ### Create Angular Repository
@@ -771,3 +775,107 @@ const babelInst = require(`e:/test/node_modules/@babel/core`);
 node updater.js "./projects/folder_for_test/lazymodule.module000"
 ````
 - There is no error!!!
+
+## How to update public api ts
+### We start with a typical file
+- The typical 'public-api.ts'-file will be as follows
+````
+import '@angular/localize/init'
+export * from './lib/lazymodule/lazymodule.module' 
+````
+
+### File for testing
+<pre>
+const code = `
+import '@angular/localize/init'
+export * from './lib/lazymodule/lazymodule.module' 
+`;
+
+
+var fullPath = process.argv[2];
+var lastName = '';
+let indexOfLastDelimeter = fullPath.lastIndexOf('/');
+if(indexOfLastDelimeter > -1) {
+  lastName = fullPath.substring(indexOfLastDelimeter+1);
+} else {
+  lastName = fullPath;
+}
+
+const parserInst = require('@babel/parser')
+const babelInst = require("@babel/core");
+
+const ast = parserInst.parse(code, {
+  sourceType: "module",
+  plugins: ["flow"]
+});
+
+
+let isNotUpdated =  true;
+let isExposesPresent = false;
+
+const StringLiteralVisitor = {
+  StringLiteral(path) {
+    if(path.node.value.endsWith('/'+ lastName) || (path.node.value === lastName)) {
+      path.node.value = fullPath;
+      isNotUpdated = false;
+    }
+  }
+};
+const ExportVisitor = {
+  ExportAllDeclaration(path) {
+    path.traverse(StringLiteralVisitor);
+  },
+  ExportNamedDeclaration(path) {
+    path.traverse(StringLiteralVisitor);
+  },
+  ExportDefaultDeclaration(path) {
+    path.traverse(StringLiteralVisitor);
+  },
+};
+babelInst.traverse(ast, ExportVisitor);
+const ProgramVisitor = {
+  Program(path) {
+    if(path.node.body) {
+      path.node.body.push(babelInst.types.exportAllDeclaration(babelInst.types.stringLiteral(fullPath)));
+    } else {
+      path.node.body = [babelInst.types.exportAllDeclaration(babelInst.types.stringLiteral(fullPath))];
+    }
+  }
+}
+if(isNotUpdated) {
+  babelInst.traverse(ast, ProgramVisitor);
+}
+  
+const result = babelInst.transformFromAst(ast);
+console.log(result.code);
+</pre>
+
+### Three tests
+- the file above passes three tests
+  - modify existing line
+  - add new line
+  - add new line to empty file
+
+- here are two of the tests
+````
+PS E:\test3> node updater02.js "./projects/folder_for_test/lazymodule.module"
+import '@angular/localize/init';
+export * from "./projects/folder_for_test/lazymodule.module";
+PS E:\test3> node updater02.js "./projects/folder_for_test/lazymodule.module1"
+import '@angular/localize/init';
+export * from './lib/lazymodule/lazymodule.module';
+export * from "./projects/folder_for_test/lazymodule.module1";
+PS E:\test3> 
+````
+
+- the last test for `const code` as follows:
+<pre>
+const code = ``;
+</pre>
+
+- here is a result
+````
+PS E:\test3> node updater02.js "./projects/folder_for_test/lazymodule.module1"
+export * from "./projects/folder_for_test/lazymodule.module1";
+PS E:\test3> 
+````
