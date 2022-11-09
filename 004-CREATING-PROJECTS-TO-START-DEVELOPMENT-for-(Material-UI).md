@@ -19,6 +19,7 @@
   - [ Creating Angular project for Monolithic App ](#Creating-Angular-project-for-Monolithic-App)
   - [ Creating Angular project for Micro-frontend App ](#Creating-Angular-project-for-Micro-frontend-App)
 - [ Add angular Monolithic App project to the solution ](#Add-angular-Monolithic-App-project-to-the-solution)
+- [ Add angular Micro-frontend App project to the solution ](#Add-angular-Micro-frontend-project-to-the-solution)
 #### [ Modeling Time Structures and Build Time Structures ](#Modeling-Time-Structures-and-Build-Time-Structures)
 
 ### Organizing folders
@@ -244,7 +245,62 @@ Option "project" is required.
 ````
 
 - **Note:**
-  - **localize** and **material** commands require App project. So, we need to repeat these commands for each Angular App created under the solution. we do not need to run commands for Angular Libraries
+  - **localize** and **material** commands require App project. So, we need to repeat these commands for each Angular App created under the solution. We do not need to run commands for Angular Libraries.
+
+- Create Angular App project with a command `ng generate application AngularPhonebook`
+  - Here is a response:
+````
+E:\Development\PhonebookSolution\AngularMatPhonebookSolution>ng generate application AngularPhonebook
+? Would you like to add Angular routing? Yes
+? Which stylesheet format would you like to use? CSS
+CREATE projects/angular-phonebook/.browserslistrc (600 bytes)
+CREATE projects/angular-phonebook/karma.conf.js (1438 bytes)
+CREATE projects/angular-phonebook/tsconfig.app.json (295 bytes)
+CREATE projects/angular-phonebook/tsconfig.spec.json (341 bytes)
+CREATE projects/angular-phonebook/src/favicon.ico (948 bytes)
+CREATE projects/angular-phonebook/src/index.html (302 bytes)
+CREATE projects/angular-phonebook/src/main.ts (372 bytes)
+CREATE projects/angular-phonebook/src/polyfills.ts (2338 bytes)
+CREATE projects/angular-phonebook/src/styles.css (80 bytes)
+CREATE projects/angular-phonebook/src/test.ts (749 bytes)
+CREATE projects/angular-phonebook/src/assets/.gitkeep (0 bytes)
+CREATE projects/angular-phonebook/src/environments/environment.prod.ts (51 bytes)
+CREATE projects/angular-phonebook/src/environments/environment.ts (658 bytes)
+CREATE projects/angular-phonebook/src/app/app-routing.module.ts (245 bytes)
+CREATE projects/angular-phonebook/src/app/app.module.ts (393 bytes)
+CREATE projects/angular-phonebook/src/app/app.component.html (23115 bytes)
+CREATE projects/angular-phonebook/src/app/app.component.spec.ts (1103 bytes)
+CREATE projects/angular-phonebook/src/app/app.component.ts (220 bytes)
+CREATE projects/angular-phonebook/src/app/app.component.css (0 bytes)
+UPDATE angular.json (3458 bytes)
+UPDATE package.json (1211 bytes)
+√ Packages installed successfully.
+````
+
+- Instead of the command `ng add @angular/localize --project=AngularPhonebook` we need to modify `polyfills.ts` by adding a line to the end of the file:
+````
+import '@angular/localize/init';
+````
+
+- we need to run the commands:
+````
+ng add @angular/material --project=AngularPhonebook
+````
+- here is a response:
+````
+E:\Development\PhonebookSolution\AngularMatPhonebookSolution>ng add @angular/material --project=AngularPhonebook
+Skipping installation: Package already installed
+? Choose a prebuilt theme name, or "custom" for a custom theme: Indigo/Pink        [ Preview:
+https://material.angular.io?theme=indigo-pink ]
+? Set up global Angular Material typography styles? Yes
+? Include the Angular animations module? Include and enable animations
+UPDATE package.json (1210 bytes)
+√ Packages installed successfully.
+UPDATE projects/angular-phonebook/src/app/app.module.ts (502 bytes)
+UPDATE angular.json (3622 bytes)
+UPDATE projects/angular-phonebook/src/index.html (584 bytes)
+UPDATE projects/angular-phonebook/src/styles.css (181 bytes)
+````
 
 ### Add angular Monolithic App project to the solution
 - Run Visual Studio 2022 and open `PhonebookSolution`
@@ -258,6 +314,17 @@ Option "project" is required.
 - the result is shown in the picture below
 
 ![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s03.png)
+
+
+### Add angular Micro frontend App project to the solution
+- Run Visual Studio 2022 and open `PhonebookSolution`
+- Add `Client` solution folder
+- right click `Client`-folder and choose `Add/Existing Web Site`-menu item
+- In `Add existing Web site`-dialog choose `E:\Development\PhonebookSolution\AngularMatPhonebookSolution\projects`-folder
+- the result is shown in the picture below
+
+![Solution structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki04s05.png)
+
 
 ### Modeling Time Structures and Build Time Structures
 - Entity Framework `DB Contexts` and `Entities` are used as a modeling tools. And structures during modeling may differ from structures that will be used during assembly. As a result, we need a way with which we can quickly switch all projects from simulation mode to build mode and vice versa. In case of only one project we can use `#define`-keywords for conditional compiling. But in case of many projects it's not so convenient. Read the articles
