@@ -159,4 +159,21 @@
   - we create the subfolders in each library and name them as for monolithic app (read paragraph above).
 
 #### Typical splitting way
-- We will use **Typical splitting** for our demo app
+- We will use **Typical splitting** for our demo app. Let's create eight libraries:
+  - `ng generate library phonebook-interfaces`
+  - `ng generate library phonebook-services`
+  - `ng generate library phonebook-sforms`
+  - `ng generate library phonebook-updforms`
+  - `ng generate library phonebook-lforms`
+  - `ng generate library phonebook-rlforms`
+  - `ng generate library phonebook-rdlforms`
+  - `ng generate library phonebook-scforms`
+- After creating we remove all files in the 'src/lib'-folder
+- Modify the 'src/lib/public-api.ts'-file as follows:
+
+````
+/*
+ * Public API Surface of common-auth
+ */
+import '@angular/localize/init';
+````
