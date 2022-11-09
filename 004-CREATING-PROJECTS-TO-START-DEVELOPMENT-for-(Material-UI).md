@@ -18,7 +18,7 @@
   - [ localize package ](#localize-package)
   - [ Creating Angular project for Monolithic App ](#Creating-Angular-project-for-Monolithic-App)
   - [ Creating Angular project for Micro-frontend App ](#Creating-Angular-project-for-Micro-frontend-App)
-- [ Add angular project to the solution ](#Add-angular-project-to-the-solution)
+- [ Add angular Monolithic App project to the solution ](#Add-angular-Monolithic-App-project-to-the-solution)
 #### [ Modeling Time Structures and Build Time Structures ](#Modeling-Time-Structures-and-Build-Time-Structures)
 
 ### Organizing folders
@@ -183,18 +183,18 @@ E:\Development\PhonebookSolution>
 ````
 - run the command:
 ````
-- run `ng new AngularPhonebookSolution --no-create-application` command:
+- run `ng new AngularMatPhonebookSolution --no-create-application` command:
 ````
 
 - run the command:
 ````
-E:\Development\PhonebookSolution>cd AngularPhonebookSolution
-E:\Development\PhonebookSolution\AngularPhonebookSolution>
+E:\Development\PhonebookSolution>cd AngularMatPhonebookSolution
+E:\Development\PhonebookSolution\AngularMatPhonebookSolution>
 ````
 
 - run `ng add @angular/material` command:
 ````
-E:\Development\PhonebookSolution\AngularPhonebookSolution>ng add @angular/material
+E:\Development\PhonebookSolution\AngularMatPhonebookSolution>ng add @angular/material
 i Using package manager: npm
 √ Found compatible package version: @angular/material@13.3.7.
 √ Package information loaded.
@@ -209,12 +209,12 @@ Would you like to proceed? Yes
 
 - run `npm i -s @angular/flex-layout @angular/cdk` command:
 ````
-E:\Development\PhonebookSolution\AngularPhonebookSolution>npm i -s @angular/flex-layout @angular/cdk
+E:\Development\PhonebookSolution\AngularMatPhonebookSolution>npm i -s @angular/flex-layout @angular/cdk
 ````
 
 - run `ng add @angular/localize` command:
 ````
-E:\Development\PhonebookSolution\AngularPhonebookSolution>ng add @angular/localize
+E:\Development\PhonebookSolution\AngularMatPhonebookSolution>ng add @angular/localize
 i Using package manager: npm
 √ Found compatible package version: @angular/localize@13.2.7.
 √ Package information loaded.
@@ -224,7 +224,7 @@ Would you like to proceed? Yes
 ````
 
 
-### Add angular project to the solution
+### Add angular Monolithic App project to the solution
 - Run Visual Studio 2022 and open `PhonebookSolution`
 - Add `Client` solution folder
 - right click `Client`-folder and choose `Add/Existing Web Site`-menu item
