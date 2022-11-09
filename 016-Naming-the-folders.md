@@ -259,7 +259,7 @@ import '@angular/localize/init';
 - Talking about first Micro-frontend App
   - If to follow the rules described above we could not apply [Module Federation](https://www.angulararchitects.io/aktuelles/the-microfrontend-revolution-module-federation-in-webpack-5/) library since the scripts below import code not from the second app but from the "asp-libraries" (asp-interfaces, asp-services, ..., asp-rdlforms)
     - [01980-R-lazy.routes.ts](https://github.com/chempkovsky/CS82ANGULAR/wiki/018.1-Navigation-aware-typescript-components-for-the-First-View-(Material-UI)#11-generating-code-for-rl-angular-routes)
-    - [02060-Rdl-lazy.routes.ts](https://github.com/chempkovsky/CS82ANGULAR/wiki/018.1-Navigation-aware-typescript-components-for-the-First-View-
+    - [02060-Rdl-lazy.routes.ts](https://github.com/chempkovsky/CS82ANGULAR/wiki/018.1-Navigation-aware-typescript-components-for-the-First-View-(Material-UI)#08-generating-code-for-rdl-angular-routes)
   - To make [Module Federation](https://www.angulararchitects.io/aktuelles/the-microfrontend-revolution-module-federation-in-webpack-5/) applicable we will generate the following scripts in some folders of the second app
     - 02147-MonoAspNetAllRvBatch.json (02147-MonoAspNetAllRvBatch.kendo.json)
     - 02148-MonoAspNetAllRaBatch.json (02148-MonoAspNetAllRaBatch.kendo.json)
