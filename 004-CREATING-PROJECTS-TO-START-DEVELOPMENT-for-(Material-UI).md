@@ -16,7 +16,8 @@
   - [ ANGULAR MATERIAL and MATERIAL DESIGN ICONS ](#ANGULAR-MATERIAL-and-MATERIAL-DESIGN-ICONS)
   - [ flex layout ](#flex-layout)
   - [ localize package ](#localize-package)
-  - [ Creating Angular project ](#Creating-Angular-project)
+  - [ Creating Angular project for Monolithic App ](#Creating-Angular-project-for-Monolithic-App)
+  - [ Creating Angular project for Micro-frontend App ](#Creating-Angular-project-for-Micro-frontend-App)
 - [ Add angular project to the solution ](#Add-angular-project-to-the-solution)
 #### [ Modeling Time Structures and Build Time Structures ](#Modeling-Time-Structures-and-Build-Time-Structures)
 
@@ -125,7 +126,7 @@ dotnet add PhBkWebApp/PhBkWebApp.csproj reference PhBkControllers/PhBkController
 #### localize package
 - For more information, please visit [localize package](https://angular.io/guide/i18n-common-add-package)
 
-#### Creating Angular project
+#### Creating Angular project for Monolithic App
 - run **Command Prompt** and make `E:\Development\PhonebookSolution` folder active
 ````
 C:\>e:
@@ -172,6 +173,56 @@ i Using package manager: npm
 The package @angular/localize@13.2.7 will be installed and executed.
 Would you like to proceed? Yes
 ````
+
+#### Creating Angular project for Micro frontend App
+- run **Command Prompt** and make `E:\Development\PhonebookSolution` folder active
+````
+C:\>e:
+e:\>cd E:\Development\PhonebookSolution
+E:\Development\PhonebookSolution>
+````
+- run the command:
+````
+- run `ng new AngularPhonebookSolution --no-create-application` command:
+````
+
+- run the command:
+````
+E:\Development\PhonebookSolution>cd AngularPhonebookSolution
+E:\Development\PhonebookSolution\AngularPhonebookSolution>
+````
+
+- run `ng add @angular/material` command:
+````
+E:\Development\PhonebookSolution\AngularPhonebookSolution>ng add @angular/material
+i Using package manager: npm
+√ Found compatible package version: @angular/material@13.3.7.
+√ Package information loaded.
+
+The package @angular/material@13.3.7 will be installed and executed.
+Would you like to proceed? Yes
+√ Package successfully installed.
+? Choose a prebuilt theme name, or "custom" for a custom theme: Indigo/Pink        [ Preview: https://material.angular.io?theme=indigo-pink ]
+? Set up global Angular Material typography styles? Yes
+? Set up browser animations for Angular Material? Yes
+````
+
+- run `npm i -s @angular/flex-layout @angular/cdk` command:
+````
+E:\Development\PhonebookSolution\AngularPhonebookSolution>npm i -s @angular/flex-layout @angular/cdk
+````
+
+- run `ng add @angular/localize` command:
+````
+E:\Development\PhonebookSolution\AngularPhonebookSolution>ng add @angular/localize
+i Using package manager: npm
+√ Found compatible package version: @angular/localize@13.2.7.
+√ Package information loaded.
+
+The package @angular/localize@13.2.7 will be installed and executed.
+Would you like to proceed? Yes
+````
+
 
 ### Add angular project to the solution
 - Run Visual Studio 2022 and open `PhonebookSolution`
