@@ -184,6 +184,8 @@ import '@angular/localize/init';
   - phbk-division
   - phbk-employee
   - phbk-phone
+
+- Under 'src/lib'-folder of **phonebook-interfaces** and **phonebook-services** library we create additional subfolders
   - lpd-division
   - lpr-division01
   - lpr-division02
