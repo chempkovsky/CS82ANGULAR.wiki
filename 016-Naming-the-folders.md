@@ -168,8 +168,8 @@
   - `ng generate library phonebook-rlforms`
   - `ng generate library phonebook-rdlforms`
   - `ng generate library phonebook-scforms`
-- After creating we remove all files in the 'src/lib'-folder
-- Modify the 'src/lib/public-api.ts'-file as follows:
+- After creating we remove all files in the 'src/lib'-subfolders
+- Modify each 'src/lib/public-api.ts'-file as follows:
 
 ````
 /*
