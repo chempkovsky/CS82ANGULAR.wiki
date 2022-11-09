@@ -242,7 +242,7 @@ import '@angular/localize/init';
     - for 02145-MonoAspNetAllUformsBatch.json (02145-MonoAspNetAllUformsBatch.kendo.json)
     - for 02146-MonoAspNetAllDformsBatch.json (02146-MonoAspNetAllDformsBatch.kendo.json)
   - `ng generate library asp-lforms`
-    - there is no special scripts for lforms
+    - there is no special scripts for asp-lforms
   - `ng generate library asp-rlforms`
     - for 02147-MonoAspNetAllRvBatch.json (02147-MonoAspNetAllRvBatch.kendo.json)
     - for 02148-MonoAspNetAllRaBatch.json (02148-MonoAspNetAllRaBatch.kendo.json)
@@ -252,5 +252,5 @@ import '@angular/localize/init';
   - `ng generate library asp-rdlforms`
     - for 02152-MonoAspNetAllRdlBatch.json (02152-MonoAspNetAllRdlBatch.kendo.json)
   - `ng generate library asp-scforms`
-    - there is no special scripts for scforms
+    - there is no special scripts for asp-scforms
 
