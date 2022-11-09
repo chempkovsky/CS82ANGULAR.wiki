@@ -183,7 +183,21 @@ E:\Development\PhonebookSolution>
 ````
 - run the command:
 ````
-- run `ng new AngularMatPhonebookSolution --no-create-application` command:
+ng new AngularMatPhonebookSolution --no-create-application
+````
+- here is a response
+````
+E:\Development\PhonebookSolution>ng new AngularMatPhonebookSolution --no-create-application
+CREATE AngularMatPhonebookSolution/angular.json (139 bytes)
+CREATE AngularMatPhonebookSolution/package.json (1013 bytes)
+CREATE AngularMatPhonebookSolution/README.md (1081 bytes)
+CREATE AngularMatPhonebookSolution/tsconfig.json (863 bytes)
+CREATE AngularMatPhonebookSolution/.editorconfig (274 bytes)
+CREATE AngularMatPhonebookSolution/.gitignore (548 bytes)
+CREATE AngularMatPhonebookSolution/.vscode/extensions.json (130 bytes)
+CREATE AngularMatPhonebookSolution/.vscode/launch.json (474 bytes)
+CREATE AngularMatPhonebookSolution/.vscode/tasks.json (938 bytes)
+√ Packages installed successfully.
 ````
 
 - run the command:
@@ -196,15 +210,19 @@ E:\Development\PhonebookSolution\AngularMatPhonebookSolution>
 ````
 E:\Development\PhonebookSolution\AngularMatPhonebookSolution>ng add @angular/material
 i Using package manager: npm
-√ Found compatible package version: @angular/material@13.3.7.
+√ Found compatible package version: @angular/material@14.2.6.
 √ Package information loaded.
 
-The package @angular/material@13.3.7 will be installed and executed.
+The package @angular/material@14.2.6 will be installed and executed.
 Would you like to proceed? Yes
-√ Package successfully installed.
-? Choose a prebuilt theme name, or "custom" for a custom theme: Indigo/Pink        [ Preview: https://material.angular.io?theme=indigo-pink ]
+√ Packages successfully installed.
+? Choose a prebuilt theme name, or "custom" for a custom theme: Indigo/Pink        [ Preview:
+https://material.angular.io?theme=indigo-pink ]
 ? Set up global Angular Material typography styles? Yes
-? Set up browser animations for Angular Material? Yes
+? Include the Angular animations module? Include and enable animations
+UPDATE package.json (1079 bytes)
+√ Packages installed successfully.
+Project name is required.
 ````
 
 - run `npm i -s @angular/flex-layout @angular/cdk` command:
@@ -216,13 +234,17 @@ E:\Development\PhonebookSolution\AngularMatPhonebookSolution>npm i -s @angular/f
 ````
 E:\Development\PhonebookSolution\AngularMatPhonebookSolution>ng add @angular/localize
 i Using package manager: npm
-√ Found compatible package version: @angular/localize@13.2.7.
+√ Found compatible package version: @angular/localize@14.2.9.
 √ Package information loaded.
 
-The package @angular/localize@13.2.7 will be installed and executed.
+The package @angular/localize@14.2.9 will be installed and executed.
 Would you like to proceed? Yes
+√ Packages successfully installed.
+Option "project" is required.
 ````
 
+- **Note:**
+  - **localize** and **material** commands require App project. So, we need to repeat these commands for each Angular App created under the solution. we do not need to run commands for Angular Libraries
 
 ### Add angular Monolithic App project to the solution
 - Run Visual Studio 2022 and open `PhonebookSolution`
