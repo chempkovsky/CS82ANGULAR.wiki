@@ -215,3 +215,42 @@ import '@angular/localize/init';
 #### The second Micro frontend App
 - Please read the article ["109 Security: All Views of the app"](https://github.com/chempkovsky/CS82ANGULAR/wiki/109-Security:-All-Views-of-the-app).
   - we have the second DbContext, which is used to manage users, roles, permissions and so on.
+- There are special batch-scripts to create such an application
+  - 02140-MonoAspNetAllInterfacesBatch.json
+  - 02141-MonoAspNetAllWebApiServicesBatch.json
+  - 02142-MonoAspNetAllSFormsBatch.json (02142-MonoAspNetAllSFormsBatch.kendo.json)
+  - 02143-MonoAspNetAllVformsBatch.json (02143-MonoAspNetAllVformsBatch.kendo.json)
+  - 02144-MonoAspNetAllAformsBatch.json (02144-MonoAspNetAllAformsBatch.kendo.json)
+  - 02145-MonoAspNetAllUformsBatch.json (02145-MonoAspNetAllUformsBatch.kendo.json)
+  - 02146-MonoAspNetAllDformsBatch.json (02146-MonoAspNetAllDformsBatch.kendo.json)
+  - 02147-MonoAspNetAllRvBatch.json (02147-MonoAspNetAllRvBatch.kendo.json)
+  - 02148-MonoAspNetAllRaBatch.json (02148-MonoAspNetAllRaBatch.kendo.json)
+  - 02149-MonoAspNetAllRuBatch.json (02149-MonoAspNetAllRuBatch.kendo.json)
+  - 02150-MonoAspNetAllRdBatch.json (02150-MonoAspNetAllRdBatch.kendo.json)
+  - 02151-MonoAspNetAllRlBatch.json (02151-MonoAspNetAllRlBatch.kendo.json)
+  - 02152-MonoAspNetAllRdlBatch.json (02152-MonoAspNetAllRdlBatch.kendo.json)
+- Again applying [ "Typical splitting way" ](#Typical-splitting-way) we will generate all the code into libraries
+  - `ng generate library asp-interfaces`
+    - for 02140-MonoAspNetAllInterfacesBatch.json
+  - `ng generate library asp-services`
+    - for 02141-MonoAspNetAllWebApiServicesBatch.json
+  - `ng generate library asp-sforms`
+    - for 02142-MonoAspNetAllSFormsBatch.json (02142-MonoAspNetAllSFormsBatch.kendo.json)
+  - `ng generate library asp-updforms`
+    - for 02143-MonoAspNetAllVformsBatch.json (02143-MonoAspNetAllVformsBatch.kendo.json)
+    - for 02144-MonoAspNetAllAformsBatch.json (02144-MonoAspNetAllAformsBatch.kendo.json)
+    - for 02145-MonoAspNetAllUformsBatch.json (02145-MonoAspNetAllUformsBatch.kendo.json)
+    - for 02146-MonoAspNetAllDformsBatch.json (02146-MonoAspNetAllDformsBatch.kendo.json)
+  - `ng generate library asp-lforms`
+    - there is no special scripts for lforms
+  - `ng generate library asp-rlforms`
+    - for 02147-MonoAspNetAllRvBatch.json (02147-MonoAspNetAllRvBatch.kendo.json)
+    - for 02148-MonoAspNetAllRaBatch.json (02148-MonoAspNetAllRaBatch.kendo.json)
+    - for 02149-MonoAspNetAllRuBatch.json (02149-MonoAspNetAllRuBatch.kendo.json)
+    - for 02150-MonoAspNetAllRdBatch.json (02150-MonoAspNetAllRdBatch.kendo.json)
+    - for 02151-MonoAspNetAllRlBatch.json (02151-MonoAspNetAllRlBatch.kendo.json)
+  - `ng generate library asp-rdlforms`
+    - for 02152-MonoAspNetAllRdlBatch.json (02152-MonoAspNetAllRdlBatch.kendo.json)
+  - `ng generate library asp-scforms`
+    - there is no special scripts for scforms
+
