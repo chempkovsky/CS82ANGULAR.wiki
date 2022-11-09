@@ -10,6 +10,7 @@
 #### [ Naming the folders for Micro-frontend App ](#Naming-the-folders-for-Micro-frontend-App)
 - [ How to split Monolithic App into a set of Micro-frontend Apps ](#How-to-split-Monolithic-App-into-a-set-of-Micro-frontend-Apps)
 - [ Naming notes ](#Naming-notes)
+- [ Typical splitting way ](#Typical-splitting-way)
 
 ## Reminder
 - **View (or ModelView)** is the structure that the WebApi service sends to and receives from the client. For each entity, the developer must create at least one view.
@@ -156,3 +157,6 @@
 #### Naming notes
 - Naming approach is the same as for Monolithic App
   - we create the subfolders in each library and name them as for monolithic app (read paragraph above).
+
+#### Typical splitting way
+- We will use **Typical splitting** for our demo app
