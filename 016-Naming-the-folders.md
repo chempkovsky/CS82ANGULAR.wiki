@@ -8,7 +8,8 @@
 - [ Fourth page of the Wizard ](#Fourth-page-of-the-Wizard)
 - [ Create subfolders ](#Create-subfolders)
 #### [ Naming the folders for Micro-frontend App ](#Naming-the-folders-for-Micro-frontend-App)
-
+- [ How to split Monolithic App into a set of Micro-frontend Apps ](#How-to-split-Monolithic-App-into-a-set-of-Micro-frontend-Apps)
+- [ Naming notes ](#Naming-notes)
 
 ## Reminder
 - **View (or ModelView)** is the structure that the WebApi service sends to and receives from the client. For each entity, the developer must create at least one view.
@@ -97,3 +98,61 @@
 
 
 ## Naming the folders for Micro frontend App
+#### How to split Monolithic App into a set of Micro frontend Apps
+- Note:
+  - The first: to generate code with micro-frontend support we should use the following batch-scripts
+    - 01101-MonoInterfaces.json
+    - 01401-MonoWebApiService.json
+    - 01421-MonoSForm.json (01421-MonoSForm.kendo.json)
+    - 01501-MonoVform.json (01501-MonoVform.kendo.json)
+    - 01503-MonoAform.json (01503-MonoAform.kendo.json)
+    - 01505-MonoUform.json (01505-MonoUform.kendo.json)
+    - 01507-MonoDform.json (01507-MonoDform.kendo.json)
+    - 01601-MonoLform.json (01601-MonoLform.kendo.json)
+    - 01961-MonoRv.json (01961-MonoRv.kendo.json)
+    - 01963-MonoRa.json (01963-MonoRa.kendo.json)
+    - 01965-MonoRu.json (01965-MonoRu.kendo.json)
+    - 01967-MonoRd.json (01967-MonoRd.kendo.json)
+    - 01969-MonoRl.json (01969-MonoRl.kendo.json)
+    - 02021-MonoRdl.json (02021-MonoRdl.kendo.json)
+    - 02031-MonoSc.json (02031-MonoSc.kendo.json)
+  - The second: Any app should have one or more DbContexts
+  - The third: Each DbContext declares one or more entities
+
+- One natural way to split is to create a separate Angular app for each DbContext.
+- But that's only half the battle:
+  - it is not bad idea to split each app into libraries:
+    - **The highest possible splitting**:
+      - For each entity and each batch-script (with a name XXXX-MonoYYY.json) create a separate library.
+      - As a result, for each entity we obtain 15 libraries or so.
+    - **More realistic splitting way**:
+      - For each DbContext create 15 libraries: one library per batch-script
+    - **Typical  splitting way**:
+      - One lib per DbContext for all entities and the following scripts
+        - 01101-MonoInterfaces.json
+      - One lib per DbContext for all entities and the following scripts 
+        - 01401-MonoWebApiService.json
+      - One lib per DbContext for all entities and the following scripts 
+        - 01421-MonoSForm.json (01421-MonoSForm.kendo.json)
+      - One lib per DbContext for all entities and the following scripts
+        - 01501-MonoVform.json (01501-MonoVform.kendo.json)
+        - 01503-MonoAform.json (01503-MonoAform.kendo.json)
+        - 01505-MonoUform.json (01505-MonoUform.kendo.json)
+        - 01507-MonoDform.json (01507-MonoDform.kendo.json)
+      - One lib per DbContext for all entities and the following scripts
+        - 01601-MonoLform.json (01601-MonoLform.kendo.json). 
+          - **Lform is not recommended for the production!!!**
+      - One lib per DbContext for all entities and the following scripts:
+        - 01961-MonoRv.json (01961-MonoRv.kendo.json)
+        - 01963-MonoRa.json (01963-MonoRa.kendo.json)
+        - 01965-MonoRu.json (01965-MonoRu.kendo.json)
+        - 01967-MonoRd.json (01967-MonoRd.kendo.json)
+        - 01969-MonoRl.json (01969-MonoRl.kendo.json)
+      - One lib per DbContext for all entities and the following scripts:
+        - 02021-MonoRdl.json (02021-MonoRdl.kendo.json)
+      - One lib per DbContext for all entities and the following scripts:
+        - 02031-MonoSc.json (02031-MonoSc.kendo.json)
+
+#### Naming notes
+- Naming approach is the same as for Monolithic App
+  - we create the subfolders in each library and name them as for monolithic app (read paragraph above).
