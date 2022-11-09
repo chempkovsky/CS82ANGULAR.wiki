@@ -120,7 +120,7 @@
   - The second: Any app should have one or more DbContexts
   - The third: Each DbContext declares one or more entities
 
-- One natural way to split is to create a separate Angular app for each DbContext.
+- **One natural way to split** is to create a separate Angular app for each DbContext.
 - But that's only half the battle:
   - it is not bad idea to split each app into libraries:
     - **The highest possible splitting**:
