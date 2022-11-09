@@ -127,7 +127,7 @@
       - As a result, for each entity we obtain 15 libraries or so.
     - **More realistic splitting way**:
       - For each DbContext create 15 libraries: one library per batch-script
-    - **Typical  splitting way**:
+    - **Typical  splitting way**: eight libraries per Dbcontext
       - One lib per DbContext for all entities and the following scripts
         - 01101-MonoInterfaces.json
       - One lib per DbContext for all entities and the following scripts 
