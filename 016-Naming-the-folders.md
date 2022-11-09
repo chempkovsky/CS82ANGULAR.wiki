@@ -11,8 +11,9 @@
 - [ How to split Monolithic App into a set of Micro-frontend Apps ](#How-to-split-Monolithic-App-into-a-set-of-Micro-frontend-Apps)
 - [ Naming notes ](#Naming-notes)
 - [ Typical splitting way ](#Typical-splitting-way)
-- [ The first Micro frontend App ](#The-first-Micro-frontend-App)
-- [ The second Micro frontend App ](#The-second-Micro-frontend-App)
+- [ The first Micro-frontend App ](#The-first-Micro-frontend-App)
+- [ The second Micro-frontend App ](#The-second-Micro-frontend-App)
+- [ Break the rules for the second Micro-frontend App ](#Break-the-rules-for-the-second-Micro-frontend-App)
 
 ## Reminder
 - **View (or ModelView)** is the structure that the WebApi service sends to and receives from the client. For each entity, the developer must create at least one view.
@@ -253,4 +254,17 @@ import '@angular/localize/init';
     - for 02152-MonoAspNetAllRdlBatch.json (02152-MonoAspNetAllRdlBatch.kendo.json)
   - `ng generate library asp-scforms`
     - there is no special scripts for asp-scforms
+
+#### Break the rules for the second Micro-frontend App
+- Talking about first Micro-frontend App
+  - If to follow the rules described above we could not apply [Module Federation](https://www.angulararchitects.io/aktuelles/the-microfrontend-revolution-module-federation-in-webpack-5/) library since the scripts below import code not from the second app but from the library
+    - 01980-R-lazy.routes.ts
+    - 02060-Rdl-lazy.routes.ts
+  - To make [Module Federation](https://www.angulararchitects.io/aktuelles/the-microfrontend-revolution-module-federation-in-webpack-5/) applicable we will generate the following scripts in some folders of the second app
+    - 02147-MonoAspNetAllRvBatch.json (02147-MonoAspNetAllRvBatch.kendo.json)
+    - 02148-MonoAspNetAllRaBatch.json (02148-MonoAspNetAllRaBatch.kendo.json)
+    - 02149-MonoAspNetAllRuBatch.json (02149-MonoAspNetAllRuBatch.kendo.json)
+    - 02150-MonoAspNetAllRdBatch.json (02150-MonoAspNetAllRdBatch.kendo.json)
+    - 02151-MonoAspNetAllRlBatch.json (02151-MonoAspNetAllRlBatch.kendo.json)
+    - 02152-MonoAspNetAllRdlBatch.json (02152-MonoAspNetAllRdlBatch.kendo.json)
 
