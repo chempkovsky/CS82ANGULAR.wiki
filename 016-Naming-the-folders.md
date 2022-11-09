@@ -169,7 +169,7 @@
   - `ng generate library phonebook-rdlforms`
   - `ng generate library phonebook-scforms`
 - After creating we remove all files in the 'src/lib'-subfolders
-- Modify each 'src/lib/public-api.ts'-file as follows:
+- Modify each 'src/public-api.ts'-file as follows:
 
 ````
 /*
@@ -177,3 +177,24 @@
  */
 import '@angular/localize/init';
 ````
+
+- Under 'src/lib'-folder of each library we create the following subfolders
+  - phbk-phone-type
+  - phbk-enterprise
+  - phbk-division
+  - phbk-employee
+  - phbk-phone
+  - lpd-division
+  - lpr-division01
+  - lpr-division02
+  - lpd-emp-last-name
+  - lpd-emp-first-name
+  - lpd-emp-second-name
+  - lpr-employee01
+  - lpr-employee02
+  - lpd-phone
+  - lpr-phone01
+  - lpr-phone02
+  - lpr-phone03
+  - lpr-phone04
+
