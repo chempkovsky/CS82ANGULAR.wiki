@@ -1,12 +1,14 @@
 #### [ Reminder ](#Reminder)
 #### [ Notes ](#Notes)
-#### [ Naming the folders ](#Naming-the-folders)
+#### [ Naming the folders for Monolithic App ](#Naming-the-folders-for-Monolithic-App)
 - [ Run JavaScripts Wizard ](#Run-JavaScripts-Wizard)
 - [ First page of the Wizard ](#First-page-of-the-Wizard)
 - [ Second page of the Wizard ](#Second-page-of-the-Wizard)
 - [ Third page of the Wizard ](#Third-page-of-the-Wizard)
 - [ Fourth page of the Wizard ](#Fourth-page-of-the-Wizard)
 - [ Create subfolders ](#Create-subfolders)
+#### [ Naming the folders for Micro-frontend App ](#Naming-the-folders-for-Micro-frontend-App)
+
 
 ## Reminder
 - **View (or ModelView)** is the structure that the WebApi service sends to and receives from the client. For each entity, the developer must create at least one view.
@@ -20,7 +22,7 @@
   - `src/app/services`
 - before generating Angular typescript classes for each `ModelView` we need to create subfolders for them. This article is devoted to the simple method of naming such a folders.
 
-## Naming the folders
+## Naming the folders for Monolithic App
 #### Run JavaScripts Wizard
 - To name the folder
   - Run Visual Studio and Open `PhonebookSolution` solution
@@ -92,3 +94,6 @@
 
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki16s06.png)
 </details>
+
+
+## Naming the folders for Micro frontend App
