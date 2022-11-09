@@ -257,7 +257,7 @@ import '@angular/localize/init';
 
 #### Break the rules for the second Micro-frontend App
 - Talking about first Micro-frontend App
-  - If to follow the rules described above we could not apply [Module Federation](https://www.angulararchitects.io/aktuelles/the-microfrontend-revolution-module-federation-in-webpack-5/) library since the scripts below import code not from the second app but from the library
+  - If to follow the rules described above we could not apply [Module Federation](https://www.angulararchitects.io/aktuelles/the-microfrontend-revolution-module-federation-in-webpack-5/) library since the scripts below import code not from the second app but from the "asp-libraries" (asp-interfaces, asp-services, ..., asp-rdlforms)
     - 01980-R-lazy.routes.ts
     - 02060-Rdl-lazy.routes.ts
   - To make [Module Federation](https://www.angulararchitects.io/aktuelles/the-microfrontend-revolution-module-federation-in-webpack-5/) applicable we will generate the following scripts in some folders of the second app
