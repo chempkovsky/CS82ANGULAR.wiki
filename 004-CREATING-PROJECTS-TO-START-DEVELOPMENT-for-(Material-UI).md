@@ -19,7 +19,7 @@
   - [ Creating Angular project for Monolithic App ](#Creating-Angular-project-for-Monolithic-App)
   - [ Creating Angular project for Micro-frontend App ](#Creating-Angular-project-for-Micro-frontend-App)
 - [ Add angular Monolithic App project to the solution ](#Add-angular-Monolithic-App-project-to-the-solution)
-- [ Add angular Micro-frontend App project to the solution ](#Add-angular-Micro-frontend-project-to-the-solution)
+- [ Add angular Micro frontend App project to the solution ](#Add-angular-Micro-frontend-App-project-to-the-solution)
 #### [ Modeling Time Structures and Build Time Structures ](#Modeling-Time-Structures-and-Build-Time-Structures)
 
 ### Organizing folders
