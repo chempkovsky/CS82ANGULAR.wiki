@@ -11,6 +11,8 @@
 - [ How to split Monolithic App into a set of Micro-frontend Apps ](#How-to-split-Monolithic-App-into-a-set-of-Micro-frontend-Apps)
 - [ Naming notes ](#Naming-notes)
 - [ Typical splitting way ](#Typical-splitting-way)
+- [ The first Micro frontend App ](#The-first-Micro-frontend-App)
+- [ The second Micro frontend App ](#The-second-Micro-frontend-App)
 
 ## Reminder
 - **View (or ModelView)** is the structure that the WebApi service sends to and receives from the client. For each entity, the developer must create at least one view.
@@ -200,3 +202,16 @@ import '@angular/localize/init';
   - lpr-phone03
   - lpr-phone04
 
+#### The first Micro frontend App
+- in the [paragraph](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#creating-angular-project-for-micro-frontend-app) we described creation of the `AngularPhonebook`-application.
+  - according to [ Typical splitting way paragraph ](#Typical-splitting-way) we do not use the folders of `AngularPhonebook`-application to generate typescript classes.
+  - there are two scripts which will be used to modify the files of `AngularPhonebook`-application
+    - 01980-R-lazy.routes.ts
+    - 02060-Rdl-lazy.routes.ts
+  - the generated code by these two scripts above should be copied into
+    - `src/app/app-routing.module.ts`
+    - `src/app/app.component.html` (or `src/app/app.component.ts`)
+
+#### The second Micro frontend App
+- Please read the article ["109 Security: All Views of the app"](https://github.com/chempkovsky/CS82ANGULAR/wiki/109-Security:-All-Views-of-the-app).
+  - we have the second DbContext, which is used to manage users, roles, permissions and so on.
