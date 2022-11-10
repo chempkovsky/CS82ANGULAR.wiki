@@ -2,6 +2,9 @@
 - [ Reading ](#Reading)
 - [ What we are going to create ](#What-we-are-going-to-create)
 - [ Create Angular Repository ](#Create-Angular-Repository)
+- [ AngularPhonebook app ](#AngularPhonebook-app)
+  - [ Create AngularPhonebook app ](#Create-AngularPhonebook-app)
+  - [ common-modules library ](#common-modules-library)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -11,15 +14,56 @@
 - [Naming the folders for Micro frontend App](https://github.com/chempkovsky/CS82ANGULAR/wiki/016-Naming-the-folders#naming-the-folders-for-micro-frontend-app)
 
 ### What we are going to create
+- We continue to work with the server side created for monolithic app. Suppose our Visual Studio 22 solution is in the folder:
+````
+E:\Development\PhonebookSolution\
+````
 - according to the [rules](https://github.com/chempkovsky/CS82ANGULAR/wiki/016-Naming-the-folders#naming-the-folders-for-micro-frontend-app) we are going to create two apps
-  - **AngularPhonebook** for DbContext=**PhbkDbContext**
-  - **AngularAsp** for DbContext=**aspnetchckdbcontext**
+  - **AngularPhonebook** for DbContext=[PhbkDbContext](https://github.com/chempkovsky/CS82ANGULAR/wiki/009-Create(modify)-DBContext-for-the-first-entity-(PhoneType)#second-page-of-dbcontext-wizard). It will play the of **Module Federation Shell**.
+    - We will place all the generated code for this application in a set of separate libraries.
+    - The only app project files that will change:
+      - `src/app/app-routing.module.ts` 
+      - `src/app/app.component.ts`   
+      - `src/app/app.component.txt`   
+  - **AngularAsp** for DbContext=[aspnetchckdbcontext](https://github.com/chempkovsky/CS82ANGULAR/wiki/104-Security:-Server-Side-Authorization.-Entities-and-DbContext.#batch-actions-dialog-for-dbcontext). It will play the of **Module Federation Remote**.
+    - According to the [note](https://github.com/chempkovsky/CS82ANGULAR/wiki/016-Naming-the-folders#break-the-rules-for-the-second-micro-frontend-app) not all generated code for this application we will place in a set of separate libraries.
 
 ### Create Angular Repository
 - run windows terminal, **cd** the drive and folder you like
-  - our choice was `E:\`
+  - our choice was `E:\Development\PhonebookSolution\`
 - run the command
 ````
-ng new test-lib --no-create-application
-cd test-lib
+ng new AngularMatPhonebookSolution --no-create-application
+cd AngularMatPhonebookSolution
 ````
+- It will create mono-repo project with one special subfolder = **projects**
+  - import **projects**-subfolder into the solution. [Read instruction here](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#add-angular-micro-frontend-app-project-to-the-solution)
+
+### AngularPhonebook app
+#### Create AngularPhonebook app
+- the `ng generate application AngularPhonebook`-command is not enough
+- please read the [Paragraph with instructions](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#creating-angular-project-for-micro-frontend-app)
+
+#### common modules library
+- run windows terminal, **cd** the folder of the mono-repo project. 
+  - In our case, we have `E:\Development\PhonebookSolution\AngularMatPhonebookSolution`
+- run the command
+````
+ng generate library common-modules
+````
+- After creating we 
+  - remove all files in the 'projects/common-modules/src/lib'-subfolders
+  - modify 'projects/common-modules/src/public-api.ts'-file as follows:
+````
+/*
+ * Public API Surface of common-auth
+ */
+import '@angular/localize/init';
+````
+- From inside Visual Studio 2022 repeat the steps like those of the paragraph [00000 ContextLevelBatch](https://github.com/chempkovsky/CS82ANGULAR/wiki/012.1-Auxiliary-Angular-Typescript-Classes-Material-UI#00000-contextlevelbatch)
+  - right click the 'projects/common-modules/src/lib'-folder
+  - run JavaScripts Wizard
+  - select `PhbkDbContext`-dbcontext
+  - run **context level** batch with a name:
+    - `00001-ContextLevelMonoCommonModulesBatch.json` (or `00001-ContextLevelMonoCommonModulesBatch.kendo.json`)
+  - **Note:** The script generates the code and modifies 'projects/common-modules/src/public-api.ts'-file
