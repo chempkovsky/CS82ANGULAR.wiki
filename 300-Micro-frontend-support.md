@@ -357,5 +357,5 @@ ng generate library phonebook-rdlforms
 - read the article [015 Preparing projects for application launch](https://github.com/chempkovsky/CS82ANGULAR/wiki/015-Preparing-projects-for-application-launch)
 - run the app
 ````
-ng serve --project=AngularPhonebook
+ng serve --project=AngularPhonebook -o
 ````
