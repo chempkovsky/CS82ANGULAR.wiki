@@ -37,7 +37,8 @@
   - [ Try to launch Angular App app ](#Try-to-launch-Angular-App-app)
   - [ Generate routes for AngularAsp app ](#Generate-routes-for-AngularAsp-app)
   - [ AngularAsp application launch ](#AngularAsp-application-launch)
-
+- [ Add module-federation support for AngularPhonebook ](#Add-module-federation-support-for-AngularPhonebook)
+  - [ Modify webpack.config.js ](#Modify-webpack.config.js)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -553,3 +554,32 @@ ng serve --project=AngularAsp -o
 
 #### AngularAsp application launch
 - read the article [015 Preparing projects for application launch](https://github.com/chempkovsky/CS82ANGULAR/wiki/015-Preparing-projects-for-application-launch)
+
+### Add module-federation support for AngularPhonebook
+- run the command
+````
+ng add @angular-architects/module-federation --project AngularPhonebook --port 4200 --type dynamic-host
+````
+- modify `projects\angular-phonebook\src\assets\mf.manifest.json` 
+  - "angularAsp" must be replaced with "AngularAsp"
+````
+{
+	"AngularAsp": "http://localhost:4201/remoteEntry.js"
+}
+````
+#### Modify webpack.config.js
+- open both files
+  - `projects\angular-phonebook\webpack.config.js`
+  - `projects\angular-asp\webpack.config.js`
+- add `sharedMappings` as follows:
+````
+module.exports = withModuleFederationPlugin({
+
+...
+
+  sharedMappings: ['common-modules','common-interfaces','common-services','common-formatters','common-components','common-auth',
+  'asp-interfaces', 'asp-services', 'asp-sforms', 'asp-updforms'],
+});
+````
+
+
