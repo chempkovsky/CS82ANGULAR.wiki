@@ -39,6 +39,9 @@
   - [ AngularAsp application launch ](#AngularAsp-application-launch)
 - [ Add module-federation support for AngularPhonebook ](#Add-module-federation-support-for-AngularPhonebook)
   - [ Modify webpack.config.js ](#Modify-webpack-config-js)
+  - [ Generate additional routes for AngularPhonebook app ](#Generate-additional-routes-for-AngularPhonebook-app)
+  - [ Modify global service ](#Modify-global-service)
+  - [ module-federation applications launch ](#module-federation-applications-launch)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -582,4 +585,68 @@ module.exports = withModuleFederationPlugin({
 });
 ````
 
+#### Generate additional routes for AngularPhonebook app
+- From inside Visual Studio 2022 
+  - right click the 'projects/angular-phonebook/src/app'-folder
+  - run JavaScripts Wizard
+  - select `aspnetchckdbcontext`-dbcontext !!! (not PhbkDbContext!!!)
+  - for the following ModelViews
+    - aspnetmodelView
+    - aspnetroleView
+    - aspnetuserView 
+  - run the following scripts
+    - `01980-R-lazy.routes.ts/r-lazy.routes.ts.t4`
+    - `02060-Rdl-lazy.routes.ts/rdl-lazy.routes.ts.t4`
+  - modify the following files with the generated data
+    - `projects\angular-phonebook\src\app\app-routing.module.ts`
+    - `projects\angular-phonebook\src\app\app.component.html`
 
+#### Modify global service
+- open the `projects\common-services\src\lib\app-glbl-settings.service.ts`-file
+- modify `getWebApiPrefix`-method as follows
+````
+    public getWebApiPrefix(vwNm: string): string {
+        let reslt: string = '';
+        if(!(vwNm === null)) {
+                //
+                // here: defining url by ViewName
+                //
+
+                if (vwNm === 'LpdDivisionView' || vwNm === 'LprDivision01View' || vwNm === 'LprDivision02View') {
+                  reslt = this._settings.config.divisionLpWebApi;
+                } else if (vwNm === 'LpdEmpLastNameView' || vwNm === 'LpdEmpFirstNameView' || vwNm === 'LpdEmpSecondNameView' || vwNm === 'LprEmployee01View' || vwNm === 'LprEmployee02View' ) {
+                    reslt = this._settings.config.employeeLpWebApi;
+                } else if (vwNm === 'LpdPhoneView' || vwNm === 'LprPhone01View' || vwNm === 'LprPhone02View' || vwNm === 'LprPhone03View' || vwNm === 'LprPhone04View' ) {
+                    reslt = this._settings.config.phoneLpWebApi;
+                } else {
+                  reslt = this._settings.config.webApiUrl;
+                }
+                //reslt =  this._settings.config.webApiUrl; // 'https://localhost:7148/';
+        }
+        return reslt;
+    } 
+````
+- read the [paragraph](https://github.com/chempkovsky/CS82ANGULAR/wiki/048-Angular-project-configuration-for-Lookup-resource-Web-Api#config-of-the-angular-project) first
+- modify `projects\angular-asp\src\assets\app-config.json`-file: 
+  - set correct ports
+  - the last `/`-symbol of the addresses is important
+````
+{
+    "webApiUrl": "https://localhost:7163/",
+    "securityUrl": "https://localhost:7163/",
+    "permissionWebApi": "https://localhost:7163/",
+    "divisionLpWebApi": "https://localhost:7079/",
+    "employeeLpWebApi": "https://localhost:7079/",
+    "phoneLpWebApi": "https://localhost:7079/"
+}
+````
+- rebuild `common-services`
+  - run the command
+````
+ng build --project common-services
+````
+
+#### module federation applications launch
+- with Visual studio start WebApi services
+- start AngularAsp with a command: `ng serve --project=AngularAsp -o`
+- start AngularPhonebook with a command: `ng serve --project=AngularPhonebook -o`
