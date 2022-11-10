@@ -15,6 +15,7 @@
   - [ Localize note ](#localize-note)
   - [ run app ](#run-app)
   - [ Create phonebook-interfaces library ](#Create-phonebook-interfaces-library)
+  - [ Create phonebook-services library ](#Create-phonebook-services-library)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -154,6 +155,7 @@ ng serve --project=AngularPhonebook -o
 - make sure, navigation works to *login*, *logout*, ..., *home*.
 
 #### Create phonebook interfaces library
+- run the command
 ````
 ng generate library phonebook-interfaces
 ````
@@ -166,3 +168,40 @@ ng generate library phonebook-interfaces
  */
 import '@angular/localize/init';
 ````
+- create `projects/phonebook-interfaces/src/lib/lpd-division`-subfolder
+  - right click `projects/phonebook-interfaces/src/lib/lpd-division`-subfolder
+  - run JavaScripts Wizard
+    - select PhbkDbContext
+    - for select `lpd-division-view`
+    - run `01101-MonoInterfaces.json`-batch
+- repeat with
+  - `lpd-emp-first-name`, `lpd-emp-first-name-view` and `01101-MonoInterfaces.json`
+  - `lpd-emp-last-name`, `lpd-emp-last-name-view` and `01101-MonoInterfaces.json`
+  - `lpd-emp-second-name`, `lpd-emp-second-name-view` and `01101-MonoInterfaces.json`
+  - `lpd-phone`, `lpd-phone-view` and `01101-MonoInterfaces.json`
+  - `lpr-division01`, `lpr-division01-view` and `01101-MonoInterfaces.json`
+  - `lpr-division02`, `lpr-division02-view` and `01101-MonoInterfaces.json`
+  - `lpr-employee01`, `lpr-employee01-view` and `01101-MonoInterfaces.json`
+  - `lpr-employee02`, `lpr-employee02-view` and `01101-MonoInterfaces.json`
+  - `lpr-phone01`, `lpr-phone01-view` and `01101-MonoInterfaces.json`
+  - `lpr-phone02`, `lpr-phone02-view` and `01101-MonoInterfaces.json`
+  - `lpr-phone03`, `lpr-phone03-view` and `01101-MonoInterfaces.json`
+  - `lpr-phone04`, `lpr-phone04-view` and `01101-MonoInterfaces.json`
+  - `phbk-division`, `phbk-division-view` and `01101-MonoInterfaces.json`
+  - `phbk-employee`, `phbk-employee-view` and `01101-MonoInterfaces.json`
+  - `phbk-enterprise`, `phbk-enterprise-view` and `01101-MonoInterfaces.json`
+  - `phbk-phone`, `phbk-phone-view` and `01101-MonoInterfaces.json`
+  - `phbk-phone-type`, `phbk-phone-type-view` and `01101-MonoInterfaces.json`
+
+- run the command
+````
+ng build --project=phonebook-interfaces
+````
+
+#### Create phonebook services library
+- run the command
+````
+ng generate library phonebook-services
+````
+- Repeat the steps described for `common-interfaces`-library, but run the script
+  - `01401-MonoWebApiService.json`
