@@ -458,5 +458,61 @@ ng generate library asp-updforms
     - Some generated components reference other ones which can not be ready for the first time. So some components will be generated with errors after the first pass. (This is why generators do not throw an exceptions. Any errors will be written as a comments.) After the second pass all should be fine.
 
 #### Try to launch Angular App app
+- run the command
+````
+ng serve --project=AngularAsp -o
+````
+- the response shows the errors
+````
+....
+Build at: 2022-11-10T19:27:27.698Z - Hash: c9f126d23b37541f - Time: 33961ms
 
+./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-ra-lazy.routing.module.ts - Error: Module build failed (from ./node_modules/@ngtools/webpack/src/ivy/index.js):
+Error: E:\Development\PhonebookSolution\AngularMatPhonebookSolution\projects\angular-asp\src\app\components\aspnetmodel-view\aspnetmodel-view-ra-lazy.routing.module.ts is missing from the TypeScript compilation. Please make sure it is in your tsconfig via the 'files' or 'include' property.
 
+./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-ra.module.ts - Error: Module build failed (from ./node_modules/@ngtools/webpack/src/ivy/index.js):      
+Error: E:\Development\PhonebookSolution\AngularMatPhonebookSolution\projects\angular-asp\src\app\components\aspnetmodel-view\aspnetmodel-view-ra.module.ts is missing from the TypeScript compilation. Please make sure it is in your tsconfig via the 'files' or 'include' property.
+
+./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-ra.routing.module.ts - Error: Module build failed (from ./node_modules/@ngtools/webpack/src/ivy/index.js):
+Error: E:\Development\PhonebookSolution\AngularMatPhonebookSolution\projects\angular-asp\src\app\components\aspnetmodel-view\aspnetmodel-view-ra.routing.module.ts is missing from the TypeScript compilation. Please make sure it is in your tsconfig via the 'files' or 'include' property.
+
+./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-rd-lazy.routing.module.ts - Error: Module build failed (from ./node_modules/@ngtools/webpack/src/ivy/index.js):
+Error: E:\Development\PhonebookSolution\AngularMatPhonebookSolution\projects\angular-asp\src\app\components\aspnetmodel-view\aspnetmodel-view-rd-lazy.routing.module.ts is missing from the TypeScript compilation. Please make sure it is in your tsconfig via the 'files' or 'include' property.
+
+./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-rd.module.ts - Error: Module build failed (from ./node_modules/@ngtools/webpack/src/ivy/index.js):      
+Error: E:\Development\PhonebookSolution\AngularMatPhonebookSolution\projects\angular-asp\src\app\components\aspnetmodel-view\aspnetmodel-view-rd.module.ts is missing from the TypeScript compilation. Please make sure it is in your tsconfig via the 'files' or 'include' property.
+
+./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-rd.routing.module.ts - Error: Module build failed (from ./node_modules/@ngtools/webpack/src/ivy/index.js):
+Error: E:\Development\PhonebookSolution\AngularMatPhonebookSolution\projects\angular-asp\src\app\components\aspnetmodel-view\aspnetmodel-view-rd.routing.module.ts is missing from the TypeScript compilation. Please make sure it is in your tsconfig via the 'files' or 'include' property.
+
+....
+````
+
+- open the `projects\angular-asp\webpack.config.js` file and comment all the lines inside `exposes: { ... }` declaration
+````
+...
+
+name: 'AngularAsp',
+  exposes: {
+/*
+    "./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-rdl-lazy.routing.module": "./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-rdl-lazy.routing.module",
+    "./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-rv-lazy.routing.module": "./projects/angular-asp/src/app/components/aspnetmodel-view/aspnetmodel-view-rv-lazy.routing.module",
+
+...
+
+    "./projects/angular-asp/src/app/components/aspnetusermask-view/aspnetusermask-view-rdl.routing.module": "./projects/angular-asp/src/app/components/aspnetusermask-view/aspnetusermask-view-rdl.routing.module",
+    "./projects/angular-asp/src/app/components/aspnetusermask-view/aspnetusermask-view-rdl-lazy.routing.module": "./projects/angular-asp/src/app/components/aspnetusermask-view/aspnetusermask-view-rdl-lazy.routing.module"
+*/
+  },
+  shared: {
+    ...shareAll({ singleton: true, strictVersion: true, requiredVersion: 'auto' }),
+  },
+
+...
+````
+
+- run the command again
+````
+ng serve --project=AngularAsp -o
+````
+- our app starts without errors
