@@ -10,8 +10,8 @@
   - [ Create common-formatters library ](#Create-common-formatters-library)
   - [ Create common-components library ](#Create-common-components-library)
   - [ Create common-auth library ](#Create-common-auth-library)
-  - [ Generate AssetsFolderData script ](#Generate-AssetsFolderData-script)
-  - [ Generate appCompAndModule script ](#Generate-appCompAndModule-script)
+  - [ Run AssetsFolderData script ](#Run-AssetsFolderData-script)
+  - [ Run appCompAndModule script ](#Run-appCompAndModule-script)
   - [ Localize note ](#localize-note)
   - [ run app ](#run-app)
   - [ Create phonebook-interfaces library ](#Create-phonebook-interfaces-library)
@@ -23,7 +23,12 @@
   - [ Create phonebook-rdlforms library ](#Create-phonebook-rdlforms-library)
   - [ Generate routes for AngularPhonebook app ](#Generate-routes-for-AngularPhonebook-app)
   - [ AngularPhonebook application launch ](#AngularPhonebook-application-launch)
-
+- [ AngularAsp app ](#AngularAsp-app)
+  - [ Create AngularAsp app ](#Create-AngularAsp-app)
+  - [ Shared libs ](#Shared-libs)
+  - [ Run AssetsFolderData script for AngularAsp ](#Run-AssetsFolderData-script-for-AngularAsp)
+  - [ Run appCompAndModule script for AngularAsp ](#Run-appCompAndModule-script-for-AngularAsp)
+  - [ Add module-federation support for AngularAsp ](#Add-module-federation-support-for-AngularAsp)
 
 
 ## Steps required to accomplish the task
@@ -131,7 +136,7 @@ ng generate library common-auth
   - `00201-ContextLevelMonoCommonAuth.json`(or `00201-ContextLevelMonoCommonAuth.kendo.json`)
 
 
-#### Generate AssetsFolderData script
+#### Run AssetsFolderData script
 - Repeat the steps of the [paragraph](https://github.com/chempkovsky/CS82ANGULAR/wiki/012.1-Auxiliary-Angular-Typescript-Classes-Material-UI#00010-AssetsFolderData)
   - From inside Visual Studio 2022 
     - right click the 'projects/AngularPhonebook/src/app'-folder
@@ -140,7 +145,7 @@ ng generate library common-auth
     - generate the script
       - `00010-AssetsFolderData.json`
 
-#### Generate appCompAndModule script
+#### Run appCompAndModule script
 - Repeat the steps of the [paragraph](https://github.com/chempkovsky/CS82ANGULAR/wiki/012.1-Auxiliary-Angular-Typescript-Classes-Material-UI#00010-AssetsFolderData)
   - From inside Visual Studio 2022 
     - right click the 'projects/AngularPhonebook/src/app'-folder
@@ -358,4 +363,26 @@ ng generate library phonebook-rdlforms
 - run the app
 ````
 ng serve --project=AngularPhonebook -o
+````
+### AngularAsp app
+#### Create AngularAsp app
+- the `ng generate application AngularAsp`-command is not enough
+- please read the [Paragraph with instructions](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#creating-angular-project-for-micro-frontend-app)
+
+#### Shared libs
+- We do not need to generate second copy of the `common-xxxx`-libraries
+  - Instead 
+    - Open 'PhBkContext.PhBkContext.csproj.PhBkContext.PhBk.PhbkDbContext.json' and copy `"CommonStaffs": [...]`-array
+    - Open `PhBkContext.PhBkContext.csproj.PhBkContext.Auth.aspnetchckdbcontext.json` and replace `"CommonStaffs": [...]`-array with "CommonStaffs": [...]`-array of the 'PhBkContext.PhBkContext.csproj.PhBkContext.PhBk.PhbkDbContext.json'
+    
+#### Run AssetsFolderData script for AngularAsp
+- repeat the steps described in the [paragraph](#Run-AssetsFolderData-script). Please use `aspnetchckdbcontext`-Dbcontext.
+
+#### Run appCompAndModule script for AngularAsp
+- repeat the steps described in the [paragraph](#Run-appCompAndModule-script). Please use `aspnetchckdbcontext`-Dbcontext.
+
+#### Add module federation support for AngularAsp
+- run the command:
+````
+ng add @angular-architects/module-federation --project AngularAsp --port 4201 --type remote
 ````
