@@ -61,7 +61,7 @@ E:\Development\PhonebookSolution\
     - The only app project files that will change:
       - `src/app/app-routing.module.ts` 
       - `src/app/app.component.ts`   
-      - `src/app/app.component.txt`   
+      - `src/app/app.component.html`   
   - **AngularAsp** for DbContext=[aspnetchckdbcontext](https://github.com/chempkovsky/CS82ANGULAR/wiki/104-Security:-Server-Side-Authorization.-Entities-and-DbContext.#batch-actions-dialog-for-dbcontext). It will play the of **Module Federation Remote**.
     - According to the [note](https://github.com/chempkovsky/CS82ANGULAR/wiki/016-Naming-the-folders#break-the-rules-for-the-second-micro-frontend-app) not all generated code for this application we will place in a set of separate libraries.
 
