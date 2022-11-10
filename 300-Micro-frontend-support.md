@@ -36,6 +36,7 @@
   - [ Generate navigation aware components ](#Generate-navigation-aware-components)
   - [ Try to launch Angular App app ](#Try-to-launch-Angular-App-app)
   - [ Generate routes for AngularAsp app ](#Generate-routes-for-AngularAsp-app)
+  - [ AngularAsp application launch ](#AngularAsp-application-launch)
 
 
 ## Steps required to accomplish the task
@@ -459,6 +460,18 @@ ng generate library asp-updforms
     - Some generated components reference other ones which can not be ready for the first time. So some components will be generated with errors after the first pass. (This is why generators do not throw an exceptions. Any errors will be written as a comments.) After the second pass all should be fine.
 
 #### Try to launch Angular App app
+- Build all the libraries. The build order is important:
+  - common-modules
+  - common-interfaces
+  - common-services
+  - common-formatters
+  - common-components
+  - common-auth
+  - asp-interfaces
+  - asp-services
+  - asp-sforms
+  - asp-updforms
+
 - run the command
 ````
 ng serve --project=AngularAsp -o
@@ -537,3 +550,6 @@ ng serve --project=AngularAsp -o
 ng serve --project=AngularAsp -o
 ````
 - our app starts without errors
+
+#### AngularAsp application launch
+- read the article [015 Preparing projects for application launch](https://github.com/chempkovsky/CS82ANGULAR/wiki/015-Preparing-projects-for-application-launch)
