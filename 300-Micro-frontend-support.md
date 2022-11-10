@@ -29,6 +29,11 @@
   - [ Run AssetsFolderData script for AngularAsp ](#Run-AssetsFolderData-script-for-AngularAsp)
   - [ Run appCompAndModule script for AngularAsp ](#Run-appCompAndModule-script-for-AngularAsp)
   - [ Add module-federation support for AngularAsp ](#Add-module-federation-support-for-AngularAsp)
+  - [ Create asp-interfaces library ](#Create-asp-interfaces-library)
+  - [ Create asp-services library ](#Create-asp-services-library)
+  - [ Create asp-sforms library ](#Create-asp-sforms-library)
+  - [ Create asp-updforms library ](#Create-asp-updforms-library)
+  - [ Generate navigation aware components ](#Generate-navigation-aware-components)
 
 
 ## Steps required to accomplish the task
@@ -386,3 +391,71 @@ ng serve --project=AngularPhonebook -o
 ````
 ng add @angular-architects/module-federation --project AngularAsp --port 4201 --type remote
 ````
+#### Create asp interfaces library
+- run the command
+````
+ng generate library asp-interfaces
+````
+- After creating we 
+  - remove all files in the 'projects/asp-interfaces/src/lib'-subfolders
+  - modify 'projects/asp-interfaces/src/public-api.ts'-file as follows:
+````
+/*
+ * 
+ */
+import '@angular/localize/init';
+````
+- From inside Visual Studio 2022 
+  - right click the 'projects/asp-interfaces/src/lib'-folder
+  - run JavaScripts Wizard
+  - select `aspnetchckdbcontext`-dbcontext
+  - select `aspnetmodel-view`-ViewModel
+  - run `02140-MonoAspNetAllInterfacesBatch.json`-batch script
+
+#### Create asp services library
+- run the command
+````
+ng generate library asp-services
+````
+- Repeat the steps described for `asp-interfaces`-library, but run the script
+  - `02141-MonoAspNetAllWebApiServicesBatch.json`
+
+#### Create asp sforms library
+- run the command
+````
+ng generate library asp-sforms
+````
+- Repeat the steps described for `asp-interfaces`-library, but run the script
+  - `02142-MonoAspNetAllSFormsBatch.json` (or `02142-MonoAspNetAllSFormsBatch.kendo.json`)
+
+#### Create asp updforms library
+- run the command
+````
+ng generate library asp-updforms
+````
+- Repeat the steps described for `asp-interfaces`-library, but run the scripts
+  - `02143-MonoAspNetAllVformsBatch.json` (or `02143-MonoAspNetAllVformsBatch.kendo.json`)
+  - `02144-MonoAspNetAllAformsBatch.json` (or `02144-MonoAspNetAllAformsBatch.kendo.json`)
+  - `02145-MonoAspNetAllUformsBatch.json` (or `02145-MonoAspNetAllUformsBatch.kendo.json`)
+  - `02146-MonoAspNetAllDformsBatch.json` (or `02146-MonoAspNetAllDformsBatch.kendo.json`)
+
+#### Generate navigation aware components
+- Please read [Break the rules for the second Micro-frontend App](https://github.com/chempkovsky/CS82ANGULAR/wiki/016-Naming-the-folders#break-the-rules-for-the-second-micro-frontend-app) paragraph.
+- From inside Visual Studio 2022 
+  - right click the 'projects/angular-asp/src/app'-folder
+  - run JavaScripts Wizard
+  - select `aspnetchckdbcontext`-dbcontext
+  - select `aspnetmodel-view`-ViewModel
+  - run the following scripts
+   - `02147-MonoAspNetAllRvBatch.json` (or `02147-MonoAspNetAllRvBatch.kendo.json`)
+   - `02148-MonoAspNetAllRaBatch.json` (or `02148-MonoAspNetAllRaBatch.kendo.json`)
+   - `02149-MonoAspNetAllRuBatch.json` (or `02149-MonoAspNetAllRuBatch.kendo.json`)
+   - `02150-MonoAspNetAllRdBatch.json` (or `02150-MonoAspNetAllRdBatch.kendo.json`)
+   - `02151-MonoAspNetAllRlBatch.json` (or `02151-MonoAspNetAllRlBatch.kendo.json`)
+   - `02152-MonoAspNetAllRdlBatch.json` (or `02152-MonoAspNetAllRdlBatch.kendo.json`)
+  - run the scripts above second time in the same order. 
+    - Some generated components reference other ones which can not be ready for the first time. So some components will be generated with errors after the first pass. (This is why generators do not throw an exceptions. Any errors will be written as a comments.) After the second pass all should be fine.
+
+
+
+
