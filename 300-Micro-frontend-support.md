@@ -21,6 +21,9 @@
   - [ Create phonebook-lforms library ](#Create-phonebook-lforms-library)
   - [ Create phonebook-rlforms library ](#Create-phonebook-rlforms-library)
   - [ Create phonebook-rdlforms library ](#Create-phonebook-rdlforms-library)
+  - [ Generate routes for AngularPhonebook app ](#Generate-routes-for-AngularPhonebook-app)
+  - [ AngularPhonebook application launch ](#AngularPhonebook-application-launch)
+
 
 
 ## Steps required to accomplish the task
@@ -290,3 +293,69 @@ ng generate library phonebook-rdlforms
   - `phbk-enterprise-view`
   - `phbk-phone-type`
 
+#### Generate routes for AngularPhonebook app
+- Next steps must be applied for the following views:
+  - `phbk-phone-view`
+  - `phbk-division-view`
+  - `phbk-employee-view`
+  - `phbk-enterprise-view`
+  - `phbk-phone-type`
+
+- From inside Visual Studio 2022 
+  - right click `projects/angular-phonebook/src/app`-folder
+  - run JavaScripts Wizard
+  - select `PhbkDbContext`-dbcontext
+  - select the view from the list above
+  - run `01980-R-lazy.routes.ts/r-lazy.routes.ts.t4` which is not the batch script.
+    - do not save the file but copy generated code and paste into `const routes: Routes = [...]`-array of the `projects/angular-phonebook/src/app/app-routing.module.ts`
+    - read the instruction at the beginning of the generated code
+      - here is an example:
+````
+//
+// How to use:
+//  1.
+//  <li [ngbNavItem] > <a ngbNavLink [routerLink]="['PhbkPhoneTypeView']" routerLinkActive="active">List of Phone Types</a>/li>                  
+//  2.
+//  <a mat-list-item [routerLink]="['PhbkPhoneTypeView']" routerLinkActive="active">List of Phone Types</a>
+//  3.
+//  mainMenuItems: Array<{id?: number | string, parentId?: number | string, text?: string, icon?: string, disabled?: boolean, selected?: boolean, separator?: boolean, path?: string}> = [
+//      { text: "Home", icon: "k-i-home", selected: false, path: "/home" },
+//      ...
+//      { text: "List of Phone Types", icon: "k-i-grid", selected: false, path: 'PhbkPhoneTypeView' },
+//      ...
+//  // never leave separator as the last element of an array
+//  //      { separator: true },
+//  ]
+//
+//
+// 2. Do not save this file.
+//
+// Copy generated paths and insert into "const routes: Routes = [...] "-array
+// const routes: Routes = [
+//  ...
+
+````
+
+- Repeat the steps above with `02060-Rdl-lazy.routes.ts/rdl-lazy.routes.ts.t4`, which is not a batch script.
+
+
+#### AngularPhonebook application launch
+- Build all the libraries. The build order is important:
+  - common-modules
+  - common-interfaces
+  - common-services
+  - common-formatters
+  - common-components
+  - common-auth
+  - phonebook-interfaces
+  - phonebook-services
+  - phonebook-scforms
+  - phonebook-updforms
+  - phonebook-lforms
+  - phonebook-rlforms
+  - phonebook-rdlforms
+- read the article [015 Preparing projects for application launch](https://github.com/chempkovsky/CS82ANGULAR/wiki/015-Preparing-projects-for-application-launch)
+- run the app
+````
+ng serve --project=AngularPhonebook
+````
