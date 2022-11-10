@@ -4,7 +4,7 @@
 - [ Create Angular Repository ](#Create-Angular-Repository)
 - [ AngularPhonebook app ](#AngularPhonebook-app)
   - [ Create AngularPhonebook app ](#Create-AngularPhonebook-app)
-  - [ common-modules library ](#common-modules-library)
+  - [ Create common-modules library ](#Create-common-modules-library)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -44,7 +44,7 @@ cd AngularMatPhonebookSolution
 - the `ng generate application AngularPhonebook`-command is not enough
 - please read the [Paragraph with instructions](https://github.com/chempkovsky/CS82ANGULAR/wiki/004-CREATING-PROJECTS-TO-START-DEVELOPMENT-for-(Material-UI)#creating-angular-project-for-micro-frontend-app)
 
-#### common modules library
+#### Create common modules library
 - run windows terminal, **cd** the folder of the mono-repo project. 
   - In our case, we have `E:\Development\PhonebookSolution\AngularMatPhonebookSolution`
 - run the command
