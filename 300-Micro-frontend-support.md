@@ -16,6 +16,12 @@
   - [ run app ](#run-app)
   - [ Create phonebook-interfaces library ](#Create-phonebook-interfaces-library)
   - [ Create phonebook-services library ](#Create-phonebook-services-library)
+  - [ Create phonebook-scforms library ](#Create-phonebook-scforms-library)
+  - [ Create phonebook-updforms library ](#Create-phonebook-updforms-library)
+  - [ Create phonebook-lforms library ](#Create-phonebook-lforms-library)
+  - [ Create phonebook-rlforms library ](#Create-phonebook-rlforms-library)
+  - [ Create phonebook-rdlforms library ](#Create-phonebook-rdlforms-library)
+
 
 ## Steps required to accomplish the task
 ### Reading
@@ -174,7 +180,7 @@ import '@angular/localize/init';
     - select PhbkDbContext
     - for select `lpd-division-view`
     - run `01101-MonoInterfaces.json`-batch
-- repeat with
+- repeat the steps with
   - `lpd-emp-first-name`, `lpd-emp-first-name-view` and `01101-MonoInterfaces.json`
   - `lpd-emp-last-name`, `lpd-emp-last-name-view` and `01101-MonoInterfaces.json`
   - `lpd-emp-second-name`, `lpd-emp-second-name-view` and `01101-MonoInterfaces.json`
@@ -203,5 +209,84 @@ ng build --project=phonebook-interfaces
 ````
 ng generate library phonebook-services
 ````
-- Repeat the steps described for `common-interfaces`-library, but run the script
+- Repeat the steps described for `phonebook-interfaces`-library, but run the script
   - `01401-MonoWebApiService.json`
+
+#### Create phonebook scforms library
+- run the command
+````
+ng generate library phonebook-scforms
+````
+- After creating we 
+  - remove all files in the 'projects/phonebook-scforms/src/lib'-subfolders
+  - modify 'projects/phonebook-scforms/src/public-api.ts'-file as follows:
+````
+/*
+ * 
+ */
+import '@angular/localize/init';
+````
+
+- create `projects/phonebook-scforms/src/lib/phbk-division`-subfolder
+  - right click `projects/phonebook-scforms/src/lib/phbk-division`-subfolder
+  - run JavaScripts Wizard
+    - select PhbkDbContext
+    - for select `phbk-division-view`
+    - run `01421-MonoSForm.json`-batch (or 01421-MonoSForm.kendo.json)
+- repeat the steps with
+  - `phbk-employee`, `phbk-employee-view` and `01421-MonoSForm.json`(or 01421-MonoSForm.kendo.json)
+  - `phbk-enterprise`, `phbk-enterprise-view` and `01421-MonoSForm.json`(or 01421-MonoSForm.kendo.json)
+  - `phbk-phone`, `phbk-phone-view` and `01421-MonoSForm.json`(or 01421-MonoSForm.kendo.json)
+  - `phbk-phone-type`, `phbk-phone-type-view` and `01421-MonoSForm.json`(or 01421-MonoSForm.kendo.json)
+
+#### Create phonebook updforms library
+- run the command
+````
+ng generate library phonebook-updforms
+````
+- Repeat the steps described for `phonebook-scforms`-library, but run the scripts
+  - `01501-MonoVform.json` (`01501-MonoVform.kendo.json`)
+  - `01503-MonoAform.json` (`01503-MonoAform.kendo.json`)
+  - `01503-MonoUform.json` (`01503-MonoUform.kendo.json`)
+  - `01503-MonoDform.json` (`01503-MonoDform.kendo.json`)
+
+#### Create phonebook lforms library
+- run the command
+````
+ng generate library phonebook-lforms
+````
+- Repeat the steps described for `phonebook-scforms`-library, but run the scripts
+  - `01601-MonoLform.json` (or 01601-MonoLform.kendo.json)
+
+#### Create phonebook rlforms library
+- run the command
+````
+ng generate library phonebook-rlforms
+````
+- Repeat the steps described for `phonebook-scforms`-library, but run the scripts:
+  - `01961-MonoRv.json` (or `01961-MonoRv.kendo.json`)
+  - `01963-MonoRa.json` (or `01963-MonoRa.kendo.json`)
+  - `01965-MonoRu.json` (or `01965-MonoRu.kendo.json`)
+  - `01967-MonoRd.json` (or `01967-MonoRd.kendo.json`)
+  - `01969-MonoRl.json` (or `01969-MonoRl.kendo.json`)
+- Note: **The order of entities is important**. Please apply **Detail-first**-rule. So the correct order is as follows:
+  - `phbk-phone-view`
+  - `phbk-division-view`
+  - `phbk-employee-view`
+  - `phbk-enterprise-view`
+  - `phbk-phone-type`
+
+#### Create phonebook rdlforms library
+- run the command
+````
+ng generate library phonebook-rdlforms
+````
+- Repeat the steps described for `phonebook-scforms`-library, but run the scripts:
+  - `02021-MonoRdl.json` (or `02021-MonoRdl.kendo.json`)
+- Note: **The order of entities is important**. Please apply **Detail-first**-rule. So the correct order is as follows:
+  - `phbk-phone-view`
+  - `phbk-division-view`
+  - `phbk-employee-view`
+  - `phbk-enterprise-view`
+  - `phbk-phone-type`
+
