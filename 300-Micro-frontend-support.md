@@ -34,6 +34,7 @@
   - [ Create asp-sforms library ](#Create-asp-sforms-library)
   - [ Create asp-updforms library ](#Create-asp-updforms-library)
   - [ Generate navigation aware components ](#Generate-navigation-aware-components)
+  - [ Try to launch Angular App app ](#Try-to-launch-Angular-App-app)
 
 
 ## Steps required to accomplish the task
@@ -447,15 +448,15 @@ ng generate library asp-updforms
   - select `aspnetchckdbcontext`-dbcontext
   - select `aspnetmodel-view`-ViewModel
   - run the following scripts
-   - `02147-MonoAspNetAllRvBatch.json` (or `02147-MonoAspNetAllRvBatch.kendo.json`)
-   - `02148-MonoAspNetAllRaBatch.json` (or `02148-MonoAspNetAllRaBatch.kendo.json`)
-   - `02149-MonoAspNetAllRuBatch.json` (or `02149-MonoAspNetAllRuBatch.kendo.json`)
-   - `02150-MonoAspNetAllRdBatch.json` (or `02150-MonoAspNetAllRdBatch.kendo.json`)
-   - `02151-MonoAspNetAllRlBatch.json` (or `02151-MonoAspNetAllRlBatch.kendo.json`)
-   - `02152-MonoAspNetAllRdlBatch.json` (or `02152-MonoAspNetAllRdlBatch.kendo.json`)
+    - `02147-MonoAspNetAllRvBatch.json` (or `02147-MonoAspNetAllRvBatch.kendo.json`)
+    - `02148-MonoAspNetAllRaBatch.json` (or `02148-MonoAspNetAllRaBatch.kendo.json`)
+    - `02149-MonoAspNetAllRuBatch.json` (or `02149-MonoAspNetAllRuBatch.kendo.json`)
+    - `02150-MonoAspNetAllRdBatch.json` (or `02150-MonoAspNetAllRdBatch.kendo.json`)
+    - `02151-MonoAspNetAllRlBatch.json` (or `02151-MonoAspNetAllRlBatch.kendo.json`)
+    - `02152-MonoAspNetAllRdlBatch.json` (or `02152-MonoAspNetAllRdlBatch.kendo.json`)
   - run the scripts above second time in the same order. 
     - Some generated components reference other ones which can not be ready for the first time. So some components will be generated with errors after the first pass. (This is why generators do not throw an exceptions. Any errors will be written as a comments.) After the second pass all should be fine.
 
-
+#### Try to launch Angular App app
 
 
