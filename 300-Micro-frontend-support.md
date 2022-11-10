@@ -35,6 +35,7 @@
   - [ Create asp-updforms library ](#Create-asp-updforms-library)
   - [ Generate navigation aware components ](#Generate-navigation-aware-components)
   - [ Try to launch Angular App app ](#Try-to-launch-Angular-App-app)
+  - [ Generate routes for AngularAsp app ](#Generate-routes-for-AngularAsp-app)
 
 
 ## Steps required to accomplish the task
@@ -510,6 +511,26 @@ name: 'AngularAsp',
 
 ...
 ````
+
+- run the command again
+````
+ng serve --project=AngularAsp -o
+````
+- our app starts without errors
+- Now remove temporary comments in the `projects\angular-asp\webpack.config.js` file
+
+#### Generate routes for AngularAsp app
+- read [Routes](https://github.com/chempkovsky/CS82ANGULAR/wiki/108-Security:-User-management.-Typescript-classes.#Routes) article first.
+- repeat the steps described in the [ Generate routes for AngularPhonebook app ](#Generate-routes-for-AngularPhonebook-app) paragraph.
+  - From inside Visual Studio 2022 
+    - right click the 'projects/angular-asp/src/app'-folder
+    - run JavaScripts Wizard
+    - select `aspnetchckdbcontext`-dbcontext
+    - ...
+- generate routes for
+  - aspnetmodelView
+  - aspnetroleView
+  - aspnetuserView 
 
 - run the command again
 ````
