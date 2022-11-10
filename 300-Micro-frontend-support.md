@@ -38,7 +38,7 @@
   - [ Generate routes for AngularAsp app ](#Generate-routes-for-AngularAsp-app)
   - [ AngularAsp application launch ](#AngularAsp-application-launch)
 - [ Add module-federation support for AngularPhonebook ](#Add-module-federation-support-for-AngularPhonebook)
-  - [ Modify webpack.config.js ](#Modify-webpack.config.js)
+  - [ Modify webpack.config.js ](#Modify-webpack-config-js)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -567,7 +567,7 @@ ng add @angular-architects/module-federation --project AngularPhonebook --port 4
 	"AngularAsp": "http://localhost:4201/remoteEntry.js"
 }
 ````
-#### Modify webpack.config.js
+#### Modify webpack config js
 - open both files
   - `projects\angular-phonebook\webpack.config.js`
   - `projects\angular-asp\webpack.config.js`
