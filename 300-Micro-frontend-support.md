@@ -5,6 +5,16 @@
 - [ AngularPhonebook app ](#AngularPhonebook-app)
   - [ Create AngularPhonebook app ](#Create-AngularPhonebook-app)
   - [ Create common-modules library ](#Create-common-modules-library)
+  - [ Create common-interfaces library ](#Create-common-interfaces-library)
+  - [ Create common-services library ](#Create-common-services-library)
+  - [ Create common-formatters library ](#Create-common-formatters-library)
+  - [ Create common-components library ](#Create-common-components-library)
+  - [ Create common-auth library ](#Create-common-auth-library)
+  - [ Generate AssetsFolderData script ](#Generate-AssetsFolderData-script)
+  - [ Generate appCompAndModule script ](#Generate-appCompAndModule-script)
+  - [ Localize note ](#localize-note)
+  - [ run app ](#run-app)
+  - [ Create phonebook-interfaces library ](#Create-phonebook-interfaces-library)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -56,14 +66,103 @@ ng generate library common-modules
   - modify 'projects/common-modules/src/public-api.ts'-file as follows:
 ````
 /*
- * Public API Surface of common-auth
+ * 
  */
 import '@angular/localize/init';
 ````
-- From inside Visual Studio 2022 repeat the steps like those of the paragraph [00000 ContextLevelBatch](https://github.com/chempkovsky/CS82ANGULAR/wiki/012.1-Auxiliary-Angular-Typescript-Classes-Material-UI#00000-contextlevelbatch)
-  - right click the 'projects/common-modules/src/lib'-folder
-  - run JavaScripts Wizard
-  - select `PhbkDbContext`-dbcontext
-  - run **context level** batch with a name:
-    - `00001-ContextLevelMonoCommonModulesBatch.json` (or `00001-ContextLevelMonoCommonModulesBatch.kendo.json`)
-  - **Note:** The script generates the code and modifies 'projects/common-modules/src/public-api.ts'-file
+
+- repeat the steps like those of the paragraph [00000 ContextLevelBatch](https://github.com/chempkovsky/CS82ANGULAR/wiki/012.1-Auxiliary-Angular-Typescript-Classes-Material-UI#00000-contextlevelbatch)
+  - From inside Visual Studio 2022 
+    - right click the 'projects/common-modules/src/lib'-folder
+    - run JavaScripts Wizard
+    - select `PhbkDbContext`-dbcontext
+    - run **context level** batch with a name:
+      - `00001-ContextLevelMonoCommonModulesBatch.json` (or `00001-ContextLevelMonoCommonModulesBatch.kendo.json`)
+    - **Note:** The script generates the code and modifies 'projects/common-modules/src/public-api.ts'-file
+
+#### Create common interfaces library
+- to create the lib run the command
+````
+ng generate library common-interfaces
+````
+- Repeat the steps described for `common-modules`-library, but run the script
+  - `00002-ContextLevelMonoCommonInterfacesBatch.json`(or `00002-ContextLevelMonoCommonInterfacesBatch.kendo.json`)
+
+#### Create common services library
+- to create the lib run the command
+````
+ng generate library common-services
+````
+- Repeat the steps described for `common-modules`-library, but run the script
+  - `00003-ContextLevelMonoCommonServicesBatch.json`(or `00003-ContextLevelMonoCommonServicesBatch.kendo.json`)
+
+#### Create common formatters library
+- to create the lib run the command
+````
+ng generate library common-formatters
+````
+- Repeat the steps described for `common-modules`-library, but run the script
+  - `00004-ContextLevelMonoCommonFormattersBatch.json`(or `00004-ContextLevelMonoCommonFormattersBatch.kendo.json`)
+
+#### Create common components library
+- to create the lib run the command
+````
+ng generate library common-components
+````
+- Repeat the steps described for `common-modules`-library, but run the script
+  - `00005-ContextLevelMonoCommonComponentsBatch.json`(or `00005-ContextLevelMonoCommonComponentsBatch.kendo.json`)
+
+#### Create common auth library
+- to create the lib run the command
+````
+ng generate library common-auth
+````
+- Repeat the steps described for `common-modules`-library, but run the script
+  - `00201-ContextLevelMonoCommonAuth.json`(or `00201-ContextLevelMonoCommonAuth.kendo.json`)
+
+
+#### Generate AssetsFolderData script
+- Repeat the steps of the [paragraph](https://github.com/chempkovsky/CS82ANGULAR/wiki/012.1-Auxiliary-Angular-Typescript-Classes-Material-UI#00010-AssetsFolderData)
+  - From inside Visual Studio 2022 
+    - right click the 'projects/AngularPhonebook/src/app'-folder
+    - ...
+    - select PhbkDbContext-dbcontext
+    - generate the script
+      - `00010-AssetsFolderData.json`
+
+#### Generate appCompAndModule script
+- Repeat the steps of the [paragraph](https://github.com/chempkovsky/CS82ANGULAR/wiki/012.1-Auxiliary-Angular-Typescript-Classes-Material-UI#00010-AssetsFolderData)
+  - From inside Visual Studio 2022 
+    - right click the 'projects/AngularPhonebook/src/app'-folder
+    - ...
+    - select PhbkDbContext-dbcontext
+    - generate the script
+      - `00231-ContextLevelMonoAppCompAndModule.json` (or `00231-ContextLevelMonoAppCompAndModule.kendo.json`)
+
+#### Localize note
+- Open `projects/AngularPhonebook/src/polyfills.ts`-file
+- Make sure `import 'zone.js';` is before the `import '@angular/localize/init'`, i.e. the correct code is as follows:
+````
+import 'zone.js';  // Included with Angular CLI.
+import '@angular/localize/init';
+```` 
+#### run app
+- run the command
+````
+ng serve --project=AngularPhonebook -o
+````
+- make sure, navigation works to *login*, *logout*, ..., *home*.
+
+#### Create phonebook interfaces library
+````
+ng generate library phonebook-interfaces
+````
+- After creating we 
+  - remove all files in the 'projects/phonebook-interfaces/src/lib'-subfolders
+  - modify 'projects/phonebook-interfaces/src/public-api.ts'-file as follows:
+````
+/*
+ * 
+ */
+import '@angular/localize/init';
+````
