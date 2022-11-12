@@ -162,7 +162,7 @@ services:
 
 ### Overview
 - CS82ANGULAR includes modeling tool and code generators based on [Microsoft Code Generation and T4 Text Templates](https://docs.microsoft.com/en-us/visualstudio/modeling/code-generation-and-t4-text-templates?view=vs-2022)
-- the structure of hands-on-lab is as follows
+- The structure of hands-on-lab is as follows
   - repeat the same steps five times. It's incremental approach of project development. 
     - We have added a first entity `PhoneType` to the project
       - [007](https://github.com/chempkovsky/CS82ANGULAR/wiki/007-First-entity:-PhoneType) - [019](https://github.com/chempkovsky/CS82ANGULAR/wiki/019.1-Feature-typescript-component-for-the-First-View-(Material-UI)). Here we have ready to use app with one entity.
@@ -183,3 +183,5 @@ services:
     - [201](https://github.com/chempkovsky/CS82ANGULAR/wiki/201-Angular-App-and-Nginx)-[240](https://github.com/chempkovsky/CS82ANGULAR/wiki/240-Docker-Compose-of-the-Solution)
   - Using [MySql](https://github.com/chempkovsky/CS82ANGULAR/wiki/250-MySQL-Support)
   - Using [PostgreSQL](https://github.com/chempkovsky/CS82ANGULAR/wiki/260-PostgreSQL-Support)
+
+- In the  [ 300 Micro frontend support ](https://github.com/chempkovsky/CS82ANGULAR/wiki/300-Micro-frontend-support#Created-angular-projects-on-github) article you will find step-by-step instruction of app creation with micro frontend support.
