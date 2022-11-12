@@ -46,6 +46,7 @@
   - [ Feature Use case 1 ](#Feature-Use-case-1)
     - [ Feature Library of the module federation shell application ](#Feature-Library-of-the-module-federation-shell-application)
     - [ Feature Library of the module federation remote application ](#Feature-Library-of-the-module-federation-remote-application)
+  - [ Feature Use case 2 ](#Feature-Use-case-2)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -785,4 +786,35 @@ ng generate library asp-lforms
 - modify `sharedMappings`-array as follows:
 ````
   sharedMappings: ['common-modules', 'common-interfaces', 'common-services', 'common-formatters', 'common-components', 'common-auth', 'asp-interfaces', 'asp-services', 'asp-sforms', 'asp-updforms', 'asp-lforms', 'asp-lforms-ftr']
+````
+
+#### Feature Use case 2
+- create the `projects\angular-asp\src\app\components\asp-rlforms-ftr01`-folder
+- From inside Visual Studio 2022 
+  - right click `projects\angular-asp\src\app\components\asp-rlforms-ftr01`. (It's the folder of the `angular-asp`-application)
+  - run `FeatureScripts Wizard`
+  - create the feature
+    - Dbcontext is `aspnetchckdbcontext`
+    - Feature name is `AspRlFeature01`
+    - Add to feature:
+      - `aspnetuserView/01920-Rlist.component.ts`
+
+- Run the `30170-.ftr.lazy.routes.ts/ftr.lazy.routes.t4`-script for both
+  - `projects\angular-asp\src\app`
+  - `projects\angular-phonebook\src\app`
+- Please compare the code of route:
+````
+//
+// for angular-asp
+//
+{  path: 'asprlfeature01', 
+loadChildren: () => import('./components/asp-rlforms-ftr01/asp-rl-feature01.ftr.lazy.routing.module').then(m => m.AspRlFeature01FtrLazyRoutingModule), 
+data: { vn: 'AspRlFeature01FtrComponent', va: 'l'} }, 
+
+//
+// for angular-phonebook
+//
+  {  path: 'asprlfeature01', 
+  loadChildren: () => loadRemoteModule({type: 'manifest', remoteName: 'AngularAsp', exposedModule: './projects/angular-asp/src/app/components/asp-rlforms-ftr01/asp-rl-feature01.ftr.lazy.routing.module'}).then(m => m.AspRlFeature01FtrLazyRoutingModule), 
+  data: { vn: 'AspRlFeature01FtrComponent', va: 'l'} }, 
 ````
