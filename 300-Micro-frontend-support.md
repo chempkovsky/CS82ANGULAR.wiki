@@ -16,7 +16,7 @@
   - [ run app ](#run-app)
   - [ Create phonebook-interfaces library ](#Create-phonebook-interfaces-library)
   - [ Create phonebook-services library ](#Create-phonebook-services-library)
-  - [ Create phonebook-scforms library ](#Create-phonebook-scforms-library)
+  - [ Create phonebook-sforms library ](#Create-phonebook-sforms-library)
   - [ Create phonebook-updforms library ](#Create-phonebook-updforms-library)
   - [ Create phonebook-lforms library ](#Create-phonebook-lforms-library)
   - [ Create phonebook-rlforms library ](#Create-phonebook-rlforms-library)
@@ -239,11 +239,11 @@ ng generate library phonebook-services
 #### Create phonebook scforms library
 - run the command
 ````
-ng generate library phonebook-scforms
+ng generate library phonebook-sforms
 ````
 - After creating we 
-  - remove all files in the 'projects/phonebook-scforms/src/lib'-subfolders
-  - modify 'projects/phonebook-scforms/src/public-api.ts'-file as follows:
+  - remove all files in the 'projects/phonebook-sforms/src/lib'-subfolders
+  - modify 'projects/phonebook-sforms/src/public-api.ts'-file as follows:
 ````
 /*
  * 
@@ -251,8 +251,8 @@ ng generate library phonebook-scforms
 import '@angular/localize/init';
 ````
 
-- create `projects/phonebook-scforms/src/lib/phbk-division`-subfolder
-  - right click `projects/phonebook-scforms/src/lib/phbk-division`-subfolder
+- create `projects/phonebook-sforms/src/lib/phbk-division`-subfolder
+  - right click `projects/phonebook-sforms/src/lib/phbk-division`-subfolder
   - run JavaScripts Wizard
     - select PhbkDbContext
     - for select `phbk-division-view`
@@ -268,7 +268,7 @@ import '@angular/localize/init';
 ````
 ng generate library phonebook-updforms
 ````
-- Repeat the steps described for `phonebook-scforms`-library, but run the scripts
+- Repeat the steps described for `phonebook-sforms`-library, but run the scripts
   - `01501-MonoVform.json` (`01501-MonoVform.kendo.json`)
   - `01503-MonoAform.json` (`01503-MonoAform.kendo.json`)
   - `01503-MonoUform.json` (`01503-MonoUform.kendo.json`)
@@ -279,7 +279,7 @@ ng generate library phonebook-updforms
 ````
 ng generate library phonebook-lforms
 ````
-- Repeat the steps described for `phonebook-scforms`-library, but run the scripts
+- Repeat the steps described for `phonebook-sforms`-library, but run the scripts
   - `01601-MonoLform.json` (or 01601-MonoLform.kendo.json)
 
 #### Create phonebook rlforms library
@@ -287,7 +287,7 @@ ng generate library phonebook-lforms
 ````
 ng generate library phonebook-rlforms
 ````
-- Repeat the steps described for `phonebook-scforms`-library, but run the scripts:
+- Repeat the steps described for `phonebook-sforms`-library, but run the scripts:
   - `01961-MonoRv.json` (or `01961-MonoRv.kendo.json`)
   - `01963-MonoRa.json` (or `01963-MonoRa.kendo.json`)
   - `01965-MonoRu.json` (or `01965-MonoRu.kendo.json`)
@@ -305,7 +305,7 @@ ng generate library phonebook-rlforms
 ````
 ng generate library phonebook-rdlforms
 ````
-- Repeat the steps described for `phonebook-scforms`-library, but run the scripts:
+- Repeat the steps described for `phonebook-sforms`-library, but run the scripts:
   - `02021-MonoRdl.json` (or `02021-MonoRdl.kendo.json`)
 - Note: **The order of entities is important**. Please apply **Detail-first**-rule. So the correct order is as follows:
   - `phbk-phone-view`
@@ -370,7 +370,7 @@ ng generate library phonebook-rdlforms
   - common-auth
   - phonebook-interfaces
   - phonebook-services
-  - phonebook-scforms
+  - phonebook-sforms
   - phonebook-updforms
   - phonebook-lforms
   - phonebook-rlforms
