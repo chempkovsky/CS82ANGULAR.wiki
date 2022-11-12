@@ -1,6 +1,7 @@
 ### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Reading ](#Reading)
 - [ What we are going to create ](#What-we-are-going-to-create)
+- [ Created angular projects on github ](#Created-angular-projects-on-github)
 - [ Create Angular Repository ](#Create-Angular-Repository)
 - [ AngularPhonebook app ](#AngularPhonebook-app)
   - [ Create AngularPhonebook app ](#Create-AngularPhonebook-app)
@@ -70,6 +71,9 @@ E:\Development\PhonebookSolution\
       - `src/app/app.component.html`   
   - **AngularAsp** for DbContext=[aspnetchckdbcontext](https://github.com/chempkovsky/CS82ANGULAR/wiki/104-Security:-Server-Side-Authorization.-Entities-and-DbContext.#batch-actions-dialog-for-dbcontext). It will play the of **Module Federation Remote**.
     - According to the [note](https://github.com/chempkovsky/CS82ANGULAR/wiki/016-Naming-the-folders#break-the-rules-for-the-second-micro-frontend-app) not all generated code for this application we will place in a set of separate libraries.
+
+### Created angular projects on github
+- You can get [already created angular projects github](https://github.com/chempkovsky/PhonebookSolution/tree/master/AngularMatPhonebookSolution)
 
 ### Create Angular Repository
 - run windows terminal, **cd** the drive and folder you like
