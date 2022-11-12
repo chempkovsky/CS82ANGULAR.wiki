@@ -185,3 +185,4 @@ services:
   - Using [PostgreSQL](https://github.com/chempkovsky/CS82ANGULAR/wiki/260-PostgreSQL-Support)
 
 - In the  [ 300 Micro frontend support ](https://github.com/chempkovsky/CS82ANGULAR/wiki/300-Micro-frontend-support#Created-angular-projects-on-github) article you will find step-by-step instruction of app creation with micro frontend support.
+  - goto [github copy](https://github.com/chempkovsky/CS82ANGULAR/wiki/300-Micro-frontend-support#Created-angular-projects-on-github) of the created micro frontend application.
