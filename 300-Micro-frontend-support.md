@@ -42,6 +42,9 @@
   - [ Generate additional routes for AngularPhonebook app ](#Generate-additional-routes-for-AngularPhonebook-app)
   - [ Modify global service ](#Modify-global-service)
   - [ module-federation applications launch ](#module-federation-applications-launch)
+- [ Features ](#Features)
+  - [ Feature Use case 1 ](#Feature-Use-case-1)
+    - [ Feature Library of the module federation shell application ](#Feature-Library-of-the-module-federation-shell-application)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -650,3 +653,82 @@ ng build --project common-services
 - with Visual studio start WebApi services
 - start AngularAsp with a command: `ng serve --project=AngularAsp -o`
 - start AngularPhonebook with a command: `ng serve --project=AngularPhonebook -o`
+
+
+### Features
+- Use cases
+  - **Use case 1:** generate features in the separate library, where this separate library references the code of other libraries (not the code of the apps)
+    - can be used by **module federation shell** application
+    - can be used by **module federation remote** application
+  - **Use case 2:** generate features in the application
+    - can be used by owning applications
+    - can be used by **module federation shell** if the owning applications is **module federation remote**
+  - **Use case 3:** generate features in the separate library, where this separate library references the code of the application
+    - can be used by **module federation shell** application
+
+#### Feature Use case 1
+##### Feature Library of the module federation shell application
+- Generate the library
+````
+ng generate library phonebook-features
+````
+- Clear `src/lib` folder of the library
+  - remove all files in the `src/lib`-folder of the `phonebook-features`-library
+- Remove content of the `projects\phonebook-features\src\public-api.ts`-file
+  - the content of the fiile must be as follows
+````
+/*
+ * Public API Surface of phonebook-features
+ */
+````
+- Create subfolders under `src/lib` folder
+  - `phonebook-lforms-ftrs`
+  - `phonebook-rdlforms-ftrs`
+  - `phonebook-rlforms-ftrs`
+- From inside Visual Studio 2022 
+  - right click `projects\phonebook-features\src\lib\phonebook-lforms-ftrs`
+  - run `FeatureScripts Wizard`
+  - choose `PhbkDbContext`-DbContext
+  - name the feature as `LformsFeature`
+  - add 
+    - `PhbkPhoneTypeView/01600-Lform.component.ts`
+    - `PhbkEnterpriseView/01600-Lform.component.ts`
+    - `PhbkDivisionView/01600-Lform.component.ts`
+    - `PhbkEmployeeView/01600-Lform.component.ts`
+    - `PhbkPhoneView/01600-Lform.component.ts`
+  - Run the feature scripts and save the result (the order is important)
+    - `30100-.ftr.component.css/ftr.component.css.t4`
+    - `30100-.ftr.component.html/ftr.component.html.t4`
+    - `30100-.ftr.component.ts/ftr.component.ts.t4`
+    - `30100-.ftr.component.txt/ftr.component.txt.t4`
+    - `30130-.ftr.routing.module.ts/FtrRoutingModuleForFeature.ts.t4`
+    - `30130-.ftr.routing.module.txt/FtrRoutingModuleForFeature.txt.t4`
+    - `30150-.ftr.module.ts/FtrModuleForFeature.ts.t4`
+    - `30150-.ftr.module.txt/FtrModuleForFeature.txt.t4`
+    - `30160-.ftr.lazy.routing.module.ts/FtrLazyRoutingModuleForFeature.ts.t4`
+    - `30160-.ftr.lazy.routing.module.txt/FtrLazyRoutingModuleForFeature.txt.t4`
+- From inside Visual Studio 2022 
+  - right click `projects\angular-phonebook\src\app`. (It's an `app` folder of the `angular-phonebook`-application)
+  - run `FeatureScripts Wizard`
+  - choose `PhbkDbContext`-DbContext
+  - select `LformsFeature`-feature
+  - run the `30170-.ftr.lazy.routes.ts/ftr.lazy.routes.t4`-script **but do not save the result**
+    - copy generated html and typescript below into 
+      - `projects\angular-phonebook\src\app\app.component.html`
+      - `projects\angular-phonebook\src\app\app-routing.module.ts` 
+- here is html
+````
+<a mat-list-item [routerLink]="['/lformsfeature']" routerLinkActive="active">Title for LformsFeature </a>
+````
+- here is typescript
+````
+    {  path: 'lformsfeature', 
+    loadChildren: () => import('phonebook-features').then(m => m.LformsFeatureFtrLazyRoutingModule), 
+    data: { vn: 'LformsFeatureFtrComponent', va: 'l'} }, 
+````
+
+- Repeating the steps above and
+  - for the `phonebook-rdlforms-ftrs`-subfolder create `RdListsFeature`-feature for
+    - `PhbkEnterpriseView/02020-Rdlist.component.ts`
+  - for the `phonebook-rlforms-ftrs`-subfolder create `RListsFeature`-feature for
+    - `PhbkEnterpriseView/02020-Rdlist.component.ts`
