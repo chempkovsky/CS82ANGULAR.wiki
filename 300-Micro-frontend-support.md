@@ -659,6 +659,7 @@ ng build --project common-services
 
 
 ### Features
+- read the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/019.1-Feature-typescript-component-for-the-First-View-(Material-UI)) first
 - Use cases
   - **Use case 1:** generate features in the separate library, where this separate library references the code of other libraries (not the code of the apps)
     - can be used by **module federation shell** application
