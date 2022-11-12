@@ -47,6 +47,7 @@
     - [ Feature Library of the module federation shell application ](#Feature-Library-of-the-module-federation-shell-application)
     - [ Feature Library of the module federation remote application ](#Feature-Library-of-the-module-federation-remote-application)
   - [ Feature Use case 2 ](#Feature-Use-case-2)
+  - [ Feature Use case 3 ](#Feature-Use-case-3)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -818,3 +819,71 @@ data: { vn: 'AspRlFeature01FtrComponent', va: 'l'} },
   loadChildren: () => loadRemoteModule({type: 'manifest', remoteName: 'AngularAsp', exposedModule: './projects/angular-asp/src/app/components/asp-rlforms-ftr01/asp-rl-feature01.ftr.lazy.routing.module'}).then(m => m.AspRlFeature01FtrLazyRoutingModule), 
   data: { vn: 'AspRlFeature01FtrComponent', va: 'l'} }, 
 ````
+
+#### Feature Use case 3
+- create the library
+````
+ng generate library asp-rlforms-ftr
+````
+
+- delete the files in the `projects\asp-rlforms-ftr\src\lib`-folder
+- delete content in the `projects\asp-rlforms-ftr\src\public-api.ts`-file
+
+- From inside Visual Studio 2022 
+  - right click `projects\asp-rlforms-ftr\src\lib`. 
+  - run `FeatureScripts Wizard`
+  - create the feature
+    - Dbcontext is `aspnetchckdbcontext`
+    - Feature name is `AspUserRlistFeature`
+    - Add to feature:
+      - `aspnetuserView/01920-Rlist.component.ts`
+- Open the `projects\asp-rlforms-ftr\src\lib\asp-user-rlist-feature.ftr.routing.module.ts`-file
+  - here is a fragment
+````
+    { path: 'aspnetuserView/aspnetuserrolesView/:hf2/ViewaspnetuserrolesView/:hf3/:id3', 
+        loadChildren: () => loadRemoteModule({type: 'manifest', remoteName: 'AngularAsp', exposedModule: './projects/angular-asp/src/app/components/aspnetuserroles-view/aspnetuserroles-view-rv-lazy.routing.module'}).then(m => m.AspnetuserrolesViewRvLazyRoutingModule),
+        data: { vn: 'aspnetuserrolesView', va: 'v', /* sf: true,  title: 'View User Role', */ hf: 'hf3',  id: 'id3', dp: 3}},
+
+    { path: 'aspnetuserView/aspnetuserrolesView/:hf2/AddaspnetuserrolesView/:hf3', 
+        loadChildren: () => loadRemoteModule({type: 'manifest', remoteName: 'AngularAsp', exposedModule: './projects/angular-asp/src/app/components/aspnetuserroles-view/aspnetuserroles-view-ra-lazy.routing.module'}).then(m => m.AspnetuserrolesViewRaLazyRoutingModule),
+        data: { vn: 'aspnetuserrolesView', va: 'a', /* sf: true,  title: 'Add User Role', */ hf: 'hf3',  dp: 3}},
+````
+- with `loadRemoteModule(...)` it can not be used by `AngularAsp`-application
+
+- Of course, 
+  - we can run the `30170-.ftr.lazy.routes.ts/ftr.lazy.routes.t4`-script for
+    - `projects\angular-asp\src\app`
+  - we can launch 'AngularAsp'-application
+    - we can try to navigate to `AspUserRlistFeature`, but exception will be thrown
+````
+core.mjs:7635 ERROR Error: Uncaught (in promise): Error: Manifest does not contain AngularAsp
+Error: Manifest does not contain AngularAsp
+    at angular-architects-module-federation-runtime.mjs:80:19
+    at Generator.next (<anonymous>)
+    at asyncGeneratorStep (asyncToGenerator.js:3:1)
+    at _next (asyncToGenerator.js:25:1)
+    at asyncToGenerator.js:32:1
+    at new ZoneAwarePromise (zone.js:1429:21)
+    at asyncToGenerator.js:21:1
+    at loadRemoteModule (angular-architects-module-federation-runtime.mjs:69:32)
+    at loadChildren (asp-user-rlist-feature.ftr.routing.module.ts:88:45)
+    at RouterConfigLoader.loadModuleFactoryOrRoutes (router.mjs:4552:35)
+    at resolvePromise (zone.js:1211:31)
+    at resolvePromise (zone.js:1165:17)
+    at zone.js:1278:17
+    at _ZoneDelegate.invokeTask (zone.js:406:31)
+    at Object.onInvokeTask (core.mjs:26218:33)
+    at _ZoneDelegate.invokeTask (zone.js:405:60)
+    at Zone.runTask (zone.js:178:47)
+    at drainMicroTaskQueue (zone.js:585:35)
+    at ZoneTask.invokeTask [as invoke] (zone.js:491:21)
+    at invokeTask (zone.js:1661:18)
+````
+
+- Run the `30170-.ftr.lazy.routes.ts/ftr.lazy.routes.t4`-script for
+  - `projects\angular-phonebook\src\app`
+- modify 
+  - `projects\angular-phonebook\src\app\app.component.html`
+  - `projects\angular-phonebook\src\app\app-routing.module.ts`
+- Launch both app, 
+  - navigation works for `angular-phonebook` and `AspUserRlistFeature`.
