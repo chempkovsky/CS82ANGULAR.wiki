@@ -45,6 +45,7 @@
 - [ Features ](#Features)
   - [ Feature Use case 1 ](#Feature-Use-case-1)
     - [ Feature Library of the module federation shell application ](#Feature-Library-of-the-module-federation-shell-application)
+    - [ Feature Library of the module federation remote application ](#Feature-Library-of-the-module-federation-remote-application)
 
 ## Steps required to accomplish the task
 ### Reading
@@ -732,3 +733,56 @@ ng generate library phonebook-features
     - `PhbkEnterpriseView/02020-Rdlist.component.ts`
   - for the `phonebook-rlforms-ftrs`-subfolder create `RListsFeature`-feature for
     - `PhbkEnterpriseView/02020-Rdlist.component.ts`
+
+##### Feature Library of the module federation remote application
+- At first we need a library which 
+  - will not reference the code of the AngularAsp application
+  - will be referenced by the feature library
+- Generate `asp-lforms` library 
+  - run the code
+````
+ng generate library asp-lforms
+````
+- repeat the steps of the [ Create phonebook-lforms library ](#Create-phonebook-lforms-library) paragraph
+  - use `aspnetchckdbcontext`-Dbcontext
+  - create Lforms for
+    - `aspnetmodel-view`
+    - `aspnetrole-view`
+    - `aspnetuser-view`
+
+- Now, create Feature library and generate the code
+  - Library name is `asp-lforms-ftr`
+  - Dbcontext is `aspnetchckdbcontext`
+  - Feature name is `AspLformsFeature`
+  - Add to feature:
+    - `aspnetmodelView/01600-Lform.component.ts`
+    - `aspnetroleView/01600-Lform.component.ts`
+    - `aspnetuserView/01600-Lform.component.ts`
+
+- From inside Visual Studio 2022 
+  - right click `projects\angular-phonebook\src\app`. (It's an `app` folder of the `angular-phonebook`-application)
+  - run `FeatureScripts Wizard`
+  - choose `aspnetchckdbcontext`-DbContext
+  - select `AspLformsFeature`-feature
+  - run the `30170-.ftr.lazy.routes.ts/ftr.lazy.routes.t4`-script **but do not save the result**
+    - copy generated html and typescript into 
+      - `projects\angular-phonebook\src\app\app.component.html`
+      - `projects\angular-phonebook\src\app\app-routing.module.ts` 
+
+- From inside Visual Studio 2022 
+  - right click `projects\angular-asp\src\app`. (It's an `app` folder of the `angular-asp`-application)
+  - run `FeatureScripts Wizard`
+  - choose `aspnetchckdbcontext`-DbContext
+  - select `AspLformsFeature`-feature
+  - run the `30170-.ftr.lazy.routes.ts/ftr.lazy.routes.t4`-script **but do not save the result**
+    - copy generated html and typescript into 
+      - `projects\angular-asp\src\app\app.component.html`
+      - `projects\angular-asp\src\app\app-routing.module.ts` 
+
+- open both files
+  - `projects\angular-phonebook\webpack.config.js`
+  - `projects\angular-asp\webpack.config.js`
+- modify `sharedMappings`-array as follows:
+````
+  sharedMappings: ['common-modules', 'common-interfaces', 'common-services', 'common-formatters', 'common-components', 'common-auth', 'asp-interfaces', 'asp-services', 'asp-sforms', 'asp-updforms', 'asp-lforms', 'asp-lforms-ftr']
+````
