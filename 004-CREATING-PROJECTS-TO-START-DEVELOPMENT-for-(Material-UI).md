@@ -231,9 +231,13 @@ UPDATE package.json (1079 bytes)
 Project name is required.
 ````
 
-- run `npm i -s @angular/flex-layout @angular/cdk` command:
+- run `npm i -s @angular/flex-layout @angular/cdk` command (for Angular 15 and earlier):
 ````
-E:\Development\PhonebookSolution\AngularMatPhonebookSolution>npm i -s @angular/flex-layout @angular/cdk
+E:\Development\PhonebookSolution\AngularPhonebook>npm i -s @angular/flex-layout @angular/cdk
+````
+- run `npm i -s ngx-flexible-layout @angular/cdk` command (for Angular 16 and later):
+````
+E:\Development\PhonebookSolution\AngularPhonebook>npm i -s ngx-flexible-layout @angular/cdk
 ````
 
 - run `ng add @angular/localize` command:
