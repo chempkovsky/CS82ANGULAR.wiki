@@ -86,7 +86,7 @@ With any text editor open `PhBkControllers.csproj` and modify `<ItemGroup>...<\I
 
 #### WebApi project
 ````
-dotnet new webapi -o PhBkWebApp
+dotnet new webapi -o PhBkWebApp -minimal false
 dotnet sln PhonebookSolution.sln add PhBkWebApp/PhBkWebApp.csproj --solution-folder Server
 dotnet add PhBkWebApp/PhBkWebApp.csproj package LinqKit.Microsoft.EntityFrameworkCore
 dotnet add PhBkWebApp/PhBkWebApp.csproj package Microsoft.AspNetCore.Authentication.JwtBearer
