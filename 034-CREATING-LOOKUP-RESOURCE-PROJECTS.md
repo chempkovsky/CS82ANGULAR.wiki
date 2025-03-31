@@ -71,7 +71,7 @@ With any text editor open `LpPhBkControllers.csproj` and modify `<ItemGroup>...<
 
 #### WebApi project
 ````
-dotnet new webapi -o LpPhBkWebApp
+dotnet new webapi -o LpPhBkWebApp -minimal false
 dotnet sln PhonebookSolution.sln add LpPhBkWebApp/LpPhBkWebApp.csproj --solution-folder Server
 dotnet add LpPhBkWebApp/LpPhBkWebApp.csproj package LinqKit.Microsoft.EntityFrameworkCore
 dotnet add LpPhBkWebApp/LpPhBkWebApp.csproj package Microsoft.AspNetCore.Authentication.JwtBearer
