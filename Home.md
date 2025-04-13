@@ -1,6 +1,6 @@
 ### Welcome to the CS82ANGULAR wiki!
 
-- CS82ANGULAR is a Rapid application development tool (RAD). With CS2ANGULAR the developer can model and generate data management web application with
+- **CS82ANGULAR** is a Rapid application development tool (RAD). With **CS82ANGULAR** the developer can model and generate data management web application with
   - **Frontend** based on ANGULAR framework.
     - tested on ANGULAR 15, 16, 17, 18, 19
     - no longer supported ANGULAR 14, 13, 12, 11, 10, 9 (a few years ago the project started with Angular 9)
