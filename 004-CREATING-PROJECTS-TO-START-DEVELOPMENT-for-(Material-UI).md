@@ -211,6 +211,11 @@ CREATE AngularMatPhonebookSolution/.vscode/tasks.json (938 bytes)
 E:\Development\PhonebookSolution>cd AngularMatPhonebookSolution
 E:\Development\PhonebookSolution\AngularMatPhonebookSolution>
 ````
+- for angular 19 run 
+````
+npm install @angular/animations
+npm isntall @angular/platform-browser
+````
 
 - run `ng add @angular/material` command:
 ````
