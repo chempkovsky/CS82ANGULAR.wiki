@@ -136,7 +136,7 @@ E:\Development\PhonebookSolution>
 ````
 - run `ng new AngularPhonebook --standalone false` command:
 ````
-E:\Development\PhonebookSolution>ng new AngularPhonebook
+E:\Development\PhonebookSolution>ng new AngularPhonebook --standalone false
 ? Would you like to add Angular routing? Yes
 ? Which stylesheet format would you like to use? CSS
 ````
