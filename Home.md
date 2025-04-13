@@ -2,8 +2,9 @@
 
 - CS82ANGULAR is a Rapid application development tool (RAD). With CS2ANGULAR the developer can model and generate data management web application with
   - **Frontend** based on ANGULAR framework.
-    - tested on ANGULAR 13
-  - **Backend** based on net.core 6.
+    - tested on ANGULAR 15, 16, 17, 18, 19
+    - no longer supported ANGULAR 14, 13, 12, 11, 10, 9 (a few years ago the project started with Angular 9)
+  - **Backend** based on net.core 6. (last test on TargetFramework = net9.0)
 
 - The documentation is structured as a set of detailed instructions for building a fully functional application. Follow the instructions to create a sample application and this will give you a complete understanding of how to use this tool.
 
