@@ -235,7 +235,12 @@ Project name is required.
 ````
 E:\Development\PhonebookSolution\AngularPhonebook>npm i -s @angular/flex-layout @angular/cdk
 ````
-- run `npm i -s ngx-flexible-layout @angular/cdk` command (for Angular 15 and later):
+- run `npm i -s ngx-flexible-layout@?? @angular/cdk` command (for Angular 15 and later):
+- run `npm i -s ngx-flexible-layout@15 @angular/cdk` command (for Angular 15) 
+- run `npm i -s ngx-flexible-layout@16 @angular/cdk` command (for Angular 16) 
+- run `npm i -s ngx-flexible-layout@17 @angular/cdk` command (for Angular 17) 
+- run `npm i -s ngx-flexible-layout@18 @angular/cdk` command (for Angular 18) 
+- run `npm i -s ngx-flexible-layout @angular/cdk` command (for Angular 19) 
 ````
 E:\Development\PhonebookSolution\AngularPhonebook>npm i -s ngx-flexible-layout @angular/cdk
 ````
