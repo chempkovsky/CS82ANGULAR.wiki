@@ -134,7 +134,7 @@ C:\>e:
 e:\>cd E:\Development\PhonebookSolution
 E:\Development\PhonebookSolution>
 ````
-- run `ng new AngularPhonebook` command:
+- run `ng new AngularPhonebook --standalone false` command:
 ````
 E:\Development\PhonebookSolution>ng new AngularPhonebook
 ? Would you like to add Angular routing? Yes
@@ -231,11 +231,11 @@ UPDATE package.json (1079 bytes)
 Project name is required.
 ````
 
-- run `npm i -s @angular/flex-layout @angular/cdk` command (for Angular 15 and earlier):
+- run `npm i -s @angular/flex-layout @angular/cdk` command (for Angular 14 and earlier):
 ````
 E:\Development\PhonebookSolution\AngularPhonebook>npm i -s @angular/flex-layout @angular/cdk
 ````
-- run `npm i -s ngx-flexible-layout @angular/cdk` command (for Angular 16 and later):
+- run `npm i -s ngx-flexible-layout @angular/cdk` command (for Angular 15 and later):
 ````
 E:\Development\PhonebookSolution\AngularPhonebook>npm i -s ngx-flexible-layout @angular/cdk
 ````
