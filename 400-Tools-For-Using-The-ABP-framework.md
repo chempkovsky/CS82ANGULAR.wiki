@@ -17,7 +17,7 @@
 ### Install redis on Ubuntu Server 24.04.2 LTS.
 - Login to the server as a user with sudo privileges
 - run the commands:
-````csharp
+````
 sudo apt update
 sudo apt upgrade
 sudo apt install redis-server
