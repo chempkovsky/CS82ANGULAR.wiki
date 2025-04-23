@@ -13,6 +13,8 @@
 - **Yarn** (npm install --global yarn)
 - **Apb Cli** (dotnet tool install -g Volo.Abp.Studio.Cli)
 - **redis** (https://redis.io/)
+    - recommended **RedisInsight** (https://github.com/RedisInsight/RedisInsight/wiki/How-to-build-and-contribute)
+
 
 ### Install redis on Ubuntu Server 24.04.2 LTS.
 - Login to the server as a user with sudo privileges
