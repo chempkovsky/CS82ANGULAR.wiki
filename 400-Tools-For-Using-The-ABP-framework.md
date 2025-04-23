@@ -21,5 +21,14 @@
 sudo apt update
 sudo apt upgrade
 sudo apt install redis-server
+````
+- To display the redis server version, run the command:
+````
 redis-server --version
+````
+
+- here is a response
+````
+yury@edisnubuntu220402:~$ redis-server --version
+Redis server v=7.0.15 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=3ec7bf4ec5bfafb8
 ````
