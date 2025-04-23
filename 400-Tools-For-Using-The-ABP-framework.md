@@ -13,3 +13,5 @@
 - **Yarn** (npm install --global yarn)
 - **Apb Cli** (dotnet tool install -g Volo.Abp.Studio.Cli)
 - **redis** (https://redis.io/)
+
+### Install redis on Ubuntu Server 24.04.2 LTS.
