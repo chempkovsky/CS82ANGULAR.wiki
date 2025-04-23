@@ -12,13 +12,17 @@
 - **EF Core CLI** (dotnet tool install --global dotnet-ef)
 - **Yarn** (npm install --global yarn)
 - **Apb Cli** (dotnet tool install -g Volo.Abp.Studio.Cli)
-- **redis** (https://redis.io/)
-    - recommended **RedisInsight** (https://github.com/RedisInsight/RedisInsight/wiki/How-to-build-and-contribute)
+- Install in your network or virtual environment the following software:
+    - **redis** (https://redis.io/)
+        - recommended **RedisInsight** (https://github.com/RedisInsight/RedisInsight/wiki/How-to-build-and-contribute)
+        - check out **infinispan** (https://infinispan.org/) as a free alternative to **redis**
+- Install in your network or virtual environment the following software:
+    - **RabbitMq** [article 045](https://github.com/chempkovsky/CS82ANGULAR/wiki/045-Install-and-configure-RabbitMq)
 
-
-### Install redis on Ubuntu Server 24.04.2 LTS.
-- Login to the server as a user with sudo privileges
-- run the commands:
+### Howto install redis on Ubuntu Server 24.04.2 LTS.
+- Because the developers of the ABP framework love Redis
+    - Login to the server as a user with sudo privileges
+    - And run the commands:
 ````
 sudo apt update
 sudo apt upgrade
