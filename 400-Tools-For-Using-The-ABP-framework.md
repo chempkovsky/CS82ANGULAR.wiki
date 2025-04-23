@@ -47,7 +47,6 @@ sudo nano /etc/redis/redis.conf
 ````
 # bind 127.0.0.1 -::1
 ````
-- comment `bind`:
 
 - in the file find `requirepass strong-password` and replace with:
 `````
