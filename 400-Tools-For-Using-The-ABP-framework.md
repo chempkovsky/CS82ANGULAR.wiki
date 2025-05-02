@@ -11,7 +11,7 @@
 - **.NET SDK** (https://dotnet.microsoft.com/en-us/download/dotnet/9.0)
 - **EF Core CLI** (dotnet tool install --global dotnet-ef)
 - **Yarn** (npm install --global yarn)
-- **Apb Cli** (dotnet tool install -g Volo.Abp.Studio.Cli)
+- **Apb Cli** (dotnet tool install -g Volo.Abp.Studio.Cli) or **Abp Studio** (https://abp.io/get-started)
 - Install in your network or virtual environment the following software:
     - **redis** (https://redis.io/)
         - recommended **RedisInsight** (https://github.com/RedisInsight/RedisInsight/wiki/How-to-build-and-contribute)
