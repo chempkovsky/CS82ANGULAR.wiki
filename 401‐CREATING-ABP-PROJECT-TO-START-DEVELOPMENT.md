@@ -59,7 +59,7 @@ abp new rupbes.firstapp --template app --ui-framework angular --theme leptonx-li
     </PropertyGroup>
 </Project>
 ````
-- We save `Directory.Build.props`-file in the `E:\Development\PhonebookSolution`-folder.
+- We save `Directory.Build.props`-file in the `E:\Development\rupbes.firstapp`-folder.
 - As a result, we can write code like below
 
 ````csharp
