@@ -92,7 +92,7 @@ namespace rupbes.firstapp.Phbk
 
 - **Note #1**: The created class inherits `BasicAggregateRoot<int>`, (will be used by `Distributed Event Bus`)
 - **Note #2**: The created class implements `IMultiTenant, IHasConcurrencyStamp`
-- **Note #3**: The created class redefines primary key property `public override int Id { get; protected set; } = default!;` 
+- **Note #3**: The created class redefines primary key property `public override int Id { get; protected set; } = default!;`. Such a redundancy is required for code generators. Later you can remove this property with `#if (!NOTMODELING) ... #endif` 
 - **Note #4**: Some of the properties have  `protected set`
 - **Note #5**: The created class has non empty constructor `public PhbkPhoneType(int id, string phoneTypeName, string? phoneTypeDesc) : base(id)` to set `protected` properties. (will be used by `Distributed Event Bus`)
 - **Note #6**: The created class has special methods `ChangeVals(string phoneTypeName, string? phoneTypeDesc, string concurrencyStamp)` to update `protected` properties. (will be used by `Distributed Event Bus`)
