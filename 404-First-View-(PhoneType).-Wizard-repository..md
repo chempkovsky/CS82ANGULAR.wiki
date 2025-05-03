@@ -1,5 +1,3 @@
-404 First View (PhoneType). Wizard repository.
-
 #### [ Definition ](#Definition)
 #### [ Steps required to accomplish the task ](#Steps-required-to-accomplish-the-task)
 - [ Run ModelViews Wizard ](#Run-ModelViews-Wizard)
