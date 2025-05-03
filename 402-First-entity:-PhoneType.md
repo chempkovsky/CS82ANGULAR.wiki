@@ -8,7 +8,7 @@ Let's start with `PhoneType`
   - Run Visual Studio and Open `rupbes.firstapp`- solution
     - Right Click `rupbes.firstapp.Domain.csproj`-project
       - Select `Add/New Folder`-menu item
-      - Name created older `PhBk`
+      - Name created folder `PhBk`
     - Right Click `PhBk` of the `rupbes.firstapp.Domain.csproj`-project
     - Select `Add/Class`-menu item
     - In the dialog enter the name for the class
