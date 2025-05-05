@@ -135,7 +135,7 @@ DO NOT GENERATE Abp `3 Manager(Class)` class as we do not use it!!!
 ### AbpService
 - Repeat the steps as for IRepo with the following changes
   - **Add `Phbk`-folder** in the `rupbes.firstapp.Application.csproj`-project
-  - **Right Click `Controllers` of the `rupbes.firstapp.Application.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
+  - **Right Click `Phbk` of the `rupbes.firstapp.Application.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
   - On the third page of the Wizard choose **`5 AppService(Class)`**
-  - On the fourth page of the Wizard we choose **AbpAppServiceInterface.Core.cs.t4** T4-template to generate the code. Click Next-button.  
-  - At the end: the **`IPhbkPhoneTypeDtoService.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.Application.Contracts.csproj`-project**
+  - On the fourth page of the Wizard we choose **AbpAppServiceClass.Core.cs.t4** T4-template to generate the code. Click Next-button.  
+  - At the end: the **`PhbkPhoneTypeDtoService.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.Application.csproj`-project**
