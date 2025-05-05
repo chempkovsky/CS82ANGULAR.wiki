@@ -392,7 +392,7 @@ public class firstappPermissionDefinitionProvider : PermissionDefinitionProvider
   - **Right Click `Controllers` of the `rupbes.firstapp.HttpApi.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
   - On the third page of the Wizard choose **`6 WebApi(Class)`**
   - On the fourth page of the Wizard we choose **AbpWebApiService.Core.cs.t4** T4-template to generate the code. Click Next-button.  
-  - At the end: the **`PhbkPhoneTypeDtoWebApiController.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.HttpApi.csproj`-project**
+  - At the end: the **`PhbkPhoneTypeDtoWebApiController.cs`-file** will be created in the `Controllers`-folder of the **`rupbes.firstapp.HttpApi.csproj`-project**
 - Open generated `PhbkPhoneTypeDtoWebApiController.cs`-file. It references `firstappRemoteServiceConsts`-class. In the `rupbes.firstapp.Application.Contracts.csproj`-project add the `firstappRemoteServiceConsts`-class
 
 <details>
