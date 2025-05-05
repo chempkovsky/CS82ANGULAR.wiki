@@ -48,7 +48,7 @@ Modify `Directory.Build.props`-file as follows and save:
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki405s01.png)
 </details>
 
-#### First page of the Wizard
+##### First page of the Wizard
 - On the first page of the dialog the destination folder is shown. The destination folder is the folder in which the generated file will be created. Click `Next`-button
 
 <details>
@@ -57,7 +57,7 @@ Modify `Directory.Build.props`-file as follows and save:
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki405s02.png)
 </details>
 
-#### Second page of the Wizard
+##### Second page of the Wizard
 - On the second page of the Wizard we select DbContext that will be used to choose the entity for the View. Select `rupbes.firstapp.EntityFrameworkCore.csproj` and the `firstappDbContext` class using the drop-down lists. Click `Next`-button.
 
 <details>
@@ -66,7 +66,7 @@ Modify `Directory.Build.props`-file as follows and save:
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki405s03.png)
 </details>
 
-#### Third page of the Wizard
+##### Third page of the Wizard
 - On the third page of the Wizard 
   - 1. select View  
   - 2. choose the props to be used for sorting and filtering
@@ -82,7 +82,7 @@ Modify `Directory.Build.props`-file as follows and save:
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki405s04.png)
 </details>
 
-#### Fourth page of the Wizard
+##### Fourth page of the Wizard
 - On the Fourth page of the Wizard we choose `AbpSimpleRepositoryInterface.Core.cs.t4` T4-template to generate the code. Click `Next`-button.
 
 <details>
@@ -92,7 +92,7 @@ Modify `Directory.Build.props`-file as follows and save:
 </details>
 
 
-#### Fifth page of the Wizard
+##### Fifth page of the Wizard
 - On the Fifth  page of the Wizard click `Save`-button. Close the Wizard.
 
 <details>
