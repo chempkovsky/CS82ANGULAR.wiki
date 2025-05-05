@@ -115,7 +115,7 @@ Modify `Directory.Build.props`-file as follows and save:
 </Project>
 ````
 
-### Repo
+#### Repo
 - Repeat the steps as for IRepo with the following changes
   - **Add `Phbk`-folder** in the `rupbes.firstapp.EntityFrameworkCore.csproj`-project
   - **Right Click `Phbk` of the `rupbes.firstapp.EntityFrameworkCore.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
@@ -123,17 +123,17 @@ Modify `Directory.Build.props`-file as follows and save:
   - On the fourth page of the Wizard we choose **AbpSimpleRepositoryClass.Core.cs.t4** T4-template to generate the code. Click Next-button.  
   - At the end: the **`PhbkPhoneTypeDtoRepo.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.EntityFrameworkCore.csproj`-project**
 
-### Manager
+#### Manager
 DO NOT GENERATE Abp `3 Manager(Class)` class as we do not use it!!!
 
-### IAbpService
+#### IAbpService
 - Repeat the steps as for IRepo with the following changes
   - **Right Click `Phbk` of the `rupbes.firstapp.Application.Contracts.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
   - On the third page of the Wizard choose **`4 IAppService(Interface)`**
   - On the fourth page of the Wizard we choose **AbpAppServiceInterface.Core.cs.t4** T4-template to generate the code. Click Next-button.  
   - At the end: the **`IPhbkPhoneTypeDtoService.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.Application.Contracts.csproj`-project**
 
-### AbpService
+#### AbpService
 - Repeat the steps as for IRepo with the following changes
   - **Add `Phbk`-folder** in the `rupbes.firstapp.Application.csproj`-project
   - **Right Click `Phbk` of the `rupbes.firstapp.Application.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
