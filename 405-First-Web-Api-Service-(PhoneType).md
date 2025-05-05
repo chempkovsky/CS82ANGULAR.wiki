@@ -358,7 +358,7 @@ public class firstappPermissionDefinitionProvider : PermissionDefinitionProvider
 </details>
 
 - in the `rupbes.firstapp.Application.csproj`-project add references on to LinqKit.Core-nuget package (https://github.com/scottksmith95/LINQKit)
-- Open generated `PhbkPhoneTypeDtoService.cs`-file  goto the `updateone`-method
+- Open generated `PhbkPhoneTypeDtoService.cs`-file  goto the `updateone`-method to make sure that `ChangeVals()` is used
 ````csharp
         public async Task<PhbkPhoneTypeDto?> updateone(PhbkPhoneTypeDto viewToUpdate) {
 ...
@@ -373,7 +373,7 @@ public class firstappPermissionDefinitionProvider : PermissionDefinitionProvider
 
         }
 ````
-- Open generated `PhbkPhoneTypeDtoService.cs`-file and goto the `addone`-method
+- Open generated `PhbkPhoneTypeDtoService.cs`-file and goto the `addone`-method to make sure that non empty constructor is used
 ````csharp
         public async Task<PhbkPhoneTypeDto> addone(PhbkPhoneTypeDto viewToAdd) {
 ...
