@@ -139,3 +139,5 @@ DO NOT GENERATE Abp `3 Manager(Class)` class as we do not use it!!!
   - On the third page of the Wizard choose **`5 AppService(Class)`**
   - On the fourth page of the Wizard we choose **AbpAppServiceClass.Core.cs.t4** T4-template to generate the code. Click Next-button.  
   - At the end: the **`PhbkPhoneTypeDtoService.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.Application.csproj`-project**
+- Open generated `PhbkPhoneTypeDtoService.cs`-file and follow the instructions at the beginning ogf the file
+
