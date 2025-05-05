@@ -13,6 +13,7 @@
 #### [ AbpManager ](#AbpManager)
 #### [ IAbpService ](#IAbpService)
 #### [ AbpService ](#AbpService)
+#### [ AbpController ](#AbpController)
 
 ### Requirements
 - Before generating WebApi service the developer must define the set of View’s properties that 
@@ -357,3 +358,58 @@ public class firstappPermissionDefinitionProvider : PermissionDefinitionProvider
 </details>
 
 - in the `rupbes.firstapp.Application.csproj`-project add references on to LinqKit.Core-nuget package (https://github.com/scottksmith95/LINQKit)
+- Open generated `PhbkPhoneTypeDtoService.cs`-file  goto the method
+````csharp
+        public async Task<PhbkPhoneTypeDto?> updateone(PhbkPhoneTypeDto viewToUpdate) {
+...
+                resultEntity.ChangeVals( 
+                        viewToUpdate.PhoneTypeName
+                         ,  viewToUpdate.PhoneTypeDesc
+                         ,  viewToUpdate.ConcurrencyStamp
+    
+                     
+                );
+...
+
+        }
+````
+- Open generated `PhbkPhoneTypeDtoService.cs`-file  goto the method
+````csharp
+        public async Task<PhbkPhoneTypeDto> addone(PhbkPhoneTypeDto viewToAdd) {
+...
+
+                PhbkPhoneType entityToAdd = new PhbkPhoneType(
+                        viewToAdd.Id
+                         ,  viewToAdd.PhoneTypeName
+                         ,  viewToAdd.PhoneTypeDesc
+                );
+...
+        }
+````
+
+#### AbpController
+- Repeat the steps as for IRepo with the following changes
+  - **Right Click `Controllers` of the `rupbes.firstapp.HttpApi.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
+  - On the third page of the Wizard choose **`6 WebApi(Class)`**
+  - On the fourth page of the Wizard we choose **AbpWebApiService.Core.cs.t4** T4-template to generate the code. Click Next-button.  
+  - At the end: the **`PhbkPhoneTypeDtoWebApiController.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.HttpApi.csproj`-project**
+- Open generated `PhbkPhoneTypeDtoWebApiController.cs`-file. It references `firstappRemoteServiceConsts`-class. In the `rupbes.firstapp.Application.Contracts.csproj`-project add the `firstappRemoteServiceConsts`-class
+
+<details>
+  <summary>Click to show firstappRemoteServiceConsts.cs</summary>
+
+````csharp
+namespace rupbes.firstapp
+{
+    public class firstappRemoteServiceConsts
+    {
+        public const string RemoteServiceName = "firstapp";
+
+        public const string ModuleName = "firstapp";
+    }
+}
+````
+</details>
+
+
+
