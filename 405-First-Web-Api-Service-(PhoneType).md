@@ -10,6 +10,9 @@
 - [ Fifth page of the Wizard ](#Fifth-page-of-the-Wizard)
 - [ Modify again Directory.Build.props ](#Modify-again-Directory.Build.props)
 #### [ Repo ](#Repo)
+#### [ AbpManager ](#AbpManager)
+#### [ IAbpService ](#IAbpService)
+#### [ AbpService ](#AbpService)
 
 ### Requirements
 - Before generating WebApi service the developer must define the set of View’s properties that 
@@ -118,3 +121,20 @@ Modify `Directory.Build.props`-file as follows and save:
   - On the third page of the Wizard choose **`2 Repositoty(Class)`**
   - On the fourth page of the Wizard we choose **AbpSimpleRepositoryClass.Core.cs.t4** T4-template to generate the code. Click Next-button.  
   - At the end: the **`PhbkPhoneTypeDtoRepo.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.EntityFrameworkCore.csproj`-project**
+
+### Manager
+DO NOT GENERATE Abp `3 Manager(Class)` class as we do not use it!!!
+
+### IAbpService
+- Repeat the steps as for IRepo with the following changes
+  - **Right Click `Phbk` of the `rupbes.firstapp.Application.Contracts.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
+  - On the third page of the Wizard choose **`4 IAppService(Interface)`**
+  - On the fourth page of the Wizard we choose **AbpAppServiceInterface.Core.cs.t4** T4-template to generate the code. Click Next-button.  
+  - At the end: the **`IPhbkPhoneTypeDtoService.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.Application.Contracts.csproj`-project**
+
+### AbpService
+- Repeat the steps as for IRepo with the following changes
+  - **Right Click `Controllers` of the `rupbes.firstapp.HttpApi.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
+  - On the third page of the Wizard choose **`4 IAppService(Interface)`**
+  - On the fourth page of the Wizard we choose **AbpAppServiceInterface.Core.cs.t4** T4-template to generate the code. Click Next-button.  
+  - At the end: the **`IPhbkPhoneTypeDtoService.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.Application.Contracts.csproj`-project**
