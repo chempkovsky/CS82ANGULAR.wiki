@@ -117,4 +117,4 @@ Modify `Directory.Build.props`-file as follows and save:
   - **Right Click `Phbk` of the `rupbes.firstapp.EntityFrameworkCore.csproj`-project** and select `WebApiServices Wizard` menu item to open the Wizard dialog
   - On the third page of the Wizard choose **`2 Repositoty(Class)`**
   - On the fourth page of the Wizard we choose **AbpSimpleRepositoryClass.Core.cs.t4** T4-template to generate the code. Click Next-button.  
-  - At the end The `PhbkPhoneTypeDtoRepo.cs` will be created in the `Phbk`-folder of the `rupbes.firstapp.EntityFrameworkCore.csproj`-project
+  - At the end: the **`PhbkPhoneTypeDtoRepo.cs`-file** will be created in the `Phbk`-folder of the **`rupbes.firstapp.EntityFrameworkCore.csproj`-project**
