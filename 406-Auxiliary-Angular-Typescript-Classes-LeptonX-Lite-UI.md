@@ -8,8 +8,8 @@
   - [ 00000 Third page of the Wizard ](#00000-Third-page-of-the-Wizard)
   - [ 00000 Fourth page of the Wizard ](#00000-Fourth-page-of-the-Wizard)
   - [ 00000 Batch Action Dialog ](#00000-Batch-Action-Dialog)
-
-
+- [ 00010 AssetsFolderData ](#00010-AssetsFolderData)
+  - [ 00010 Run JavaScripts Wizard ](#00010-Run-JavaScripts-Wizard)
 
 ### Notes
 - Before creating angular typescript classes for the very first View, all auxiliary interfaces, services, components and modules must be in place and ready for use.
@@ -57,3 +57,60 @@
 
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki406s03.png)
 </details>
+
+
+#### 00000 Third page of the Wizard
+- On the third page of the Wizard 
+  - 1. select ==Context==  
+  - 2. if to `generate localized typescript code`-CheckBox using `Angular i18n`
+- Click `Next`-button
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki406s04.png)
+</details>
+
+#### 00000 Fourth page of the Wizard
+- On the Fourth page of the Wizard click `Batch processing`-button.
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki406s05.png)
+</details>
+
+#### 00000 Batch Action Dialog
+- On the `Batch Action Dialog` of the Wizard 
+  - choose `00000-ContextLevelBatch.json`-batch script
+  - click `Start`-button.
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki406s06.png)
+</details>
+
+- After `00000-ContextLevelBatch.json`-script completed
+  - Close `Batch Action Dialog`
+  - Close Wizard form
+
+### 00010 AssetsFolderData
+##### 00010 Run JavaScripts Wizard
+- To Generate Typescript files
+    - Run Visual Studio and Open “rupbes.firstapp” solution
+    - Right Click “Client\src”-project that was created by “Add/Existing Web Site”-command. 
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki406s07.png)
+</details>
+
+- Repeat the steps as for `00000 ContextLevelBatch` until `00000 Batch Action Dialog`. 
+- On the `Batch Action Dialog` of the Wizard 
+  - choose `00010-AssetsFolderData.json`-batch script
+  - click `Start`-button.
+
+
+
