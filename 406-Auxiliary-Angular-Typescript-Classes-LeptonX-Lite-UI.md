@@ -11,6 +11,7 @@
 - [ 00010 AssetsFolderData ](#00010-AssetsFolderData)
   - [ 00010 Run JavaScripts Wizard ](#00010-Run-JavaScripts-Wizard)
 - [ 00020 Modify app.module.ts ](#00020-modify-appmodulets)
+- [ 00030 Add ngx-flexible-layout ](#00030-Add-ngx-flexible-layout)
 
 
 
@@ -212,3 +213,12 @@ class CustomDateAdapter {
 export class AppModule {}
 ````
 </details>
+
+### 00030 Add ngx-flexible-layout
+- to add `ngx-flexible-layout`-package into anglar project
+  - start command-line terminal `cmd.exe`
+  - in the command-line terminal make run two commands
+````
+cd E:\development\rupbes.firstapp\angular
+yarn add ngx-flexible-layout
+````
