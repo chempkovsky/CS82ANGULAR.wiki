@@ -2,7 +2,7 @@
 #### [ Common Strings Resource ](#Common-Strings-Resource)
 
 
-### Notes
+##### Notes
 - Open the `rupbes.firstapp\angular\src\app\shared\components\message-dialog\message-dialog.component.html`-file. Your will find the code like bellow:
 ````htm
 <div class="modal-footer">
@@ -34,7 +34,7 @@
 
 The code like 'CmSt::Ok' or code like 'CmSt::FltVal' require to introduce the second `Resource` instance.
 
-### Common Strings Resource
+##### Common Strings Resource
 - In the `Localization`-folder of the `rupbes.firstapp.Domain.Shared.csproj`-project add the `CmStResource`-class as follows:
 ````csharp
 using Volo.Abp.Localization;
