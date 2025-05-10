@@ -270,4 +270,4 @@ in the `rupbes.firstapp.Domain.Shared\Localization\CmSt\ru.json`-file copy the c
 ````
 
 ##### About Common Strings Resource Content
-- For each new DTO-class which will be generated according to the instruction of the article 404 First View (PhoneType)
+- For each new DTO-class which will be generated according to the instruction of the `404 First View (PhoneType)`-[article](https://github.com/chempkovsky/CS82ANGULAR/wiki/404-First-View-(PhoneType).-Wizard-repository.) there exist special content-generators for both  localization resources: `firstapp::XXXX` and `CmSt::XXXX`. We'll talk about them when we start generating Angular classes.
