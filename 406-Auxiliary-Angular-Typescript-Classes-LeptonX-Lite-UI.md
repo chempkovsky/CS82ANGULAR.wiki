@@ -10,6 +10,9 @@
   - [ 00000 Batch Action Dialog ](#00000-Batch-Action-Dialog)
 - [ 00010 AssetsFolderData ](#00010-AssetsFolderData)
   - [ 00010 Run JavaScripts Wizard ](#00010-Run-JavaScripts-Wizard)
+- [ 00020 Modify app.module.ts ](#00020-modify-appmodulets)
+
+
 
 ### Notes
 - Before creating angular typescript classes for the very first View, all auxiliary interfaces, services, components and modules must be in place and ready for use.
@@ -113,4 +116,99 @@
   - click `Start`-button.
 
 
+### 00020 Modify app.module.ts
+- To modify `app.module.ts`-file
+  - Run Visual Studio, open `rupbes.firstapp\angular\src\app\app.module.ts`-file and modify as follows
+<details>
+  <summary>Click to show the code</summary>
 
+````js
+import { CoreModule, provideAbpCore, withOptions } from '@abp/ng.core';
+import { provideAbpOAuth } from '@abp/ng.oauth';
+import { provideSettingManagementConfig } from '@abp/ng.setting-management/config';
+import { provideFeatureManagementConfig } from '@abp/ng.feature-management';
+import { ThemeSharedModule, provideAbpThemeShared,} from '@abp/ng.theme.shared';
+import { provideIdentityConfig } from '@abp/ng.identity/config';
+import { provideAccountConfig } from '@abp/ng.account/config';
+import { provideTenantManagementConfig } from '@abp/ng.tenant-management/config';
+import { registerLocale } from '@abp/ng.core/locale';
+import { ThemeLeptonXModule } from '@abp/ng.theme.lepton-x';
+import { SideMenuLayoutModule } from '@abp/ng.theme.lepton-x/layouts';
+import { NgModule } from '@angular/core';
+import { BrowserModule } from '@angular/platform-browser';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { environment } from '../environments/environment';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { APP_ROUTE_PROVIDER } from './route.provider';
+
+// start adding custom code
+import { AppConfigService } from './shared/services/app-config.service';
+import { APP_INITIALIZER } from '@angular/core';
+import { NgbDateAdapter, NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+const appInitializerFn = (appConfig: AppConfigService) => {
+  return () => {
+    return appConfig.loadAppConfig();
+  }
+};
+class CustomDateAdapter {
+  fromModel(value: string): NgbDateStruct {
+    if (!value) return null;
+    let parts = value.split('T');
+    parts = parts[0].split('-');
+    return { year: +parts[0], month: +parts[1], day: +parts[2] };
+  }
+  toModel(date: NgbDateStruct): string // from internal model -> your mode
+  {
+    return date ? date.year + "-" + ('0' + date.month).slice(-2) + "-" + ('0' + date.day).slice(-2) : null;
+  }
+}
+// end adding custom code
+
+@NgModule({
+  declarations: [AppComponent],
+  imports: [
+    BrowserModule,
+    BrowserAnimationsModule,
+    AppRoutingModule,
+    ThemeSharedModule,
+    CoreModule,
+    ThemeLeptonXModule.forRoot(),
+    SideMenuLayoutModule.forRoot(),
+  ],
+  providers: [
+    APP_ROUTE_PROVIDER,
+    provideAbpCore(
+      withOptions({
+        environment,
+        registerLocaleFn: registerLocale(),
+      }),
+    ),
+
+    // start adding custom code
+    AppConfigService,
+    {
+      provide: APP_INITIALIZER,
+      useFactory: appInitializerFn,
+      multi: true,
+      deps: [AppConfigService]
+    },        
+    {
+      provide: NgbDateAdapter,
+      useClass: CustomDateAdapter
+    },
+    // end adding custom code
+
+    provideAbpOAuth(),
+    provideIdentityConfig(),
+    provideSettingManagementConfig(),
+    provideFeatureManagementConfig(),
+    provideAccountConfig(),
+    provideTenantManagementConfig(),
+    provideAbpThemeShared(),
+  ],
+  bootstrap: [AppComponent],
+})
+export class AppModule {}
+````
+</details>
