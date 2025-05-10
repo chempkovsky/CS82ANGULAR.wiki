@@ -1,6 +1,8 @@
 #### [ Notes ](#Notes)
 #### [ Common Strings Resource ](#Common-Strings-Resource)
-
+#### [ en.json ](#enjson)
+#### [ ru.json ](#rujson)
+#### [ About Common Strings Resource Content ](#About-Common-Strings-Resource-Content)
 
 ##### Notes
 - Open the `rupbes.firstapp\angular\src\app\shared\components\message-dialog\message-dialog.component.html`-file. Your will find the code like bellow:
@@ -131,3 +133,141 @@ public class firstappDomainSharedModule : AbpModule
 }
 
 ````
+
+##### en.json
+in the `rupbes.firstapp.Domain.Shared\Localization\CmSt\en.json`-file copy the content 
+````json
+{
+  "Culture": "en",
+  "Texts": {
+    "FullScan": "full scan",
+    "FltNtAppl": "Could not apply filter as not all attributes are set",
+    "NAllPrpsAreSet": "Not all properties are set",
+    "SItm": "Select Item",
+    "NtAllMstSet": "Not all masters have been set",
+
+    "RmCurrFltItm": "Remove current filter item",
+    "ShowDtDlg": "Show date dialog",
+    "FltVal": "Filter value",
+    "Oprtr": "Operator",
+    "ClNm": "Column name",
+    "ApplFlt": "Apply filter",
+    "RmvAllFltItms": "Remove all filter items",
+    "AddFltItm": "Add filter item",
+    "NavBckToMstr": "Navigate back to master",
+    "VlMstLssTn": "The value must be less than",
+    "VlMstGtTn": "The value must be greater than",
+    "IncrctFt": "Icorrect format",
+    "IncrctDtFt": "Icorrect date format",
+    "ClNmb": "Number of columns",
+    "Cancel": "Cancel",
+    "Ok": "Ok",
+    "NoClSel": "No columns selected",
+
+    "ErrorTxt": "Error :",
+    "ErrorTp": "Error of type",
+    "SttsTxt": "status:",
+    "SttsText": "Status Text:",
+    "ErrorCd": "error code:",
+    "ErrorDscr": "error descr:",
+    "ValidError": "Validation Error.",
+    "ReqMxLn": "Required max length",
+    "ReqMinLn": "Required min length",
+    "ReqFld": "Required field",
+
+    "RfrshTbl": "Refresh table",
+    "TblClmns": "Table columns",
+
+    "EItm": "Modify Item",
+    "DItm": "Delete Item",
+    "VItm": "View Item",
+    "AItm": "Add Item",
+    "DSel": "Delete Selected",
+    "Prmssn": "Permission",
+    "AccDen": "Access denied",
+
+    "NabBckMstr": "Navigate back to master",
+    "HideDtls": "Hide details",
+    "Nvm2mntallwd": "Navigating to detail form is not allowed in One-to-Many mode",
+
+    "ShwTree": "Show Tree",
+    "ShwTbl": "Show Table",
+    "RdSbtms": "Read Subitems",
+    "SlctFls": "Select files",
+    "DwnLd": "Download file"
+
+  }
+}
+````
+
+##### ru.json
+in the `rupbes.firstapp.Domain.Shared\Localization\CmSt\ru.json`-file copy the content 
+
+````json
+{
+  "culture": "ru",
+  "texts": {
+    "FullScan": "Полное сканирование",
+    "FltNtAppl": "Не удалось применить фильтр, так как не все атрибуты установлены",
+    "NAllPrpsAreSet": "Не все свойства установлены",
+    "SItm": "Выбрать элемент",
+    "NtAllMstSet": "Не все мастера были установлены",
+
+
+
+    "RmCurrFltItm": "Удалить текущий элемент фильтра",
+    "ShowDtDlg": "Показать диалог даты",
+    "FltVal": "Значение фильтра",
+    "Oprtr": "Оператор",
+    "ClNm": "Имя столбца",
+    "ApplFlt": "Применить фильтр",
+    "RmvAllFltItms": "Удалить все элементы фильтра",
+    "AddFltItm": "Добавить элемент фильтра",
+    "NavBckToMstr": "Вернуться к мастеру",
+    "VlMstLssTn": "Значение должно быть меньше чем",
+    "VlMstGtTn": "Значение должно быть больше чем",
+    "IncrctFt": "Неверный формат",
+    "IncrctDtFt": "Неверный формат даты",
+    "ClNmb": "Число столбцов",
+    "Cancel": "Отмена",
+    "Ok": "Ok",
+    "NoClSel": "Столбцы не выбраны",
+
+    "ErrorTxt": "Ошибка:",
+    "ErrorTp": "Ошибка типа",
+    "SttsTxt": "статус:",
+    "SttsText": "Текст состояния:",
+    "ErrorCd": "Код ошибки:",
+    "ErrorDscr": "описание ошибки:",
+    "ValidError": "Ошибка проверки.",
+    "ReqMxLn": "Требуемая максимальная длина",
+    "ReqMinLn": "Требуемая минимальная длина",
+    "ReqFld": "Обязательное поле",
+
+    "RfrshTbl": "Обновить таблицу",
+    "TblClmns": "Столбцы таблицы",
+
+    "EItm": "Изменить",
+    "DItm": "Удалить",
+    "VItm": "Просмотреть",
+    "AItm": "Добавить",
+    "DSel": "Удалить выбранные",
+    "Prmssn": "Разрешение",
+    "AccDen": "Доступ запрещен",
+
+    "NabBckMstr": "Вернуться к мастеру",
+    "HideDtls": "Скрыть детали",
+    "Nvm2mntallwd": "Переход к подробной форме не разрешен в режиме Один ко многим.",
+
+    "ShwTree": "Показать дерево",
+    "ShwTbl": "Показать таблицу",
+    "RdSbtms": "Перечитать вложенные",
+    "SlctFls": "Выбрать файлы",
+    "DwnLd": "Скачать файл"
+
+  }
+}
+````
+
+##### About Common Strings Resource Content
+- For each new DTO-class which will be generated according to the instruction of the article 404 First View (PhoneType)
