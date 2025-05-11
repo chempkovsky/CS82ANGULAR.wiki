@@ -56,3 +56,20 @@
     "firstapp::PhbkPhoneTypeDto:ScanByPrimary": "filter by Primary",
     "CmSt::FltNtAppl": "Could not apply filter as not all attributes are set",
 ````
+- In the lines above remove `firstapp::`-prefix and copy them in `Localization\firstapp\en.json`-file of the `rupbes.firstapp.Domain.Shared.csproj`-project. Here is a result:
+````
+    "PhbkPhoneTypeDto:PluralTitle": "Phone Types",
+    "PhbkPhoneTypeDto:Id": "Phone Type Id",
+    "PhbkPhoneTypeDto:PhoneTypeName": "Phone Type Name",
+    "PhbkPhoneTypeDto:PhoneTypeDesc": "Phone Type Description",
+    "PhbkPhoneTypeDto:ConcurrencyStamp": "Concurrency Stamp",
+    "PhbkPhoneTypeDto:ScanByPrimary": "filter by Primary",
+````
+- Translate phrases, and insert translation in the file `Localization\firstapp\ru.json`
+
+- In the lines above remove `CmSt::`-prefix and copy them in `Localization\CmSt\en.json`-file of the `rupbes.firstapp.Domain.Shared.csproj`-project. Here is a result:
+````
+    "FullScan": "full scan",
+    "FltNtAppl": "Could not apply filter as not all attributes are set",
+````
+- Translate phrases, and insert translation in the file `Localization\CmSt\ru.json`
