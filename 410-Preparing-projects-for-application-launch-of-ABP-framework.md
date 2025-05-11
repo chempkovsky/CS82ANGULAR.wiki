@@ -39,3 +39,6 @@ In the terminal window run the command
 ng serve -o
 ````
 
+- login as `admin/1q2w3E*`. Here is a result:
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki410s01.png)
