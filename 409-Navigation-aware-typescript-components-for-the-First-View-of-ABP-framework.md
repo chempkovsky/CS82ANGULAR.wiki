@@ -1,4 +1,11 @@
 #### [ Note ](#Note)
+#### [ Localization ](#Localization)
+- [ Localization Rv ](#Localization-Rv)
+- [ Localization Ra ](#Localization-Ra)
+- [ Localization Ru ](#Localization-Ru)
+- [ Localization Rd ](#Localization-Rd)
+
+
 
 ### Note
 - Repeat all the steps of the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/018.1-Navigation-aware-typescript-components-for-the-First-View-(Material-UI))
@@ -76,4 +83,47 @@ function configureRoutes() {
   ]);
 }
 ````
+
+### Localization
+#### Localization Rv 
+- After `01960-Rv.abp.json`-batch, close batch dialog and
+  - select `01821-RV.component.json` and click next
+  - select `ViewRouterFormForView.abp.json.t4` and click next
+  - **Do not save the generated content**, but copy the content in the clipboard
+  - repeat the steps as describes for [ Sform ](https://github.com/chempkovsky/CS82ANGULAR/wiki/408-Typescript-Classes-for-the-First-View-of-ABP-framework#localization-sform)
+
+#### Localization Ra 
+- After `01962-Ra.abp.json`-batch, close batch dialog and
+  - select `01823-RA.component.json` and click next
+  - select `AddRouterFormForView.abp.json.t4` and click next
+  - **Do not save the generated content**, but copy the content in the clipboard
+  - repeat the steps as describes for [ Sform ](https://github.com/chempkovsky/CS82ANGULAR/wiki/408-Typescript-Classes-for-the-First-View-of-ABP-framework#localization-sform)
+
+#### Localization Ru 
+- After `01964-Ru.abp.json`-batch, close batch dialog and
+  - select `01825-RU.component.json` and click next
+  - select `UpdRouterFormForView.abp.json.t4` and click next
+  - **Do not save the generated content**, but copy the content in the clipboard
+  - repeat the steps as describes for [ Sform ](https://github.com/chempkovsky/CS82ANGULAR/wiki/408-Typescript-Classes-for-the-First-View-of-ABP-framework#localization-sform)
+
+#### Localization Rd 
+- After `01966-Rd.abp.json`-batch, close batch dialog and
+  - select `01827-RD.component.json` and click next
+  - select `DelRouterFormForView.abp.json.t4` and click next
+  - **Do not save the generated content**, but copy the content in the clipboard
+  - repeat the steps as describes for [ Sform ](https://github.com/chempkovsky/CS82ANGULAR/wiki/408-Typescript-Classes-for-the-First-View-of-ABP-framework#localization-sform)
+
+#### Localization Rl 
+- After `01968-Rl.abp.json`-batch, close batch dialog and
+  - select `01921-Rlist.component.json` and click next
+  - select `ListRouterFormForView.abp.json.t4` and click next
+  - **Do not save the generated content**, but copy the content in the clipboard
+  - repeat the steps as describes for [ Sform ](https://github.com/chempkovsky/CS82ANGULAR/wiki/408-Typescript-Classes-for-the-First-View-of-ABP-framework#localization-sform)
+
+#### Localization Rdl 
+- After `02020-Rdl.abp.json`-batch, close batch dialog and
+  - select `02021-Rdlist.component.json` and click next
+  - select `DListRouterFormForView.abp.json.t4` and click next
+  - **Do not save the generated content**, but copy the content in the clipboard
+  - repeat the steps as describes for [ Sform ](https://github.com/chempkovsky/CS82ANGULAR/wiki/408-Typescript-Classes-for-the-First-View-of-ABP-framework#localization-sform)
 
