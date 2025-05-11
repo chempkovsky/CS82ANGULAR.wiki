@@ -8,6 +8,24 @@
 
 ### Note
 - Repeat all the steps of the [article](https://github.com/chempkovsky/CS82ANGULAR/wiki/017.1-Typescript-Classes-for-the-First-View-(Material-UI))
+
+
+- UI List properties is as follows:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki408s01.png)
+</details>
+
+
+- UI Form properties is as follows:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki408s02.png)
+</details>
+
+
 #### Instead of
   - `01400-WebApiService.json`
   - `01420-SForm.json`
