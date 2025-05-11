@@ -4,6 +4,8 @@
 - [ Localization Ra ](#Localization-Ra)
 - [ Localization Ru ](#Localization-Ru)
 - [ Localization Rd ](#Localization-Rd)
+- [ Localization Rl ](#Localization-Rl)
+- [ Localization Rdl ](#Localization-Rdl)
 
 
 
