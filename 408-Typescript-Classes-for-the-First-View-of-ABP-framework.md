@@ -25,15 +25,15 @@
 #### You should use
   - `01400-AbpWebApiService.json`
   - `01420-SForm.abp.json`
-  - `01420-SForm.module.service.abp.json`
+  - `01420-SForm.module.service.bootstrap.json` (**bootstrap!!!**)
   - `01500-Vform.abp.json`
-  - `01550-Vform.module.service.abp.json`
+  - `01550-Vform.module.service.bootstrap.json` (**bootstrap!!!**)
   - `01502-Aform.abp.json`
-  - `01552-Aform.module.service.abp.json`
+  - `01552-Aform.module.service.bootstrap.json` (**bootstrap!!!**)
   - `01504-Uform.abp.json`
-  - `01554-Uform.module.service.abp.json`
+  - `01554-Uform.module.service.bootstrap.json` (**bootstrap!!!**)
   - `01506-Dform.abp.json`
-  - `01556-Dform.module.service.abp.json`
+  - `01556-Dform.module.service.bootstrap.json` (**bootstrap!!!**)
   - `01600-Lform.abp.json` **do not generate this component!!!**
   - `01600-Lform.module.service.abp.json` **do not generate this component!!!**
 
