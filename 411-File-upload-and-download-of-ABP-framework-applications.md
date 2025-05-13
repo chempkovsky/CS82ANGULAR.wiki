@@ -231,9 +231,12 @@ namespace rupbes.firstapp.Controllers
 </details>
 
 - Modify `DependsOn`-attribute of the `firstappHttpApiModule`-class of the `rupbes.firstapp.HttpApi.csproj`-project
+
 <details>
   <summary>Click to show the code</summary>
+
 ````csharp
+
  [DependsOn(
 ...
     typeof(AbpBlobStoringModule)
@@ -244,6 +247,7 @@ public class firstappHttpApiModule : AbpModule
 </details>
 
 - In the `ItemGroup` of `rupbes.firstapp.HttpApi.Host.csproj` add a reference onto `Volo.Abp.BlobStoring.FileSystem`-package. 
+
 <details>
   <summary>Click to show the code</summary>
 
@@ -260,8 +264,10 @@ public class firstappHttpApiModule : AbpModule
 </details>
 
 - Modify `DependsOn`-attribute of the `firstappHttpApiHostModule`-class of the `rupbes.firstapp.HttpApi.Host.csproj`-project
+
 <details>
   <summary>Click to show the code</summary>
+
 ````csharp
  [DependsOn(
 ...
@@ -270,9 +276,10 @@ public class firstappHttpApiModule : AbpModule
 public class firstappHttpApiHostModule : AbpModule
 ...
 ````
+
 </details>
 
-Modify `ConfigureServices`-method of the `firstappHttpApiHostModule`-class of the `rupbes.firstapp.HttpApi.Host.csproj`-project
+- Modify `ConfigureServices`-method of the `firstappHttpApiHostModule`-class of the `rupbes.firstapp.HttpApi.Host.csproj`-project
 
 <details>
   <summary>Click to show the code</summary>
@@ -337,14 +344,14 @@ Modify `ConfigureServices`-method of the `firstappHttpApiHostModule`-class of th
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s03)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s03.png)
 </details>
 
 - UI Form properties is as follows:
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s04)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s04.png)
 </details>
 
 Modify `app-routing.module.ts`-file as follows:
