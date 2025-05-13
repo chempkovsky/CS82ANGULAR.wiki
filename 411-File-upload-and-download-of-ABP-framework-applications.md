@@ -4,6 +4,7 @@
 ##### [ Dto ](#Dto)
 ##### [ Web Api ](#Web-Api)
 ##### [ Typescript Classes ](#Typescript-Classes)
+##### [ Result ](#Result)
 
 ##### Note
 - To work with files, it is enough to declare an entity with a property of the `string`-type and `[DataType(DataType.Upload)]`-attribute. This property will be used to story a file-name in the database. 
@@ -346,6 +347,39 @@ Modify `ConfigureServices`-method of the `firstappHttpApiHostModule`-class of th
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s04)
 </details>
 
+Modify `app-routing.module.ts`-file as follows:
+<details>
+  <summary>Click to show the code</summary>
+
+````js
+const routes: Routes = [
+...
+
+/////////////////////////////////////////////////////////////////////////
+{ path: 'PhbkFileDto/ViewPhbkFileDto/:hf2/:id2', canActivate:[AppGlblSettingsServiceCanActivateFn],
+  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-rv-lazy.routing.module').then(m => m.PhbkFileDtoRvLazyRoutingModule),
+  data: {pm:'firstapp.PhbkFileDto', vn: 'PhbkFileDto', va: 'v', /* sf: true,  title: 'View File', */ hf: 'hf2',  id: 'id2', dp: 2}},
+
+{ path: 'PhbkFileDto/AddPhbkFileDto/:hf2', canActivate:[AppGlblSettingsServiceCanActivateFn],
+  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-ra-lazy.routing.module').then(m => m.PhbkFileDtoRaLazyRoutingModule),
+  data: {pm:'firstapp.PhbkFileDto.a', vn: 'PhbkFileDto', va: 'a', /* sf: true,  title: 'Add File', */ hf: 'hf2',  dp: 2}},
+
+{ path: 'PhbkFileDto/DelPhbkFileDto/:hf2/:id2', canActivate:[AppGlblSettingsServiceCanActivateFn],
+  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-rd-lazy.routing.module').then(m => m.PhbkFileDtoRdLazyRoutingModule),
+  data: {pm:'firstapp.PhbkFileDto.d', vn: 'PhbkFileDto', va: 'd', /* sf: true,  title: 'Delete File', */ hf: 'hf2',  id: 'id2',  dp: 2}},
+
+{ path: 'PhbkFileDto', canActivate:[AppGlblSettingsServiceCanActivateFn], 
+  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-rl-lazy.routing.module').then(m => m.PhbkFileDtoRlLazyRoutingModule),
+  data: {pm:'firstapp.PhbkFileDto', vn: 'PhbkFileDto', va: 'l', ms: true,  fh: 2, mh: 16, nh: 8, sf: true, /* title: 'Files', */  dp: 1, uid: 'c9daf6bddac646dfb568437fe280e49f' }  },
+/////////////////////////////////////////////////////////////////////////
+{ path: 'RDLPhbkFileDto', canActivate:[AppGlblSettingsServiceCanActivateFn],
+  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-rdl-lazy.routing.module').then(m => m.PhbkFileDtoRdlLazyRoutingModule),
+  data: {pm:'firstapp.PhbkFileDto', vn: 'PhbkFileDto', va: 'l', ms: true, np: 'RDL', fh: 2, mh: 16, nh: 8, sf: true, /* title: 'Files', */  dp: 1, uid: 'ba198636ba014dbfa97d4cc7d0080265' }  },
+];
+
+````
+</details>
+
 Modify `route.provider.ts`-file as follows:
 <details>
   <summary>Click to show the code</summary>
@@ -407,4 +441,27 @@ function configureRoutes() {
   ]);
 }
 ````
+</details>
+
+##### Result
+After adding files you can download them
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s05.png)
+</details>
+
+Or you can add the file
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s06.png)
+</details>
+
+On the disk we have
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s07.png)
 </details>
