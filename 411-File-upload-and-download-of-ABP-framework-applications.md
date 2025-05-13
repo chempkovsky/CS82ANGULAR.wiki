@@ -3,6 +3,7 @@
 ##### [ Modify DBContext ](#Modify-DBContext)
 ##### [ Dto ](#Dto)
 ##### [ Web Api ](#Web-Api)
+##### [ Typescript Classes ](#Typescript-Classes)
 
 ##### Note
 - To work with files, it is enough to declare an entity with a property of the `string`-type and `[DataType(DataType.Upload)]`-attribute. This property will be used to story a file-name in the database. 
@@ -11,6 +12,9 @@
 
 ##### Entity
 - In the `Phbk` folder of the `rupbes.firstapp.Domain.csproj` project, create a class as shown below. We have composite primary key which inludes `FlNm`.
+
+<details>
+  <summary>Click to show the code</summary>
 
 ````csharp
 using System;
@@ -64,8 +68,13 @@ namespace rupbes.firstapp.Phbk
 }
 ````
 
+</details>
+
 ##### Modify DBContext
 - Repeat the steps of the [403 Modify DBContext for the first entity (PhoneType)](https://github.com/chempkovsky/CS82ANGULAR/wiki/403-Modify-DBContext-for-the-first-entity-(PhoneType)). `OnModelCreating` must be as follows:
+
+<details>
+  <summary>Click to show the code</summary>
 
 ````csharp
     protected override void OnModelCreating(ModelBuilder builder)
@@ -123,6 +132,7 @@ namespace rupbes.firstapp.Phbk
         }
     }
 ````
+</details>
 
 ##### Dto
 - Repeat the steps of the [404 First View (PhoneType). Wizard repository](https://github.com/chempkovsky/CS82ANGULAR/wiki/404-First-View-(PhoneType).-Wizard-repository.) 
@@ -143,6 +153,10 @@ namespace rupbes.firstapp.Phbk
 </details>
 
 - After generation code open the file `PhbkFileDtoWebApiController.cs`. At the begining of the file you will find the instructions:
+
+<details>
+  <summary>Click to show the code</summary>
+
 ````csharp
 /*
 ...
@@ -182,8 +196,12 @@ namespace rupbes.firstapp.Phbk
     }  
 */
 ````
+</details>
 
 So in the `Controllers`-folder of the `rupbes.firstapp.HttpApi.csproj`-project create a class:
+<details>
+  <summary>Click to show the code</summary>
+
 ````csharp
 using Volo.Abp.BlobStoring;
 
@@ -193,8 +211,12 @@ namespace rupbes.firstapp.Controllers
     public class PhbkFileDtoBlobContainer { }
 }
 ````
+</details>
 
 - In the `ItemGroup` of `rupbes.firstapp.HttpApi.csproj`-project add a reference onto `Volo.Abp.BlobStoring`-package. In our case it is `Version="9.1.0"`. Make sure to install the correct version of the package, as the version may be different in your case. It depends on the version of abp installed on your computer.
+
+<details>
+  <summary>Click to show the code</summary>
 
 ````xml
   <ItemGroup>
@@ -205,8 +227,11 @@ namespace rupbes.firstapp.Controllers
     <PackageReference Include="Volo.Abp.BlobStoring" Version="9.1.0" />
   </ItemGroup>
 ````
+</details>
 
 - Modify `DependsOn`-attribute of the `firstappHttpApiModule`-class of the `rupbes.firstapp.HttpApi.csproj`-project
+<details>
+  <summary>Click to show the code</summary>
 ````csharp
  [DependsOn(
 ...
@@ -215,8 +240,11 @@ namespace rupbes.firstapp.Controllers
 public class firstappHttpApiModule : AbpModule
 ...
 ````
+</details>
 
 - In the `ItemGroup` of `rupbes.firstapp.HttpApi.Host.csproj` add a reference onto `Volo.Abp.BlobStoring.FileSystem`-package. 
+<details>
+  <summary>Click to show the code</summary>
 
 ````xml
   <ItemGroup>
@@ -228,7 +256,11 @@ public class firstappHttpApiModule : AbpModule
     <PackageReference Include="Volo.Abp.BlobStoring.FileSystem" Version="9.1.0" />
   </ItemGroup>
 ````
+</details>
+
 - Modify `DependsOn`-attribute of the `firstappHttpApiHostModule`-class of the `rupbes.firstapp.HttpApi.Host.csproj`-project
+<details>
+  <summary>Click to show the code</summary>
 ````csharp
  [DependsOn(
 ...
@@ -237,9 +269,13 @@ public class firstappHttpApiModule : AbpModule
 public class firstappHttpApiHostModule : AbpModule
 ...
 ````
-
+</details>
 
 Modify `ConfigureServices`-method of the `firstappHttpApiHostModule`-class of the `rupbes.firstapp.HttpApi.Host.csproj`-project
+
+<details>
+  <summary>Click to show the code</summary>
+
 ````csharp
     public override void ConfigureServices(ServiceConfigurationContext context)
     {
@@ -290,3 +326,85 @@ Modify `ConfigureServices`-method of the `firstappHttpApiHostModule`-class of th
 
     }
 ````
+</details>
+
+##### Typescript Classes
+- Repeat the steps of the [408 Typescript Classes for the First View of ABP framework](https://github.com/chempkovsky/CS82ANGULAR/wiki/408-Typescript-Classes-for-the-First-View-of-ABP-framework).
+- Repeat the steps of the [409 Navigation aware typescript components for the First View of ABP framework](https://github.com/chempkovsky/CS82ANGULAR/wiki/409-Navigation-aware-typescript-components-for-the-First-View-of-ABP-framework).
+
+- UI List properties is as follows:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s03)
+</details>
+
+- UI Form properties is as follows:
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s04)
+</details>
+
+Modify `route.provider.ts`-file as follows:
+<details>
+  <summary>Click to show the code</summary>
+
+````js
+import { RoutesService, eLayoutType } from '@abp/ng.core';
+import { inject, provideAppInitializer } from '@angular/core';
+
+export const APP_ROUTE_PROVIDER = [
+  provideAppInitializer(() => {
+    configureRoutes();
+  }),
+];
+
+function configureRoutes() {
+  const routes = inject(RoutesService);
+  routes.add([
+      {
+        path: '/',
+        name: '::Menu:Home',
+        iconClass: 'fas fa-home',
+        order: 1,
+        layout: eLayoutType.application,
+      },
+      {
+        path: '/RDLPhbkPhoneTypeDto',
+        name: 'Phone Type Dlg',
+        requiredPolicy: 'firstapp.PhbkPhoneTypeDto',
+        iconClass: 'fas fa-phone',
+        order: 20,
+        layout: eLayoutType.application,
+      },
+      {
+        path: '/PhbkPhoneTypeDto',
+        name: 'Phone Type',
+        requiredPolicy: 'firstapp.PhbkPhoneTypeDto',
+        iconClass: 'fas fa-phone',
+        order: 30,
+        layout: eLayoutType.application,
+      },
+
+      {
+        path: '/RDLPhbkFileDto',
+        name: 'Phone book file Dlg',
+        requiredPolicy: 'firstapp.PhbkFileDto',
+        iconClass: 'fas fa-file',
+        order: 40,
+        layout: eLayoutType.application,
+      },
+      {
+        path: '/PhbkFileDto',
+        name: 'Phone book file',
+        requiredPolicy: 'firstapp.PhbkFileDto',
+        iconClass: 'fas fa-file',
+        order: 50,
+        layout: eLayoutType.application,
+      }
+
+  ]);
+}
+````
+</details>
