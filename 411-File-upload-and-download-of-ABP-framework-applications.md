@@ -2,6 +2,7 @@
 ##### [ Entity ](#Entity)
 ##### [ Modify DBContext ](#Modify-DBContext)
 ##### [ Dto ](#Dto)
+##### [ Web Api ](#Web-Api)
 
 ##### Note
 - To work with files, it is enough to declare an entity with a property of the `string`-type and `[DataType(DataType.Upload)]`-attribute. This property will be used to story a file-name in the database. 
@@ -64,7 +65,7 @@ namespace rupbes.firstapp.Phbk
 ````
 
 ##### Modify DBContext
-Repeat the steps of the [403 Modify DBContext for the first entity (PhoneType)](https://github.com/chempkovsky/CS82ANGULAR/wiki/403-Modify-DBContext-for-the-first-entity-(PhoneType)). `OnModelCreating` must be as follows:
+- Repeat the steps of the [403 Modify DBContext for the first entity (PhoneType)](https://github.com/chempkovsky/CS82ANGULAR/wiki/403-Modify-DBContext-for-the-first-entity-(PhoneType)). `OnModelCreating` must be as follows:
 
 ````csharp
     protected override void OnModelCreating(ModelBuilder builder)
@@ -96,7 +97,7 @@ Repeat the steps of the [403 Modify DBContext for the first entity (PhoneType)](
     }
 ````
 
-`ConfigurefirstappDbContext` must be as follows:
+- `ConfigurefirstappDbContext` must be as follows:
 ````csharp
     public static class firstappDbContextCreatingExtensions
     {
@@ -124,7 +125,7 @@ Repeat the steps of the [403 Modify DBContext for the first entity (PhoneType)](
 ````
 
 ##### Dto
-Repeat the steps of the [404 First View (PhoneType). Wizard repository](https://github.com/chempkovsky/CS82ANGULAR/wiki/404-First-View-(PhoneType).-Wizard-repository.) 
+- Repeat the steps of the [404 First View (PhoneType). Wizard repository](https://github.com/chempkovsky/CS82ANGULAR/wiki/404-First-View-(PhoneType).-Wizard-repository.) 
 
 <details>
   <summary>Click to show the picture</summary>
@@ -132,3 +133,160 @@ Repeat the steps of the [404 First View (PhoneType). Wizard repository](https://
 ![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s01.png)
 </details>
 
+##### Web Api
+- Repeat the steps of the [405 First Web Api Service (PhoneType)](https://github.com/chempkovsky/CS82ANGULAR/wiki/405-First-Web-Api-Service-(PhoneType)) 
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s02.png)
+</details>
+
+- After generation code open the file `PhbkFileDtoWebApiController.cs`. At the begining of the file you will find the instructions:
+````csharp
+/*
+...
+
+  // == 3 ==
+  // read this: https://docs.abp.io/en/abp/latest/Blob-Storing
+  // 3.1. add "Volo.Abp.BlobStoring" package to the ".csproj"-file
+  // 3.2. add [DependsOn(typeof(AbpBlobStoringModule))] to the ABP module class inside your project.
+  // create a class  "PhbkFileDtoBlobContainer" like seen
+  //
+    [BlobContainerName("phbk-file-dto")]
+    public class PhbkFileDtoBlobContainer {}
+    
+
+
+  // 3.3.create this class in the same folder as for the "PhbkFileDtoService"-class
+  // 3.3.in the project XXX.HttpApi.Host.csproj
+  //        in the module class 
+  //           in the "ConfigureServices"-method write something like seen below:
+
+    public override void ConfigureServices(ServiceConfigurationContext context)
+    {
+...
+        Configure<AbpBlobStoringOptions>(options =>
+        {
+            options.Containers.Configure("phbk-file-dto", container =>
+            {
+                container.IsMultiTenant = false; // or true
+                container.UseFileSystem(fileSystem =>
+                {
+                    fileSystem.BasePath = "C:\\temp\phbk-file-dto"; // or any folder you like or use something like this configuration["AbpBlobStoringOptions:PhbkFileDto"]
+                });
+            });
+        });
+
+...
+    }  
+*/
+````
+
+So in the `Controllers`-folder of the `rupbes.firstapp.HttpApi.csproj`-project create a class:
+````csharp
+using Volo.Abp.BlobStoring;
+
+namespace rupbes.firstapp.Controllers
+{
+    [BlobContainerName("phbk-file-dto")]
+    public class PhbkFileDtoBlobContainer { }
+}
+````
+
+- In the `ItemGroup` of `rupbes.firstapp.HttpApi.csproj`-project add a reference onto `Volo.Abp.BlobStoring`-package. In our case it is `Version="9.1.0"`. Make sure to install the correct version of the package, as the version may be different in your case. It depends on the version of abp installed on your computer.
+
+````xml
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.PermissionManagement.HttpApi" Version="9.1.0" />
+    <PackageReference Include="Volo.Abp.FeatureManagement.HttpApi" Version="9.1.0" />
+    <PackageReference Include="Volo.Abp.SettingManagement.HttpApi" Version="9.1.0" />
+
+    <PackageReference Include="Volo.Abp.BlobStoring" Version="9.1.0" />
+  </ItemGroup>
+````
+
+- Modify `DependsOn`-attribute of the `firstappHttpApiModule`-class of the `rupbes.firstapp.HttpApi.csproj`-project
+````csharp
+ [DependsOn(
+...
+    typeof(AbpBlobStoringModule)
+    )]
+public class firstappHttpApiModule : AbpModule
+...
+````
+
+- In the `ItemGroup` of `rupbes.firstapp.HttpApi.Host.csproj` add a reference onto `Volo.Abp.BlobStoring.FileSystem`-package. 
+
+````xml
+  <ItemGroup>
+    <PackageReference Include="Volo.Abp.AspNetCore.MultiTenancy" Version="9.1.0" />
+    <PackageReference Include="Volo.Abp.Autofac" Version="9.1.0" />
+    <PackageReference Include="Volo.Abp.AspNetCore.Serilog" Version="9.1.0" />
+    <PackageReference Include="Volo.Abp.Swashbuckle" Version="9.1.0" />
+
+    <PackageReference Include="Volo.Abp.BlobStoring.FileSystem" Version="9.1.0" />
+  </ItemGroup>
+````
+- Modify `DependsOn`-attribute of the `firstappHttpApiHostModule`-class of the `rupbes.firstapp.HttpApi.Host.csproj`-project
+````csharp
+ [DependsOn(
+...
+    typeof(AbpBlobStoringFileSystemModule)
+    )]
+public class firstappHttpApiHostModule : AbpModule
+...
+````
+
+
+Modify `ConfigureServices`-method of the `firstappHttpApiHostModule`-class of the `rupbes.firstapp.HttpApi.Host.csproj`-project
+````csharp
+    public override void ConfigureServices(ServiceConfigurationContext context)
+    {
+        var configuration = context.Services.GetConfiguration();
+        var hostingEnvironment = context.Services.GetHostingEnvironment();
+
+        if (!configuration.GetValue<bool>("App:DisablePII"))
+        {
+            Microsoft.IdentityModel.Logging.IdentityModelEventSource.ShowPII = true;
+            Microsoft.IdentityModel.Logging.IdentityModelEventSource.LogCompleteSecurityArtifact = true;
+        }
+
+        if (!configuration.GetValue<bool>("AuthServer:RequireHttpsMetadata"))
+        {
+            Configure<OpenIddictServerAspNetCoreOptions>(options =>
+            {
+                options.DisableTransportSecurityRequirement = true;
+            });
+            
+            Configure<ForwardedHeadersOptions>(options =>
+            {
+                options.ForwardedHeaders = ForwardedHeaders.XForwardedProto;
+            });
+        }
+
+        ConfigureAuthentication(context);
+        ConfigureUrls(configuration);
+        ConfigureBundles();
+        ConfigureConventionalControllers();
+        ConfigureHealthChecks(context);
+        ConfigureSwagger(context, configuration);
+        ConfigureVirtualFileSystem(context);
+        ConfigureCors(context, configuration);
+
+// start of the modification
+        Configure<AbpBlobStoringOptions>(options =>
+        {
+            options.Containers.Configure("phbk-file-dto", container =>
+            {
+                container.IsMultiTenant = false; // or true
+                container.UseFileSystem(fileSystem =>
+                {
+                    fileSystem.BasePath = "C:\\temp\\phbk-file-dto"; // or any folder you like or use something like this configuration["AbpBlobStoringOptions:PhbkFileDto"]
+                });
+            });
+        });
+// end of the modification
+
+    }
+````
