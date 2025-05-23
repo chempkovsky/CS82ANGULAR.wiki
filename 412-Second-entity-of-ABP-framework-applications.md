@@ -10,7 +10,7 @@
 - Our second entity will be PhbkEnterprise. We just follow the same steps as for [020 Second entity: Enterprise](https://github.com/chempkovsky/CS82ANGULAR/wiki/020-Second-entity:-Enterprise)
 
 ##### Entity
-- In the `Phbk` folder of the `rupbes.firstapp.Domain.csproj` project, create a class as shown below. 
+- In the `Phbk` folder of the `rupbes.firstapp.Domain.csproj` project, create a class as shown below. We inherit the class from Entity<int>
 
 <details>
   <summary>Click to show the code</summary>
@@ -169,191 +169,12 @@ namespace rupbes.firstapp.Phbk
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s02.png)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki412s02.png)
 </details>
 
-- After generation code open the file `PhbkFileDtoWebApiController.cs`. At the begining of the file you will find the instructions:
-
-<details>
-  <summary>Click to show the code</summary>
-
-````csharp
-/*
-...
-
-  // == 3 ==
-  // read this: https://docs.abp.io/en/abp/latest/Blob-Storing
-  // 3.1. add "Volo.Abp.BlobStoring" package to the ".csproj"-file
-  // 3.2. add [DependsOn(typeof(AbpBlobStoringModule))] to the ABP module class inside your project.
-  // create a class  "PhbkFileDtoBlobContainer" like seen
-  //
-    [BlobContainerName("phbk-file-dto")]
-    public class PhbkFileDtoBlobContainer {}
-    
 
 
-  // 3.3.create this class in the same folder as for the "PhbkFileDtoService"-class
-  // 3.3.in the project XXX.HttpApi.Host.csproj
-  //        in the module class 
-  //           in the "ConfigureServices"-method write something like seen below:
 
-    public override void ConfigureServices(ServiceConfigurationContext context)
-    {
-...
-        Configure<AbpBlobStoringOptions>(options =>
-        {
-            options.Containers.Configure("phbk-file-dto", container =>
-            {
-                container.IsMultiTenant = false; // or true
-                container.UseFileSystem(fileSystem =>
-                {
-                    fileSystem.BasePath = "C:\\temp\phbk-file-dto"; // or any folder you like or use something like this configuration["AbpBlobStoringOptions:PhbkFileDto"]
-                });
-            });
-        });
-
-...
-    }  
-*/
-````
-</details>
-
-So in the `Controllers`-folder of the `rupbes.firstapp.HttpApi.csproj`-project create a class:
-<details>
-  <summary>Click to show the code</summary>
-
-````csharp
-using Volo.Abp.BlobStoring;
-
-namespace rupbes.firstapp.Controllers
-{
-    [BlobContainerName("phbk-file-dto")]
-    public class PhbkFileDtoBlobContainer { }
-}
-````
-</details>
-
-- In the `ItemGroup` of `rupbes.firstapp.HttpApi.csproj`-project add a reference onto `Volo.Abp.BlobStoring`-package. In our case it is `Version="9.1.0"`. Make sure to install the correct version of the package, as the version may be different in your case. It depends on the version of abp installed on your computer.
-
-<details>
-  <summary>Click to show the code</summary>
-
-````xml
-  <ItemGroup>
-    <PackageReference Include="Volo.Abp.PermissionManagement.HttpApi" Version="9.1.0" />
-    <PackageReference Include="Volo.Abp.FeatureManagement.HttpApi" Version="9.1.0" />
-    <PackageReference Include="Volo.Abp.SettingManagement.HttpApi" Version="9.1.0" />
-
-    <PackageReference Include="Volo.Abp.BlobStoring" Version="9.1.0" />
-  </ItemGroup>
-````
-</details>
-
-- Modify `DependsOn`-attribute of the `firstappHttpApiModule`-class of the `rupbes.firstapp.HttpApi.csproj`-project
-
-<details>
-  <summary>Click to show the code</summary>
-
-````csharp
-
- [DependsOn(
-...
-    typeof(AbpBlobStoringModule)
-    )]
-public class firstappHttpApiModule : AbpModule
-...
-````
-</details>
-
-- In the `ItemGroup` of `rupbes.firstapp.HttpApi.Host.csproj` add a reference onto `Volo.Abp.BlobStoring.FileSystem`-package. 
-
-<details>
-  <summary>Click to show the code</summary>
-
-````xml
-  <ItemGroup>
-    <PackageReference Include="Volo.Abp.AspNetCore.MultiTenancy" Version="9.1.0" />
-    <PackageReference Include="Volo.Abp.Autofac" Version="9.1.0" />
-    <PackageReference Include="Volo.Abp.AspNetCore.Serilog" Version="9.1.0" />
-    <PackageReference Include="Volo.Abp.Swashbuckle" Version="9.1.0" />
-
-    <PackageReference Include="Volo.Abp.BlobStoring.FileSystem" Version="9.1.0" />
-  </ItemGroup>
-````
-</details>
-
-- Modify `DependsOn`-attribute of the `firstappHttpApiHostModule`-class of the `rupbes.firstapp.HttpApi.Host.csproj`-project
-
-<details>
-  <summary>Click to show the code</summary>
-
-````csharp
- [DependsOn(
-...
-    typeof(AbpBlobStoringFileSystemModule)
-    )]
-public class firstappHttpApiHostModule : AbpModule
-...
-````
-
-</details>
-
-- Modify `ConfigureServices`-method of the `firstappHttpApiHostModule`-class of the `rupbes.firstapp.HttpApi.Host.csproj`-project
-
-<details>
-  <summary>Click to show the code</summary>
-
-````csharp
-    public override void ConfigureServices(ServiceConfigurationContext context)
-    {
-        var configuration = context.Services.GetConfiguration();
-        var hostingEnvironment = context.Services.GetHostingEnvironment();
-
-        if (!configuration.GetValue<bool>("App:DisablePII"))
-        {
-            Microsoft.IdentityModel.Logging.IdentityModelEventSource.ShowPII = true;
-            Microsoft.IdentityModel.Logging.IdentityModelEventSource.LogCompleteSecurityArtifact = true;
-        }
-
-        if (!configuration.GetValue<bool>("AuthServer:RequireHttpsMetadata"))
-        {
-            Configure<OpenIddictServerAspNetCoreOptions>(options =>
-            {
-                options.DisableTransportSecurityRequirement = true;
-            });
-            
-            Configure<ForwardedHeadersOptions>(options =>
-            {
-                options.ForwardedHeaders = ForwardedHeaders.XForwardedProto;
-            });
-        }
-
-        ConfigureAuthentication(context);
-        ConfigureUrls(configuration);
-        ConfigureBundles();
-        ConfigureConventionalControllers();
-        ConfigureHealthChecks(context);
-        ConfigureSwagger(context, configuration);
-        ConfigureVirtualFileSystem(context);
-        ConfigureCors(context, configuration);
-
-// start of the modification
-        Configure<AbpBlobStoringOptions>(options =>
-        {
-            options.Containers.Configure("phbk-file-dto", container =>
-            {
-                container.IsMultiTenant = false; // or true
-                container.UseFileSystem(fileSystem =>
-                {
-                    fileSystem.BasePath = "C:\\temp\\phbk-file-dto"; // or any folder you like or use something like this configuration["AbpBlobStoringOptions:PhbkFileDto"]
-                });
-            });
-        });
-// end of the modification
-
-    }
-````
-</details>
 
 ##### Typescript Classes
 - Repeat the steps of the [408 Typescript Classes for the First View of ABP framework](https://github.com/chempkovsky/CS82ANGULAR/wiki/408-Typescript-Classes-for-the-First-View-of-ABP-framework).
@@ -363,14 +184,14 @@ public class firstappHttpApiHostModule : AbpModule
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s03.png)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki412s03.png)
 </details>
 
 - UI Form properties is as follows:
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s04.png)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki412s04.png)
 </details>
 
 Modify `app-routing.module.ts`-file as follows:
@@ -378,30 +199,52 @@ Modify `app-routing.module.ts`-file as follows:
   <summary>Click to show the code</summary>
 
 ````js
+
+const enterprised: Routes = [
+    { path: 'RDLPhbkEnterpriseDto/RDLPhbkDivisionDto/:hf2', canActivate:[AppGlblSettingsServiceCanActivateFn],
+        loadChildren: () => import('./components/phbk-division-dto/phbk-division-dto-rdl-lazy.routing.module').then(m => m.PhbkDivisionDtoRdlLazyRoutingModule),
+        data: {pm:'firstapp.PhbkDivisionDto', vn: 'PhbkDivisionDto', va: 'l', ms: true, np: 'RDL', fh: 2, mh: 16, nh: 8, sf: true, /* title: 'Divisions', */ hf: 'hf2',  dp: 2, uid: '8c92d06f6e71441c8416f01c874965f5' }  },
+
+    { path: 'RDLPhbkEnterpriseDto', canActivate:[AppGlblSettingsServiceCanActivateFn],
+        loadChildren: () => import('./components/phbk-enterprise-dto/phbk-enterprise-dto-rdl-lazy.routing.module').then(m => m.PhbkEnterpriseDtoRdlLazyRoutingModule),
+        data: {pm:'firstapp.PhbkEnterpriseDto', vn: 'PhbkEnterpriseDto', va: 'l', ms: true, np: 'RDL', fh: 2, mh: 16, nh: 8, sf: true, /* title: 'Enterprises', */  dp: 1, uid: '5392aa88bfb54805bbe76627be90f037' }  },
+];
+
+
+const enterprise: Routes = [
+    { path: 'PhbkEnterpriseDto/ViewPhbkEnterpriseDto/:hf2/:id2', canActivate:[AppGlblSettingsServiceCanActivateFn],
+        loadChildren: () => import('./components/phbk-enterprise-dto/phbk-enterprise-dto-rv-lazy.routing.module').then(m => m.PhbkEnterpriseDtoRvLazyRoutingModule),
+        data: {pm:'firstapp.PhbkEnterpriseDto', vn: 'PhbkEnterpriseDto', va: 'v', /* sf: true,  title: 'View Enterprise', */ hf: 'hf2',  id: 'id2', dp: 2}},
+
+    { path: 'PhbkEnterpriseDto/AddPhbkEnterpriseDto/:hf2', canActivate:[AppGlblSettingsServiceCanActivateFn],
+        loadChildren: () => import('./components/phbk-enterprise-dto/phbk-enterprise-dto-ra-lazy.routing.module').then(m => m.PhbkEnterpriseDtoRaLazyRoutingModule),
+        data: {pm:'firstapp.PhbkEnterpriseDto.a', vn: 'PhbkEnterpriseDto', va: 'a', /* sf: true,  title: 'Add Enterprise', */ hf: 'hf2',  dp: 2}},
+
+    { path: 'PhbkEnterpriseDto/UpdPhbkEnterpriseDto/:hf2/:id2', canActivate:[AppGlblSettingsServiceCanActivateFn],
+        loadChildren: () => import('./components/phbk-enterprise-dto/phbk-enterprise-dto-ru-lazy.routing.module').then(m => m.PhbkEnterpriseDtoRuLazyRoutingModule),
+        data: {pm:'firstapp.PhbkEnterpriseDto.u', vn: 'PhbkEnterpriseDto', va: 'u', /* sf: true,  title: 'Update Enterprise', */ hf: 'hf2',  id: 'id2',  dp: 2}},
+
+    { path: 'PhbkEnterpriseDto/DelPhbkEnterpriseDto/:hf2/:id2', canActivate:[AppGlblSettingsServiceCanActivateFn],
+        loadChildren: () => import('./components/phbk-enterprise-dto/phbk-enterprise-dto-rd-lazy.routing.module').then(m => m.PhbkEnterpriseDtoRdLazyRoutingModule),
+        data: {pm:'firstapp.PhbkEnterpriseDto.d', vn: 'PhbkEnterpriseDto', va: 'd', /* sf: true,  title: 'Delete Enterprise', */ hf: 'hf2',  id: 'id2',  dp: 2}},
+
+    { path: 'PhbkEnterpriseDto', canActivate:[AppGlblSettingsServiceCanActivateFn], 
+        loadChildren: () => import('./components/phbk-enterprise-dto/phbk-enterprise-dto-rl-lazy.routing.module').then(m => m.PhbkEnterpriseDtoRlLazyRoutingModule),
+        data: {pm:'firstapp.PhbkEnterpriseDto', vn: 'PhbkEnterpriseDto', va: 'l', ms: true,  fh: 2, mh: 16, nh: 8, sf: true, /* title: 'Enterprises', */  dp: 1, uid: '2596e7e980b64a8887d5e87defda9045' }  },
+
+];
+
 const routes: Routes = [
 ...
-
-/////////////////////////////////////////////////////////////////////////
-{ path: 'PhbkFileDto/ViewPhbkFileDto/:hf2/:id2', canActivate:[AppGlblSettingsServiceCanActivateFn],
-  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-rv-lazy.routing.module').then(m => m.PhbkFileDtoRvLazyRoutingModule),
-  data: {pm:'firstapp.PhbkFileDto', vn: 'PhbkFileDto', va: 'v', /* sf: true,  title: 'View File', */ hf: 'hf2',  id: 'id2', dp: 2}},
-
-{ path: 'PhbkFileDto/AddPhbkFileDto/:hf2', canActivate:[AppGlblSettingsServiceCanActivateFn],
-  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-ra-lazy.routing.module').then(m => m.PhbkFileDtoRaLazyRoutingModule),
-  data: {pm:'firstapp.PhbkFileDto.a', vn: 'PhbkFileDto', va: 'a', /* sf: true,  title: 'Add File', */ hf: 'hf2',  dp: 2}},
-
-{ path: 'PhbkFileDto/DelPhbkFileDto/:hf2/:id2', canActivate:[AppGlblSettingsServiceCanActivateFn],
-  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-rd-lazy.routing.module').then(m => m.PhbkFileDtoRdLazyRoutingModule),
-  data: {pm:'firstapp.PhbkFileDto.d', vn: 'PhbkFileDto', va: 'd', /* sf: true,  title: 'Delete File', */ hf: 'hf2',  id: 'id2',  dp: 2}},
-
-{ path: 'PhbkFileDto', canActivate:[AppGlblSettingsServiceCanActivateFn], 
-  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-rl-lazy.routing.module').then(m => m.PhbkFileDtoRlLazyRoutingModule),
-  data: {pm:'firstapp.PhbkFileDto', vn: 'PhbkFileDto', va: 'l', ms: true,  fh: 2, mh: 16, nh: 8, sf: true, /* title: 'Files', */  dp: 1, uid: 'c9daf6bddac646dfb568437fe280e49f' }  },
-/////////////////////////////////////////////////////////////////////////
-{ path: 'RDLPhbkFileDto', canActivate:[AppGlblSettingsServiceCanActivateFn],
-  loadChildren: () => import('./components/phbk-file-dto/phbk-file-dto-rdl-lazy.routing.module').then(m => m.PhbkFileDtoRdlLazyRoutingModule),
-  data: {pm:'firstapp.PhbkFileDto', vn: 'PhbkFileDto', va: 'l', ms: true, np: 'RDL', fh: 2, mh: 16, nh: 8, sf: true, /* title: 'Files', */  dp: 1, uid: 'ba198636ba014dbfa97d4cc7d0080265' }  },
 ];
+
+...
+
+@NgModule({
+  imports: [RouterModule.forRoot([...enterprised, ...enterprise, ...phonetypesd, ...phonetypes, ...routes], {})],
+  exports: [RouterModule],
+})
+export class AppRoutingModule {}
 
 ````
 </details>
@@ -464,30 +307,43 @@ function configureRoutes() {
         layout: eLayoutType.application,
       }
 
+
+      {
+        name: 'firstapp::Psn:PhbkEnterpriseDto',
+        group: 'firstapp::Psn:PhbkEnterpriseDto',
+        order: 11,
+        iconClass: 'fas fa-building',
+      },      
+      {
+        path: '/RDLPhbkEnterpriseDto',
+        name: 'Enterprise Dlg',
+        requiredPolicy: 'firstapp.PhbkEnterpriseDto',
+        iconClass: 'fas fa-building',
+        parentName: 'firstapp::Psn:PhbkEnterpriseDto',
+        order: 40,
+        layout: eLayoutType.application,
+      },
+      {
+        path: '/PhbkEnterpriseDto',
+        name: 'Enterprise',
+        requiredPolicy: 'firstapp.PhbkEnterpriseDto',
+        parentName: 'firstapp::Psn:PhbkEnterpriseDto',
+        iconClass: 'fas fa-building',
+        order: 50,
+        layout: eLayoutType.application,
+      },
+
   ]);
 }
 ````
 </details>
 
 ##### Result
-After adding files you can download them
+
 
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s05.png)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki412s05.png)
 </details>
 
-Or you can add the file
-<details>
-  <summary>Click to show the picture</summary>
-
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s06.png)
-</details>
-
-On the disk we have
-<details>
-  <summary>Click to show the picture</summary>
-
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki411s07.png)
-</details>
