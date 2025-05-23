@@ -6,7 +6,7 @@
 ##### [ Typescript Classes ](#Typescript-Classes)
 
 ##### Note
-- Our second entity will be PhbkDivision. We just follow the same steps as for [020 Second entity: Enterprise](https://github.com/chempkovsky/CS82ANGULAR/wiki/020-Second-entity:-Enterprise)
+- Our Third entity will be PhbkDivision. We just follow the same steps as for [027 Entity with ForeignKey : Division](https://github.com/chempkovsky/CS82ANGULAR/wiki/027-Entity-with-ForeignKey-:-Division)
 
 ##### Entity
 - In the `Phbk` folder of the `rupbes.firstapp.Domain.csproj` project, create a class as shown below. We inherit the class from Entity<int>
