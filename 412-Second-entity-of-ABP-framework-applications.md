@@ -201,9 +201,6 @@ Modify `app-routing.module.ts`-file as follows:
 ````js
 
 const enterprised: Routes = [
-    { path: 'RDLPhbkEnterpriseDto/RDLPhbkDivisionDto/:hf2', canActivate:[AppGlblSettingsServiceCanActivateFn],
-        loadChildren: () => import('./components/phbk-division-dto/phbk-division-dto-rdl-lazy.routing.module').then(m => m.PhbkDivisionDtoRdlLazyRoutingModule),
-        data: {pm:'firstapp.PhbkDivisionDto', vn: 'PhbkDivisionDto', va: 'l', ms: true, np: 'RDL', fh: 2, mh: 16, nh: 8, sf: true, /* title: 'Divisions', */ hf: 'hf2',  dp: 2, uid: '8c92d06f6e71441c8416f01c874965f5' }  },
 
     { path: 'RDLPhbkEnterpriseDto', canActivate:[AppGlblSettingsServiceCanActivateFn],
         loadChildren: () => import('./components/phbk-enterprise-dto/phbk-enterprise-dto-rdl-lazy.routing.module').then(m => m.PhbkEnterpriseDtoRdlLazyRoutingModule),
