@@ -283,7 +283,7 @@ Please take a look at `b.HasOne<PhbkEnterprise>()`-operator. We declare foreign 
 <details>
   <summary>Click to show the picture</summary>
 
-![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki413s06.png)
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki413s6.png)
 </details>
 
 
