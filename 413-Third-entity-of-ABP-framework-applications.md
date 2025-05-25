@@ -278,6 +278,15 @@ Please take a look at `b.HasOne<PhbkEnterprise>()`-operator. We declare foreign 
 
 #endif
 `````
+- Foreign key will be as follows:
+
+<details>
+  <summary>Click to show the picture</summary>
+
+![project structure](https://github.com/chempkovsky/CS82ANGULAR/blob/master/img/imgwiki413s06.png)
+</details>
+
+
 
 ##### Dto
 - Repeat the steps of the [404 First View (PhoneType). Wizard repository](https://github.com/chempkovsky/CS82ANGULAR/wiki/404-First-View-(PhoneType).-Wizard-repository.) 
