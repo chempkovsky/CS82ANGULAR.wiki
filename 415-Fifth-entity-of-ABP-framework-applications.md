@@ -6,7 +6,7 @@
 ##### [ Typescript Classes ](#Typescript-Classes)
 
 ##### Note
-- Our Third entity will be PhbkDivision. We just follow the same steps as for [070 Fifth View (Phone)](https://github.com/chempkovsky/CS82ANGULAR/wiki/070-Fifth-View-(Phone))
+- Our fifth entity will be PhbkDivision. We just follow the same steps as for [070 Fifth View (Phone)](https://github.com/chempkovsky/CS82ANGULAR/wiki/070-Fifth-View-(Phone))
 
 ##### Entity
 - In the `Phbk` folder of the `rupbes.firstapp.Domain.csproj` project, create a class as shown below. We inherit the class from Entity<int>
