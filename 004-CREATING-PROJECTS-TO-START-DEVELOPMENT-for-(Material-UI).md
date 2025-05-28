@@ -134,9 +134,20 @@ C:\>e:
 e:\>cd E:\Development\PhonebookSolution
 E:\Development\PhonebookSolution>
 ````
-- run `ng new AngularPhonebook --standalone false` command:
+- run `ng new AngularPhonebook --standalone false` command with **`--standalone false`(!!!)** and  **`Sass (SCSS)` stylesheet format (!!!)**:
 ````
 E:\Development\PhonebookSolution>ng new AngularPhonebook --standalone false
+
+Would you like to share pseudonymous usage data about this project with the Angular Team
+at Google under Google's Privacy Policy at https://policies.google.com/privacy. For more
+details and how to change this setting, see https://angular.dev/cli/analytics.
+
+   No
+Global setting: disabled
+Local setting: No local workspace configuration file.
+Effective status: disabled
+√ Which stylesheet format would you like to use? Sass (SCSS)     [ https://sass-lang.com/documentation/syntax#scss                ]
+√ Do you want to enable Server-Side Rendering (SSR) and Static Site Generation (SSG/Prerendering)? No
 ? Would you like to add Angular routing? Yes
 ? Which stylesheet format would you like to use? CSS
 ````
